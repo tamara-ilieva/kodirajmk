@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+  <title>The Grinch Protocol 2026 — Challenge #01</title>
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release3" defer></script>
+  <script src="challenge.js" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" lang="mk" data-advent-day="1" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole OS</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">Овој предизвик сè уште не е достапен.</h1>
+      <p>Новиот предизвик те очекува наскоро!</p>
+      <div data-advent-status></div>
+      <noscript><p>Вклучи JavaScript за да се провери дали предизвикот е достапен.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-01">Назад до Advent календарот</a>
+    </div>
+  </main>
+  <main class="desktop" hidden data-advent-content>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole OS</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-01T20:20">01 DEC 2026 | 20:20</time>
+      </div>
+      <div class="desktop-hero">
+        <div>
+          <h1>THE GRINCH PROTOCOL 2026</h1>
+          <p class="challenge-title mono"><span>CHALLENGE #01</span> — YOU'VE GOT MAIL</p>
+        </div>
+        <figure class="mascot window">
+          <figcaption class="mono"><span aria-hidden="true"></span> GRINCH SIGNAL</figcaption>
+          <img src="../../assets/images/grinch.png" alt="The Grinch in a Santa hat holding a USB drive">
+          <button class="mascot-trigger" type="button" aria-label="Provoke the Grinch" data-grinch-trigger hidden></button>
+          <span class="mascot-snowball" aria-hidden="true"></span>
+          <span class="mascot-quip" role="status"></span>
+        </figure>
+      </div>
+    </header>
+
+    <section class="window policy" id="policy" tabindex="-1" aria-labelledby="policy-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="policy-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> NORTH POLE IT SECURITY POLICY</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content">
+        <ul>
+          <li>Official company domain: <code>northpole.example</code></li>
+          <li>Employees must never enter their passwords through links received by email.</li>
+          <li>Internal notifications may contain urgent requests, links and attachments.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="window mail" id="inbox" tabindex="-1" aria-labelledby="mail-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="mail-title"><span class="pixel-icon icon-mail" aria-hidden="true"></span> North Pole Mail</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="mail-toolbar mono"><span>Inbox</span><span>8 messages</span></div>
+      <div class="mail-grid">
+        <article class="window message" aria-labelledby="subject-201">
+          <header class="title-bar">
+            <p class="app-label mono"><span class="pixel-icon icon-mail" aria-hidden="true"></span> Message ID: NP-201</p>
+            <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+          </header>
+          <div class="message-content">
+            <h3 id="subject-201"><span class="field-label">Subject:</span> Scheduled maintenance</h3>
+            <dl class="message-fields"><dt>From:</dt><dd>IT Support</dd><dt>Email:</dt><dd><code>support@northpole.example</code></dd></dl>
+            <p class="message-body">The gift management system will be unavailable from 22:00 to 23:00. No action is required.</p>
+          </div>
+        </article>
+
+        <article class="window message" aria-labelledby="subject-202">
+          <header class="title-bar">
+            <p class="app-label mono"><span class="pixel-icon icon-mail" aria-hidden="true"></span> Message ID: NP-202</p>
+            <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+          </header>
+          <div class="message-content">
+            <h3 id="subject-202"><span class="field-label">Subject:</span> URGENT: Delivery meeting!</h3>
+            <dl class="message-fields"><dt>From:</dt><dd>Rudolph</dd><dt>Email:</dt><dd><code>rudolph@northpole.example</code></dd></dl>
+            <p class="message-body">Emergency logistics meeting at 19:00. Please bring your updated delivery routes.</p>
+          </div>
+        </article>
+
+        <article class="window message" aria-labelledby="subject-203">
+          <header class="title-bar">
+            <p class="app-label mono"><span class="pixel-icon icon-mail" aria-hidden="true"></span> Message ID: NP-203</p>
+            <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+          </header>
+          <div class="message-content">
+            <h3 id="subject-203"><span class="field-label">Subject:</span> Account verification required</h3>
+            <dl class="message-fields"><dt>From:</dt><dd>North Pole IT Security</dd><dt>Email:</dt><dd><code>security@northpo1e.example</code></dd></dl>
+            <p class="message-body">Your account expires in 30 minutes. Verify your username and password immediately to avoid losing access.</p>
+            <p class="message-evidence"><span class="field-label">URL:</span> <code>https://northpo1e.example/verify</code></p>
+          </div>
+        </article>
+
+        <article class="window message" aria-labelledby="subject-204">
+          <header class="title-bar">
+            <p class="app-label mono"><span class="pixel-icon icon-mail" aria-hidden="true"></span> Message ID: NP-204</p>
+            <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+          </header>
+          <div class="message-content">
+            <h3 id="subject-204"><span class="field-label">Subject:</span> Christmas wish list</h3>
+            <dl class="message-fields"><dt>From:</dt><dd>Santa</dd><dt>Email:</dt><dd><code>santa@northpole.example</code></dd></dl>
+            <p class="message-body">The updated wish list is available on our official internal portal.</p>
+            <p class="message-evidence"><span class="field-label">URL:</span> <code>https://northpole.example/wishlist</code></p>
+          </div>
+        </article>
+
+        <article class="window message" aria-labelledby="subject-205">
+          <header class="title-bar">
+            <p class="app-label mono"><span class="pixel-icon icon-mail" aria-hidden="true"></span> Message ID: NP-205</p>
+            <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+          </header>
+          <div class="message-content">
+            <h3 id="subject-205"><span class="field-label">Subject:</span> New Christmas decorations</h3>
+            <dl class="message-fields"><dt>From:</dt><dd>Workshop Team</dd><dt>Email:</dt><dd><code>workshop@northpole.example</code></dd></dl>
+            <p class="message-body">We need your opinion on this year's Christmas tree decorations. Visit the workshop tomorrow!</p>
+          </div>
+        </article>
+
+        <article class="window message" aria-labelledby="subject-206">
+          <header class="title-bar">
+            <p class="app-label mono"><span class="pixel-icon icon-mail" aria-hidden="true"></span> Message ID: NP-206</p>
+            <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+          </header>
+          <div class="message-content">
+            <h3 id="subject-206"><span class="field-label">Subject:</span> WARNING: Mailbox almost full</h3>
+            <dl class="message-fields"><dt>From:</dt><dd>North Pole Storage Bot</dd><dt>Email:</dt><dd><code>noreply@northpole.example</code></dd></dl>
+            <p class="message-body">Your mailbox usage has reached 92%. Review your storage status on the internal portal.</p>
+            <p class="message-evidence"><span class="field-label">URL:</span> <code>https://northpole.example/storage</code></p>
+          </div>
+        </article>
+
+        <article class="window message" aria-labelledby="subject-207">
+          <header class="title-bar">
+            <p class="app-label mono"><span class="pixel-icon icon-mail" aria-hidden="true"></span> Message ID: NP-207</p>
+            <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+          </header>
+          <div class="message-content">
+            <h3 id="subject-207"><span class="field-label">Subject:</span> Secret Santa pairing attached</h3>
+            <dl class="message-fields"><dt>From:</dt><dd>HR Elf Team</dd><dt>Email:</dt><dd><code>hr@northpole.example</code></dd></dl>
+            <p class="message-body">Your Secret Santa assignment is ready. Please review the attached PDF before tomorrow's event.</p>
+            <p class="message-evidence"><span class="field-label">Attachment:</span> <code>secret_santa_pairs.pdf</code></p>
+          </div>
+        </article>
+
+        <article class="window message" aria-labelledby="subject-208">
+          <header class="title-bar">
+            <p class="app-label mono"><span class="pixel-icon icon-mail" aria-hidden="true"></span> Message ID: NP-208</p>
+            <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+          </header>
+          <div class="message-content">
+            <h3 id="subject-208"><span class="field-label">Subject:</span> FINAL REMINDER: Confirm your attendance</h3>
+            <dl class="message-fields"><dt>From:</dt><dd>North Pole Events</dd><dt>Email:</dt><dd><code>events@northpole.example</code></dd></dl>
+            <p class="message-body">Your reservation for tonight's Christmas celebration will expire at 21:00. Confirm your attendance before the deadline.</p>
+            <p class="message-evidence"><span class="field-label">URL:</span> <code>https://northpole.example/rsvp</code></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="window-row">
+      <section class="window" aria-labelledby="codes-title">
+        <header class="title-bar">
+          <h2 class="app-label" id="codes-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> INVESTIGATION CODES</h2>
+          <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+        </header>
+        <div class="window-content">
+          <ul class="code-list">
+            <li><b class="mono">A</b> — Suspicious sender domain</li>
+            <li><b class="mono">B</b> — Spelling mistakes in the message body</li>
+            <li><b class="mono">C</b> — Sense of urgency</li>
+            <li><b class="mono">D</b> — Request for login credentials</li>
+            <li><b class="mono">E</b> — Suspicious attachment</li>
+            <li><b class="mono">F</b> — URL pointing to an unofficial domain</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="window mission" id="mission" tabindex="-1" lang="mk" aria-labelledby="mission-title">
+        <header class="title-bar">
+          <h2 class="app-label" id="mission-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> ТВОЈАТА МИСИЈА</h2>
+          <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+        </header>
+        <div class="window-content mission-content">
+          <p>Една од овие осум електронски пораки е phishing порака. Некои од останатите можеби изгледаат сомнително, но се легитимни во рамките на оваа симулација.</p>
+          <ol>
+            <li>Идентификувај ја phishing пораката.</li>
+            <li>Идентификувај ги сите предупредувачки знаци присутни во таа порака.</li>
+            <li>Состави го финалниот код со комбинирање на Message ID и буквите на предупредувачките знаци, подредени по азбучен ред.</li>
+          </ol>
+          <div class="submission-guide">
+            <h3>Како да го поднесеш одговорот</h3>
+            <p>Отвори ја Google формата од линкот што ќе го добиеш со предизвикот. Во полето за одговор внеси го само финалниот код, со големи букви и без празни места.</p>
+            <p>Формат: <code>NP-XXX-ABC</code> (NP-XXX е ID на мејлот). Провери го кодот, па кликни „Поднеси“ (<span lang="en">Submit</span>).</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="terminal-strip mono">
+      <span class="terminal-prompt" aria-hidden="true">&gt;_</span>
+      <blockquote>"One email. That's all it took. How embarrassing." <cite>— The Grinch</cite></blockquote>
+      <span class="winter-stars" aria-hidden="true">✦ ❄ ✦</span>
+    </footer>
+
+    <div class="taskbar">
+      <details class="start-menu">
+        <summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Start</summary>
+        <nav class="window start-links" aria-label="North Pole OS shortcuts">
+          <a href="#inbox">North Pole Mail</a>
+          <a href="#policy">IT Security Policy</a>
+          <a href="#mission" lang="mk">Твојата мисија</a>
+          <button type="button" class="snow-button" lang="mk" hidden>❄ Пушти снег</button>
+          <a href="../">Advent</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#inbox"><span class="pixel-icon icon-mail" aria-hidden="true"></span> North Pole Mail</a>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+  <div class="snow-scene" aria-hidden="true" hidden></div>
+  <dialog class="window mail-dialog" aria-labelledby="mail-dialog-title">
+    <header class="title-bar">
+      <h2 class="mono" id="mail-dialog-title"></h2>
+      <form method="dialog"><button class="window-button" type="submit" autofocus>Close</button></form>
+    </header>
+    <div class="mail-dialog-content"></div>
+  </dialog>
+  <template data-grinch-prank>
+    <div class="grinch-prank grinch-prank--mail">
+      <div class="prank-visual prank-mail" aria-hidden="true"><span class="prank-envelope">✉</span><strong>REPLY ALL</strong></div>
+      <p lang="en">I hit Reply All. Now it’s everyone’s problem.</p>
+    </div>
+  </template>
+</body>
+</html>

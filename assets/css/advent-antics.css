@@ -1,0 +1,71 @@
+.grinch-tag[data-grinch-trigger] { text-align: start; }
+.grinch-tag[data-grinch-trigger]:enabled { cursor: pointer; }
+.grinch-tag[data-grinch-trigger]:enabled:hover { border-color: var(--gold); }
+
+.grinch-prank-stage { position: fixed; inset: auto 0 max(4.5rem, env(safe-area-inset-bottom)); z-index: 5; pointer-events: none; }
+.grinch-prank {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: fit-content;
+  max-width: min(32rem, calc(100% - 2rem));
+  margin-inline: auto;
+  border: 2px solid var(--edge-dark);
+  border-inline-start: 4px solid var(--red);
+  padding: .65rem .8rem;
+  background: var(--desktop);
+  color: var(--paper);
+  font: 700 .95rem/1.4 var(--mono);
+}
+.prank-visual { flex: none; min-width: 0; text-align: center; }
+.prank-mail { display: grid; justify-items: center; }
+.prank-envelope { font-size: 2.25rem; line-height: 1; color: var(--gold); }
+.prank-mail strong { border: 1px solid var(--paper); padding: .1rem .2rem; font-size: .72rem; }
+.prank-carol { display: flex; gap: .15rem; color: var(--gold); }
+.prank-carol span { font-size: 1.3rem; }
+.prank-socks { display: flex; }
+.prank-socks svg { width: 1.65rem; height: 1.65rem; color: var(--green); }
+.sock-scatter {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  place-items: center;
+  pointer-events: none;
+}
+.sock-scatter svg {
+  --tilt: -22deg;
+  --drift: -12px;
+  --sock-delay: .08s;
+  width: clamp(2rem, 7vmin, 4.5rem);
+  color: var(--red);
+  filter: drop-shadow(0 0 1px var(--ink)) drop-shadow(1px 1px var(--paper));
+  transform: rotate(var(--tilt));
+}
+.sock-scatter svg:nth-child(2n) { --tilt: 24deg; --drift: 15px; --sock-delay: .22s; color: var(--green); }
+.sock-scatter svg:nth-child(3n) { --tilt: -38deg; --sock-delay: .36s; color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .prank-mail strong { animation: prank-stamp .42s ease-out both; }
+  .prank-carol span { animation: prank-note .55s ease-in-out 2 alternate both; }
+  .prank-socks svg { animation: prank-sock .6s ease-in-out 2 alternate both; }
+  .sock-scatter svg { animation: sock-shower 2.8s var(--sock-delay) ease-out both; }
+  .prank-carol span:nth-child(even), .prank-socks svg:nth-child(2) { animation-delay: .15s; }
+  @keyframes prank-stamp { from { opacity: 0; transform: scale(1.8) rotate(-14deg); } to { opacity: 1; transform: scale(1) rotate(-6deg); } }
+  @keyframes prank-note { from { transform: translateY(3px); } to { transform: translateY(-7px); } }
+  @keyframes prank-sock { from { transform: rotate(-14deg) translateY(3px); } to { transform: rotate(16deg) translateY(-5px); } }
+  @keyframes sock-shower {
+    from { opacity: 0; transform: translateY(-45px) scale(.5); }
+    20% { opacity: 1; }
+    80% { opacity: .9; }
+    to { opacity: 0; transform: translate(var(--drift), 36px) rotate(var(--tilt)); }
+  }
+}
+
+@media (max-width: 380px) {
+  .grinch-prank { gap: .5rem; font-size: .85rem; }
+}
+
+@media print {
+  .grinch-prank-stage { display: none; }
+}
