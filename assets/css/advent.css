@@ -1,0 +1,132 @@
+.advent-page {
+  --advent-red: #a1454d;
+  --advent-gold: #94632b;
+}
+
+[data-theme="retro"] .advent-page {
+  --advent-red: #e39198;
+  --advent-gold: #e0b477;
+}
+
+.advent-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--green) 6%, var(--paper));
+}
+
+.advent-heading h1 {
+  color: var(--green);
+  font-size: clamp(2.3rem, 8vw, 3.5rem);
+}
+
+.advent-tree {
+  flex: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+  color: var(--advent-gold);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.advent-tree::after {
+  content: "";
+  width: clamp(2rem, 9vw, 3.5rem);
+  aspect-ratio: 1;
+  background: var(--green);
+  clip-path: polygon(50% 0, 75% 33%, 64% 33%, 88% 58%, 75% 58%, 100% 85%,
+    59% 85%, 59% 100%, 41% 100%, 41% 85%, 0 85%, 25% 58%, 12% 58%,
+    36% 33%, 25% 33%);
+}
+
+.advent-section {
+  border-inline-start: 3px solid var(--green);
+  padding: .25rem 0 .25rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.advent-section#challenges { border-inline-start-color: var(--advent-red); }
+.advent-empty { color: var(--muted); }
+.advent-entry ~ .advent-empty { display: none; }
+
+.advent-entry {
+  border-block-end: 1px solid var(--line);
+}
+
+.advent-entry summary {
+  min-height: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.advent-entry summary::marker { color: var(--green); }
+.advent-entry[open] { padding-block-end: 1rem; }
+.advent-entry p + p { margin-top: .75rem; }
+.advent-entry pre { overflow-x: auto; padding: .75rem; border: 1px solid var(--line); }
+.advent-entry img { max-width: 100%; height: auto; }
+
+.advent-lesson .advent-heading h1 { font-size: clamp(1.65rem, 5vw, 2.6rem); }
+.advent-lock-screen { margin-block: clamp(2rem, 6vw, 4rem) 1.75rem; }
+.advent-lock-screen p { margin-block-start: .5rem; }
+.advent-calendar-link { display: inline-flex; align-items: center; margin-top: .8rem; }
+.advent-release { margin-block-start: .65rem; }
+.advent-release-label { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.advent-release-date { color: var(--muted); }
+.advent-countdown { font: 700 .9rem/1.6 var(--mono); overflow-wrap: anywhere; }
+.advent-lock-icon {
+  position: relative;
+  flex: none;
+  width: .75rem;
+  height: .55rem;
+  margin-top: .25rem;
+  background: currentColor;
+}
+.advent-lock-icon::before {
+  content: "";
+  position: absolute;
+  inset: -.33rem .14rem auto;
+  height: .35rem;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: .12rem .12rem 0 0;
+}
+.advent-entry summary .advent-lock-icon { display: inline-block; margin-inline-start: .55rem; }
+[data-advent-day][hidden], [data-advent-content][hidden] { display: none !important; }
+.challenge-lock-screen {
+  --muted: var(--text-muted);
+  width: min(42rem, calc(100% - 2rem));
+  margin: clamp(1rem, 8vh, 5rem) auto;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.challenge-lock-screen h1 { font: 700 clamp(1.35rem, 5vw, 2.1rem)/1.2 var(--mono); }
+.challenge-lock-screen h1 + p { margin-top: .5rem; }
+.challenge-lock-screen .advent-calendar-link {
+  min-height: 44px;
+  border: 2px outset var(--panel);
+  padding: .35rem .65rem;
+  background: var(--panel);
+  color: var(--ink);
+}
+.advent-lesson .lesson-day { margin: 0 0 .55rem; font: 700 .875rem var(--mono); }
+.advent-lesson article > section p + p { margin-top: .65rem; }
+.advent-lesson article :is(ol, ul) { padding-inline-start: 1.25rem; }
+.advent-lesson article li + li { margin-top: .35rem; }
+.advent-lesson code { font-family: var(--mono); }
+
+.lesson-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .65rem 1rem;
+  margin: .85rem 0 0;
+}
+
+.lesson-pairs div { padding-top: .55rem; border-top: 1px solid var(--line); }
+.lesson-pairs dt { font-weight: 700; }
+.lesson-pairs dd { margin: .2rem 0 0; }
+.lesson-note { margin-block: .85rem; border-inline-start: 3px solid var(--green); padding: .55rem .75rem; background: color-mix(in srgb, var(--green) 6%, var(--paper)); }

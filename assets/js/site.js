@@ -7,7 +7,7 @@
     ai: ["AI / ML", "ai/"], cybersecurity: ["Сајбербезбедност", "cybersecurity/"],
     web: ["Web", "web/"], sql: ["SQL", "sql/"], games: ["Мини игри", "games.html"],
     terminal: ["Терминал", "terminal/"], quiz: ["Квиз", "quiz/"],
-    challenges: ["Дневен предизвик", "challenges/"]
+    challenges: ["Дневен предизвик", "challenges/"], advent: ["Advent", "advent/"]
   };
   const url = (key) => new URL(routes[key][1], base).href;
   function read(key, fallback) {
@@ -73,8 +73,15 @@
     if (mount) {
       const nav = element("nav", undefined, "site-nav");
       nav.setAttribute("aria-label", "Главна навигација");
+      const menu = element("button", "Мени", "site-nav-menu");
+      menu.type = "button";
+      menu.setAttribute("aria-controls", "site-nav-links");
+      menu.setAttribute("aria-expanded", "false");
+      const links = element("div", undefined, "site-nav-links");
+      links.id = "site-nav-links";
       const courses = element("details");
-      courses.append(element("summary", "Курсеви"));
+      const courseToggle = element("summary", "Курсеви");
+      courses.append(courseToggle);
       const list = element("ul");
       for (const key of ["python", "cpp", "ai", "cybersecurity", "web", "sql"]) {
         const item = element("li");
@@ -82,11 +89,23 @@
         list.append(item);
       }
       courses.append(list);
-      nav.append(link("home"), courses, link("games"), link("terminal"), link("quiz"), link("challenges"));
+      links.append(courses, ...["games", "terminal", "quiz", "challenges", "advent"].map(link));
+      nav.append(link("home"), menu, links);
+      function setMenu(open) {
+        menu.setAttribute("aria-expanded", String(open));
+        if (!open) courses.open = false;
+      }
+      menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
       nav.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && courses.open) {
+        if (event.key !== "Escape") return;
+        if (courses.open) {
           courses.open = false;
-          courses.querySelector("summary").focus();
+          courseToggle.focus();
+          event.preventDefault();
+        } else if (menu.offsetWidth && menu.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          menu.focus();
+          event.preventDefault();
         }
       });
       mount.replaceChildren(nav);

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+  <title>Phishing: Дали навистина знаеш кој ти испраќа пораки? — kodiraj.mk</title>
+  <meta name="description" content="Научи да препознаваш фишинг, да проверуваш домени и да анализираш пораки во интерактивна вежба за почетници.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/email-security-phishing/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="mk_MK">
+  <meta property="og:title" content="Phishing: Дали навистина знаеш кој ти испраќа пораки?">
+  <meta property="og:description" content="Интерактивна мини лекција за безбедност на електронската пошта и препознавање фишинг.">
+  <meta property="og:url" content="https://kodiraj.mk/advent/email-security-phishing/">
+  <meta property="og:image" content="https://kodiraj.mk/assets/images/social.png">
+  <meta property="article:published_time" content="2026-12-01">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/v2.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/easter-eggs.css?v=secret1">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release1">
+  <link rel="stylesheet" href="lesson.css">
+  <script src="../../assets/js/site.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements-data.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements.js?v=secret1" defer></script>
+  <script src="../../assets/js/themes.js?v=secret1" defer></script>
+  <script src="../../assets/js/easter-eggs.js?v=secret1" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release3" defer></script>
+  <script src="practice.js" defer></script>
+</head>
+<body data-page="advent">
+  <main class="page content-page advent-page advent-lesson phishing-lesson">
+    <div data-site-nav><nav class="site-nav" aria-label="Главна навигација"><a href="../../">Почетна</a><a href="../">Advent</a></nav></div>
+    <section class="advent-lock-screen content-heading advent-heading" data-advent-day="1" aria-labelledby="advent-lock-title">
+      <div>
+        <h1 id="advent-lock-title">Оваа лекција сè уште не е достапна.</h1>
+        <p>Ново знаење те очекува наскоро!</p>
+        <div data-advent-status></div>
+        <noscript><p>Вклучи JavaScript за да се провери дали лекцијата е достапна.</p></noscript>
+        <a class="arcade-button advent-calendar-link" href="../#day-01">Назад до Advent календарот</a>
+      </div>
+    </section>
+    <article hidden data-advent-content>
+      <header class="content-heading advent-heading">
+        <div>
+          <p class="lesson-day"><a href="../#day-01">Advent · Ден 01</a></p>
+          <h1>Phishing: Дали навистина знаеш кој ти испраќа пораки?</h1>
+          <p><time datetime="2026-12-01">1 декември 2026</time> · Сајбербезбедност · Почетно ниво · 5–8 мин. читање</p>
+        </div>
+      </header>
+
+      <section class="advent-section" id="phishing" aria-labelledby="phishing-title">
+        <h2 id="phishing-title">Што е phishing?</h2>
+        <p>Ти стигнува порака дека училишната сметка ќе ти биде блокирана. Прв инстинкт: да го отвориш линкот и да го решиш проблемот. Токму на таа реакција смета напаѓачот.</p>
+        <p><strong>Phishing (фишинг)</strong> е измама во која некој се претставува како лице или организација на која ѝ веруваш. Целта може да биде да откриеш лозинка, еднократен код, лични или банкарски податоци, да испратиш пари или да отвориш датотека што може да инсталира штетен софтвер. Преземената сметка може да се користи за читање приватни пораки и за испраќање нови измами во твое име.</p>
+      </section>
+
+      <section class="advent-section" id="social-engineering" aria-labelledby="social-title">
+        <h2 id="social-title">Social engineering — психологијата зад измамата</h2>
+        <p>Социјалниот инженеринг го насочува твоето внимание кон емоцијата, а подалеку од проверката. Еве како може да звучи:</p>
+        <dl class="lesson-pairs">
+          <div><dt>Итност (Urgency)</dt><dd>„Имаш пет минути да го потврдиш профилот.“ Те тера да брзаш.</dd></div>
+          <div><dt>Страв (Fear)</dt><dd>„Ги губиш сите фотографии ако не реагираш.“ Те плаши со загуба.</dd></div>
+          <div><dt>Авторитет (Authority)</dt><dd>„Овде е директорот, треба веднаш да ми помогнеш.“ Се потпира на позицијата.</dd></div>
+          <div><dt>Љубопитност (Curiosity)</dt><dd>„Види кој те спомнал во оваа снимка.“ Те мами да отвориш нешто неочекувано.</dd></div>
+          <div><dt>Награда (Reward)</dt><dd>„Доби бесплатна претплата.“ Ветената награда го прави барањето попривлечно.</dd></div>
+          <div><dt>Доверба (Trust)</dt><dd>„Јас сум од твојот тим, прати ми го кодот.“ Познато име или заеднички проект ја намалуваат претпазливоста.</dd></div>
+        </dl>
+      </section>
+
+      <section class="advent-section" id="anatomy" aria-labelledby="anatomy-title">
+        <h2 id="anatomy-title">Анатомија на email порака</h2>
+        <p>Отвори поле во примерот за да видиш што ти кажува при проверката. Линкот и прилогот се симулирани.</p>
+        <div class="mail-demo">
+          <p class="mail-title">Сандаче / Преглед на порака</p>
+          <details><summary>Прикажано име <span>Фото клуб</span></summary><p><strong>Display Name</strong> е името што го гледаш прво. Испраќачот може да го постави, па само по себе не докажува идентитет.</p></details>
+          <details><summary>Адреса <code>info@foto-klub.example</code></summary><p><strong>Sender Address</strong> е целата прикажана адреса. Провери што пишува по <code>@</code> и дали доменот се совпаѓа со познатиот.</p></details>
+          <details><summary>Наслов <span>Термини за изложбата</span></summary><p><strong>Subject</strong> дава контекст. Прашај се дали ја очекуваш темата и дали итноста има смисла.</p></details>
+          <details><summary>Содржина <span>Во петок го поставуваме изложбениот простор.</span></summary><p><strong>Message Body</strong> е текстот на пораката. Побарај што се бара, дали е вообичаено и дали се бараат чувствителни податоци.</p></details>
+          <details><summary>Линк <span>Види распоред</span></summary><p>Текстот на <strong>hyperlink</strong> е етикета. <strong>URL</strong> е адресата зад него, во примерот <code>https://foto-klub.example/raspored</code>. Може да се разликуваат.</p></details>
+          <details><summary>Прилог <code>mapa.pdf</code></summary><p><strong>Attachment</strong> е прикачена датотека. Провери дали ја очекуваш и дали испраќачот ја најавил. Наставката сама по себе не гарантира безбедност.</p></details>
+        </div>
+      </section>
+
+      <section class="advent-section" id="domains" aria-labelledby="domains-title">
+        <h2 id="domains-title">Дали го проверуваш доменот?</h2>
+        <p>Во адресата на испраќачот погледни по <code>@</code>. Во URL погледни го името на серверот (host), пред патеката што почнува со <code>/</code> по името. Спореди го со адреса што веќе ја знаеш.</p>
+        <div class="mail-demo">
+          <p class="mail-title">Проверка на адреси / .example</p>
+          <details><summary>Слична буква или број</summary><div class="domain-pair"><code>foto-klub.example</code><code>fot<mark>0</mark>-klub.example</code></div><p>Во вториот домен последното <code>o</code> во „foto“ е заменето со нула. Ваквите <strong>lookalike domains</strong> може да изгледаат речиси исто.</p></details>
+          <details><summary>Поддомен или друг домен?</summary><div class="domain-pair"><code>raspored.<mark>foto-klub.example</mark></code><code>foto-klub.<mark>proverka.example</mark></code></div><p>Во првиот пример <code>raspored</code> е поддомен на <code>foto-klub.example</code>. Во вториот <code>foto-klub</code> е поддомен на <code>proverka.example</code>. Познатото име на почетокот може да те залаже. Кај наставки од повеќе делови, како <code>.co.uk</code>, спореди го целиот познат домен.</p></details>
+          <details><summary>Познато име во подолг домен</summary><div class="domain-pair"><code>foto-klub.example</code><code><mark>foto-klub-poddrska</mark>.example</code></div><p>Додадениот збор „поддршка“ го прави второто име убедливо, но тоа е посебен домен.</p></details>
+          <details><summary>Текст на линк или вистинска дестинација?</summary><p>Прикажано: <code>foto-klub.example</code><br>Дестинација: <code>https://<mark>proverka.example</mark>/galerija</code></p><p>На компјутер често можеш да ја видиш дестинацијата со покажувачот над линкот, без клик. На телефон, ако апликацијата нуди безбеден преглед на адресата, провери ја таму. При сомнеж, отвори ја познатата страница самостојно.</p></details>
+        </div>
+        <p><strong>HTTPS ја шифрира врската</strong> до доменот што е наведен во адресата. И лажна страница може да користи HTTPS. Прво провери кому му припаѓа доменот.</p>
+      </section>
+
+      <section class="advent-section" id="red-flags" aria-labelledby="flags-title">
+        <h2 id="flags-title">Предупредувачки знаци (Red Flags)</h2>
+        <dl class="lesson-pairs">
+          <div><dt>Сомнителен домен</dt><dd>Името вели „Библиотека“, а адресата е од домен што библиотеката не го користи.</dd></div>
+          <div><dt>Правопис и граматика</dt><dd>Необични грешки во наводно службено известување се повод за проверка. Измамата може да биде и беспрекорно напишана.</dd></div>
+          <div><dt>Притисок за итна реакција</dt><dd>„Веднаш, инаку сметката се брише.“ Провери го рокот преку официјален канал.</dd></div>
+          <div><dt>Лозинки и чувствителни податоци</dt><dd>Барање да пратиш лозинка, еднократен код или податоци од картичка е силен сигнал.</dd></div>
+          <div><dt>Неочекуван прилог</dt><dd>Архива со наводна фактура што не ја очекуваш заслужува проверка пред отворање.</dd></div>
+          <div><dt>Сомнителен URL</dt><dd>Копчето вели „Училишен портал“, а води до непознат домен што бара најава.</dd></div>
+        </dl>
+      </section>
+
+      <section class="advent-section" id="context" aria-labelledby="context-title">
+        <h2 id="context-title">Дали секоја сомнителна порака е phishing?</h2>
+        <p>Итна промена на училница може да биде вистинска. Очекуван PDF, линк до познат портал и автоматска адреса како <code>noreply@skola.example</code> исто така може да бидат легитимни.</p>
+        <p>Разгледај ги <strong>испраќачот, дестинацијата, барањето и контекстот</strong> заедно. Дури и позната адреса може да биде прикажана лажно или вистинската сметка да биде преземена. Ако барањето е необично, контактирај го лицето преку канал што веќе го користите.</p>
+      </section>
+
+      <section class="advent-section" id="types" aria-labelledby="types-title">
+        <h2 id="types-title">Видови phishing</h2>
+        <dl class="lesson-pairs">
+          <div><dt>Email Phishing</dt><dd>Иста лажна порака за „истечена сметка“ се праќа на многу адреси.</dd></div>
+          <div><dt>Spear Phishing</dt><dd>Порака до конкретна личност или група користи вистински детали, на пример име на училишен проект.</dd></div>
+          <div><dt>Whaling</dt><dd>Насочена измама против лице со висока функција, на пример лажно барање за уплата испратено до директор.</dd></div>
+          <div><dt>Smishing</dt><dd>SMS за наводна пратка те упатува на лажна страница за плаќање.</dd></div>
+          <div><dt>Vishing</dt><dd>Телефонски повик од лажна поддршка бара еднократен код.</dd></div>
+          <div><dt>Quishing</dt><dd>Неочекуван QR-код, на пример во лажно известување за паркинг, води до сомнителна страница.</dd></div>
+        </dl>
+      </section>
+
+      <section class="advent-section" id="protection" aria-labelledby="protection-title">
+        <h2 id="protection-title">Како да се заштитиш?</h2>
+        <ol>
+          <li><strong>Запри.</strong> Ако нешто не се совпаѓа, не отворај прилог, не притискај линк и не давај кодови.</li>
+          <li><strong>Провери независно.</strong> Отвори позната апликација или зачувана адреса, или побарај потврда преку познат контакт. Прескокни ги бројот и линковите наведени во сомнителната порака.</li>
+          <li><strong>Пријави.</strong> Користи „Report phishing“ во поштенската апликација, или извести ја училишната ИТ-поддршка. Потоа избриши ја пораката според нивните инструкции.</li>
+          <li><strong>Заштити ја сметката.</strong> Користи различна лозинка за секоја услуга и вклучи повеќефакторска автентикација (MFA), по можност passkey или безбедносен клуч каде што е достапен.</li>
+        </ol>
+        <div class="lesson-note"><p><strong>Веќе внесе лозинка или сподели код?</strong> Веднаш отвори ја официјалната апликација од доверлив уред и смени ја лозинката. Одјави ги активните сесии, прегледај ги опциите за обновување и смени ја истата лозинка на други сметки каде што си ја користел. Ако е училишна сметка или немаш пристап, веднаш извести ја поддршката. Ако си отворил сомнителна датотека, кажи го и тоа. Ако си споделил податоци од картичка, јави се кај банката на познат број.</p></div>
+      </section>
+
+      <section class="advent-section" id="practice" aria-labelledby="practice-title">
+        <h2 id="practice-title">Вежба: анализирај го сандачето</h2>
+        <p>Прочитај го контекстот, избери дали пораката е легитимна или фишинг и означи ги конкретните предупредувачки знаци. Ако нема, остави ги полињата празни. Примерите се измислени и адресите се обичен текст.</p>
+        <div id="practice-app" hidden>
+          <div class="mail-demo practice-mail">
+            <h3 class="mail-title" id="practice-message" tabindex="-1"></h3>
+            <p id="practice-context" class="lesson-note"></p>
+            <dl class="practice-fields">
+              <dt>Од</dt><dd><span id="practice-sender"></span> &lt;<code id="practice-address"></code>&gt;</dd>
+              <dt>Наслов</dt><dd id="practice-subject"></dd>
+            </dl>
+            <p id="practice-body"></p>
+            <p id="practice-evidence" hidden><strong></strong> <code></code></p>
+          </div>
+          <form id="practice-form">
+            <fieldset>
+              <legend>Каква е пораката?</legend>
+              <div class="practice-options">
+                <label class="answer-option"><input type="radio" name="classification" value="legitimate" required> Легитимна</label>
+                <label class="answer-option"><input type="radio" name="classification" value="phishing" required> Phishing</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Кои предупредувачки знаци ги гледаш?</legend>
+              <div class="practice-options" id="practice-flags"></div>
+            </fieldset>
+            <p id="practice-feedback" class="lesson-note" role="status" tabindex="-1"></p>
+            <div class="control-row">
+              <button class="arcade-button" type="submit">Провери</button>
+              <button class="arcade-button" id="practice-next" type="button" hidden>Следна порака</button>
+              <button class="arcade-button" id="practice-retry" type="button">Почни одново</button>
+            </div>
+          </form>
+        </div>
+        <noscript><p>Вклучи JavaScript за да ја решиш интерактивната вежба.</p></noscript>
+      </section>
+
+      <section class="advent-section" id="checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Што научивме?</h2>
+        <ul>
+          <li>Прочитај ја целата адреса, дури и кога го препознаваш името.</li>
+          <li>Спореди го доменот на линкот со познатата адреса.</li>
+          <li>Провери дали барањето и прилогот се очекувани.</li>
+          <li>Застани кога некој те брза или бара тајни податоци.</li>
+          <li>Потврди преку независен канал и пријави сомнителна порака.</li>
+        </ul>
+      </section>
+
+      <section class="advent-section" id="fact" aria-labelledby="fact-title">
+        <h2 id="fact-title">Дали знаеше?</h2>
+        <p>Почнувајќи од Chrome 117, Chromium го замени катанчето во лентата за адреса со икона за контроли. Една причина била што луѓето го толкувале катанчето како знак дека можат да ѝ веруваат на страницата, иако тоа се однесувало на самата врска. <a href="https://blog.chromium.org/2023/10/">Chromium Blog, октомври 2023</a></p>
+      </section>
+
+      <section class="advent-section" id="references" aria-labelledby="references-title">
+        <h2 id="references-title">Извори</h2>
+        <ul>
+          <li><a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams" lang="en">FTC — How To Recognize and Avoid Phishing Scams</a></li>
+          <li><a href="https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-Phishing-Tip-Sheet.pdf" lang="en">CISA — Avoid Phishing Scams (PDF)</a></li>
+          <li><a href="https://www.ncsc.gov.uk/sites/default/files/2026-11/QR-Codes---whats-the-real-risk.pdf" lang="en">NCSC — QR Codes: What's the Real Risk? (PDF)</a></li>
+          <li><a href="https://blog.chromium.org/2023/05/an-update-on-lock-icon.html" lang="en">Chromium Blog — An Update on the Lock Icon</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><small>© 2026 kodiraj.mk</small></footer>
+</body>
+</html>
