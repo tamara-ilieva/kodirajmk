@@ -1,0 +1,71 @@
+.morse-lesson .lesson-subtitle { color: var(--ink); font-weight: 700; }
+.morse-examples { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .8rem; }
+.morse-examples code { border: 1px solid var(--line); padding: .3rem .55rem; }
+.history-timeline { margin: .9rem 0 0; }
+.history-timeline div { border-top: 1px solid var(--line); padding-block: .5rem; }
+.history-timeline dt { color: var(--green); font-weight: 700; }
+.history-timeline dd { margin: .2rem 0 0; }
+
+.signal-figure { margin: 1rem 0; }
+.signal-figure figcaption { font-weight: 700; }
+.timing-strip { display: flex; margin-block: .4rem; border: 1px solid var(--line); }
+.timing-strip span { flex: var(--units) 1 0; min-width: 0; text-align: center; }
+.timing-strip span + span { border-inline-start: 1px solid var(--line); }
+.timing-strip .pulse { background: var(--green); color: var(--paper); }
+
+.signal-panel { min-width: 0; margin-block: .85rem; border: 1px solid var(--line); }
+.morse-lesson .signal-panel-title { margin: 0; padding: .65rem .85rem; background: var(--green); color: var(--paper); font: 700 .95rem/1.4 var(--mono); }
+.signal-panel-body { padding: clamp(.6rem, 3vw, 1rem); }
+.signal-panel label { display: block; font-weight: 700; }
+.signal-panel :is(textarea, select, input[type="text"]) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: .2rem 0 .6rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: .45rem .55rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.signal-panel textarea { min-height: 4.6rem; resize: vertical; font-family: var(--mono); }
+.signal-panel textarea[readonly] { background: color-mix(in srgb, var(--green) 6%, var(--paper)); }
+.signal-panel button:disabled { opacity: .65; cursor: default; }
+.alphabet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.35rem, 1fr)); gap: .35rem; }
+.alphabet-grid button { display: grid; place-content: center; padding: .18rem .2rem; }
+.alphabet-grid button[aria-pressed="true"] { background: var(--green); color: var(--paper); }
+.alphabet-grid strong { font-size: 1rem; }
+.morse-readout { margin-block: .65rem; font: 700 1rem/1.5 var(--mono); }
+.light-consent { min-height: 44px; padding-block: .5rem; }
+.light-consent input, .player-settings input { accent-color: var(--green); }
+.player-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .5rem; }
+.player-settings input { display: block; width: 100%; min-height: 34px; margin: .2rem 0; }
+.signal-monitor { display: flex; align-items: center; gap: .85rem; min-height: 38px; }
+.signal-monitor span { width: 22px; height: 14px; border: 1px solid var(--line); background: var(--paper); }
+.signal-monitor span[data-active] { background: var(--green); }
+.signal-monitor code { font-size: 1.15rem; }
+.signal-static summary { min-height: 44px; padding-block: .55rem; color: var(--green); cursor: pointer; }
+.signal-timeline { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
+.signal-timeline code { display: inline-flex; align-items: center; border: 1px solid var(--line); padding: .25rem; }
+.signal-timeline code span {
+  display: inline-grid;
+  place-items: center;
+  width: calc(.55rem * var(--units));
+  height: 1.15rem;
+  border-inline-end: 1px solid var(--paper);
+  background: var(--green);
+  color: var(--paper);
+  font-size: .8rem;
+}
+.signal-timeline code span.gap { background: var(--paper); color: var(--muted); }
+.signal-timeline .break { color: var(--muted); font: .875rem var(--mono); }
+.signal-timeline code span.morse-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#exercise-feedback:empty { position: absolute; margin: 0; padding: 0; border: 0; }
