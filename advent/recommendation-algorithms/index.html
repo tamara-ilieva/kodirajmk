@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Како TikTok знае што сакаш да гледаш? — kodiraj.mk</title>
+  <meta name="description" content="Научи како работат персонализираните препораки со интерактивна лабораторија за филмови, рангирање и вежби.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/recommendation-algorithms/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="mk_MK">
+  <meta property="og:title" content="Како TikTok знае што сакаш да гледаш?">
+  <meta property="og:description" content="Recommendation Algorithms — интерактивна мини лекција за персонализирани препораки.">
+  <meta property="og:url" content="https://kodiraj.mk/advent/recommendation-algorithms/">
+  <meta property="og:image" content="https://kodiraj.mk/assets/images/social.png">
+  <meta property="article:published_time" content="2026-12-03T09:00:00+01:00">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/v2.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/easter-eggs.css?v=secret1">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="lesson.css">
+  <script src="../../assets/js/site.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements-data.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements.js?v=secret1" defer></script>
+  <script src="../../assets/js/themes.js?v=secret1" defer></script>
+  <script src="../../assets/js/easter-eggs.js?v=secret1" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release4" defer></script>
+  <script type="module" src="lesson.mjs"></script>
+</head>
+<body data-page="advent">
+  <main class="page content-page advent-page advent-lesson recommendations-lesson">
+    <div data-site-nav><nav class="site-nav" aria-label="Главна навигација"><a href="../../">Почетна</a><a href="../">Advent</a></nav></div>
+    <section class="advent-lock-screen content-heading advent-heading" data-advent-day="3" aria-labelledby="advent-lock-title">
+      <div>
+        <h1 id="advent-lock-title">Оваа лекција сè уште не е достапна.</h1>
+        <p>Ново знаење те очекува наскоро!</p>
+        <div data-advent-status></div>
+        <noscript><p>Вклучи JavaScript за да се провери дали лекцијата е достапна.</p></noscript>
+        <a class="arcade-button advent-calendar-link" href="../#day-03">Назад до Advent календарот</a>
+      </div>
+    </section>
+    <article hidden data-advent-content>
+      <header class="content-heading advent-heading">
+        <div>
+          <p class="lesson-day"><a href="../#day-03">Advent · Ден 03</a></p>
+          <h1>Како TikTok знае што сакаш да гледаш?</h1>
+          <p class="recommendation-subtitle">Recommendation Algorithms — алгоритмите зад персонализираните препораки</p>
+          <p><time datetime="2026-12-03">3 декември 2026</time> · Вештачка интелигенција и алгоритми · Почетно ниво · 8–12 мин. читање</p>
+        </div>
+      </header>
+
+      <section class="advent-section" aria-labelledby="intro-title">
+        <h2 id="intro-title">Дали алгоритмот те познава подобро од тебе?</h2>
+        <ul>
+          <li>Зошто TikTok ти препорачува видеа слични на оние што веќе ги гледаш?</li>
+          <li>Како Spotify ти препорачува нови песни?</li>
+          <li>Зошто двајца корисници на Netflix добиваат различни препораки?</li>
+          <li>Како онлајн продавниците одлучуваат кои производи да ти ги прикажат?</li>
+        </ul>
+        <p>Секоја од овие услуги избира што да прикаже од многу можни содржини. Системот препознава обрасци во податоците што ги има. Ако често гледаш видеа за скејтборд, може да процени дека ќе те интересира уште едно. Процената може и да згреши.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="definition-title">
+        <h2 id="definition-title">Што е Recommendation Algorithm?</h2>
+        <p>Алгоритам за препораки избира и подредува ставки за да ти помогне да најдеш нешто од голем каталог. Во стриминг услуга тоа може да биде филм, на социјална мрежа објава, во продавница производ, а во платформа за учење вежба за тема што ти оди потешко.</p>
+        <dl class="lesson-pairs">
+          <div><dt>Персонализирана препорака</dt><dd>Ти гледаш кратки документарци, па листата ти нуди нешто од тој жанр. Друг корисник може да добие поинаква листа.</dd></div>
+          <div><dt>Неперсонализирана препорака</dt><dd>„Најгледани филмови оваа недела“ е иста листа за сите ако се користат истите податоци.</dd></div>
+        </dl>
+        <p>Правило како „прикажи ги најновите видеа од избраната тема“ веќе е алгоритам. За него не е потребно машинско учење. Примерите подолу се поедноставени модели за учење. Платформите ги опишуваат само деловите од своите системи што ги објавуваат јавно.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Од каде алгоритмот знае што ни се допаѓа?</h2>
+        <dl class="lesson-pairs">
+          <div><dt>Експлицитни повратни информации</dt><dd>Директно кажуваш што ти се допаѓа. Притискаш „ми се допаѓа“ или „не ми се допаѓа“, даваш оцена, избираш интереси или зачувуваш омилена содржина.</dd></div>
+          <div><dt>Имплицитни повратни информации</dt><dd>Системот извлекува заклучок од кликови, пребарувања, време на гледање, прескокнувања, повторни гледања и претходни интеракции.</dd></div>
+        </dl>
+        <p>Можеби си гледал видео до крај затоа што те збунува, или си пребарувал тема за домашна задача. Однесувањето е сигнал со повеќе можни објаснувања.</p>
+        <div class="rec-panel" data-rec-demo hidden>
+          <h3 class="rec-panel-title">Симулиран профил</h3>
+          <div class="rec-panel-body">
+            <p>Во овој модел „Ми се допаѓа“ додава 3 поени, гледање до крај додава 1, а прескокнување одзема 1 до минимум 0. Пробај повеќе дејства за иста тема.</p>
+            <div id="profile-actions" class="rec-grid"></div>
+            <p id="profile-result" class="lesson-note" role="status"></p>
+            <button class="arcade-button" type="button" id="profile-reset">Ресетирај профил</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="advent-section" aria-labelledby="scoring-title">
+        <h2 id="scoring-title">Scoring &amp; Ranking</h2>
+        <p><strong>Критериум</strong> е услов, на пример „филмот трае до 100 минути“. <strong>Тежина</strong> е колку поени носи исполнет услов. Ги собираме поените во <strong>скор</strong>, па со <strong>рангирање</strong> ги редиме филмовите од најголемиот скор надолу.</p>
+        <div class="lesson-note">
+          <p><strong>Пример: „Сигнал“.</strong> Има научна фантастика, па добива 4 поени. Трае 95 минути, па добива 3. Има 52 гледања во симулацијата, под прагот од 70, па тука добива 0. Вкупно: <code>4 + 3 + 0 = 7</code>.</p>
+        </div>
+        <div class="rec-panel" data-rec-demo hidden>
+          <h3 class="rec-panel-title">Рангирање со тежини</h3>
+          <div class="rec-panel-body">
+            <div class="rec-grid" id="weight-controls">
+              <label>Научна фантастика · <output id="genre-value" for="genre-weight">4</output><input id="genre-weight" type="range" min="0" max="6" value="4"></label>
+              <label>До 100 минути · <output id="length-value" for="length-weight">3</output><input id="length-weight" type="range" min="0" max="6" value="3"></label>
+              <label>Барем 70 гледања · <output id="views-value" for="views-weight">2</output><input id="views-weight" type="range" min="0" max="6" value="2"></label>
+            </div>
+            <p class="fine-print">При ист скор, порано внесениот филм во каталогот е прв. Истото правило важи за сите рангирања во лабораторијата.</p>
+            <ol class="rec-results" id="weighted-results" aria-label="Ранг-листа со тежини" aria-live="polite"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="advent-section" aria-labelledby="content-title">
+        <h2 id="content-title">Content-Based Filtering</h2>
+        <p>Системот споредува особини на содржината, како жанр и ознаки, со твоите интереси или со филмови што си ги означил дека ти се допаѓаат. Ако ти се допаѓа филм со ознаки „мистерија“ и „драма“, друг филм со двете ознаки има две совпаѓања.</p>
+        <div class="rec-panel" data-rec-demo hidden>
+          <h3 class="rec-panel-title">Најди слични филмови</h3>
+          <div class="rec-panel-body">
+            <fieldset><legend>Кои филмови ти се допаѓаат?</legend><div class="rec-grid" id="content-picks"></div></fieldset>
+            <p class="fine-print">Секоја различна совпадната ознака носи 1 поен. Избраните филмови се изоставени од резултатот.</p>
+            <div id="content-results" aria-live="polite"></div>
+          </div>
+        </div>
+        <p>Овој пристап може да предложи филм со малку гледања, штом има опис. Квалитетот зависи од ознаките, а постојаното барање сличност може да го стесни изборот.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="collaborative-title">
+        <h2 id="collaborative-title">Collaborative Filtering</h2>
+        <p>Ако двајца корисници имаат слични оценки за истите филмови, на едниот може да му се допадне и филм што другиот го оценил високо. Во овој пристап може да се добие препорака и без податок за жанрот.</p>
+        <p>Во матрицата споредуваме само филмови што ги оценивте и ти и другиот корисник. Иста оцена додава 1 на сличноста, спротивна одзема 1. Гласовите од корисници со позитивна сличност влегуваат во скорот за неоценет филм. Нивното „ми се допаѓа“ ја додава сличноста, а „не ми се допаѓа“ ја одзема.</p>
+        <div class="rec-panel" data-rec-demo hidden>
+          <h3 class="rec-panel-title">Матрица на оценки</h3>
+          <div class="rec-panel-body">
+            <p class="fine-print" id="matrix-key">+ = ми се допаѓа, − = не ми се допаѓа, — = без оцена. Промени оценка во твојата колона.</p>
+            <div class="matrix-scroll" tabindex="0" role="region" aria-label="Матрица на филмови и оцени" aria-describedby="matrix-key">
+              <table class="rating-matrix" id="rating-matrix"><caption>Симулација со четири измислени корисници</caption><thead></thead><tbody></tbody><tfoot></tfoot></table>
+            </div>
+            <div id="matrix-results" aria-live="polite"></div>
+          </div>
+        </div>
+        <p>Ако нема заеднички оценки, сличноста е 0. Во нашиот модел едно совпаѓање може да влијае на резултатот, иако е слаб доказ за заеднички вкус.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="hybrid-title">
+        <h2 id="hybrid-title">Hybrid Recommendation Systems</h2>
+        <p>Платформа може да собере кандидати од повеќе извори: неколку слични филмови според ознаките, неколку од корисници со слични оценки и неколку популарни наслови. Потоа може да пререди според контекст, на пример да даде предност на пократок филм ако корисникот побарал нешто за пауза.</p>
+        <p>Модел со машинско учење може да научи обрасци од многу интеракции и да помогне во рангирањето. Кога каталогот е мал или има малку податоци, едноставно правило често е полесно за проверка и објаснување.</p>
+      </section>
+
+      <section class="advent-section" id="simulator" aria-labelledby="simulator-title">
+        <h2 id="simulator-title">Recommendation Engine Simulator</h2>
+        <p>Избери интереси, оцени неколку филмови и спореди ги методите. За collaborative пробај да ги оцениш „Орбита“ и „Сцената“ и види што се менува со спротивни оценки.</p>
+        <div class="rec-panel" data-rec-demo hidden>
+          <h3 class="rec-panel-title">Филмска лабораторија · 12 наслови</h3>
+          <div class="rec-panel-body">
+            <form id="sim-form">
+              <fieldset><legend>Твои интереси</legend><div class="rec-grid" id="sim-interests"></div></fieldset>
+              <fieldset><legend>Каталог и твои оценки</legend><div class="rec-grid" id="sim-catalog"></div></fieldset>
+              <label for="sim-method">Метод за препорака</label>
+              <select id="sim-method"><option value="popularity">Популарност</option><option value="content">Content-based</option><option value="collaborative">Collaborative</option></select>
+              <p class="fine-print" id="sim-method-note"></p>
+              <div class="control-row"><button class="arcade-button" type="submit">Генерирај препораки</button><button class="arcade-button" type="reset">Ресетирај</button></div>
+            </form>
+            <div id="sim-results" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="fine-print">Сите податоци се измислени. Изборот се обработува во оваа страница и се губи кога ќе ја затвориш или освежиш.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="cold-start-title">
+        <h2 id="cold-start-title">Cold Start Problem</h2>
+        <p>Нов корисник нема историја, а нов филм нема оценки. Во двата случаи алгоритмот има помалку докази. На почеток може да побара интереси, да понуди популарни ставки или да испроба различни жанрови. За нов филм може да се потпре на описот и ознаките додека пристигнат оценки.</p>
+        <dl class="lesson-pairs">
+          <div><dt>Нов профил</dt><dd>0 оценки. Избран интерес: музика. Почетната листа може да вклучи музички филмови и неколку различни жанрови.</dd></div>
+          <div><dt>Профил со историја</dt><dd>Повеќе оценки за музички филмови и драми. Системот може да ги споредува ознаките и да бара корисници со слични оценки.</dd></div>
+        </dl>
+      </section>
+
+      <section class="advent-section" aria-labelledby="bubbles-title">
+        <h2 id="bubbles-title">Filter Bubbles &amp; Echo Chambers</h2>
+        <p><strong>Filter bubble</strong> е стеснета изложеност на различни теми или гледишта, на пример кога персонализираната листа постојано ти прикажува нешто слично. Во <strong>echo chamber</strong>, луѓето во група постојано си ги потврдуваат истите ставови и ретко слушаат спротивни. Изборот кого следиме, групите во кои учествуваме и препораките можат заедно да влијаат на тоа.</p>
+        <div class="rec-panel" data-rec-demo hidden>
+          <h3 class="rec-panel-title">Два доводи, ист корисник</h3>
+          <div class="rec-panel-body">
+            <label for="feed-topic">Тема што најчесто ја отвораш</label><select id="feed-topic"></select>
+            <p>Првиот довод избира четири објави од омилената тема. Вториот задржува две и додава по една објава од другите две теми.</p>
+            <div class="rec-grid" id="feed-results" aria-live="polite"></div>
+          </div>
+        </div>
+        <p>Разновидноста помага да откриваш нови теми. Мешавина од теми сама по себе не значи дека си видел различни гледишта на иста тема.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="goals-title">
+        <h2 id="goals-title">Дали најдобрата препорака е секогаш најдобра за корисникот?</h2>
+        <p>Резултатот зависи од тоа што системот се обидува да подобри. Видео со сензационален наслов може да донесе повеќе кликови. Долго видео може да донесе повеќе минути гледање. Ниту едното не кажува дали ти било корисно.</p>
+        <dl class="lesson-pairs">
+          <div><dt>Ангажман и продажба</dt><dd>Кликови, реакции, минути гледање и купувања се различни мерки. Истиот филм или производ може да се рангира различно според секоја.</dd></div>
+          <div><dt>Задоволство и учење</dt><dd>Дали корисникот бил задоволен? Дали по предложената вежба може сам да реши слична задача? Овие цели може да дадат предност на друга содржина.</dd></div>
+        </dl>
+        <p>Дизајнерите треба да проверат кои содржини стануваат повидливи, кој останува изоставен и дали рангирањето им штети на корисниците. Платформата може да објасни зошто нешто е прикажано и да понуди избор како да се менува доводот.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Приватност и кориснички податоци</h2>
+        <p>Избран жанр е доволен за основна филмска листа. Долга историја поврзана со сметка може да помогне за попрецизна процена, но може да открие навики или да доведе до погрешни претпоставки. Споделен уред, случаен клик и истражување за училиште лесно го менуваат впечатокот.</p>
+        <ul>
+          <li>Провери кои интеракции ги чува услугата и кои поставки можеш да ги смениш.</li>
+          <li>Користи „не ме интересира“, избриши ставка од историјата или ресетирај ги препораките каде што постои таква опција.</li>
+          <li>Ограничи дозволи што не ти се потребни и побарај хронолошки или неперсонализиран довод каде што е достапен.</li>
+        </ul>
+      </section>
+
+      <section class="advent-section" id="practice" aria-labelledby="practice-title">
+        <h2 id="practice-title">Вежби: од метод до препорака</h2>
+        <p>Прво препознај го пристапот, потоа пресметај скор, подреди филмови и предложи подобрување.</p>
+        <div class="rec-panel" data-rec-demo hidden>
+          <h3 class="rec-panel-title" id="exercise-title" tabindex="-1"></h3>
+          <div class="rec-panel-body">
+            <p id="exercise-progress" class="fine-print"></p>
+            <form id="exercise-form">
+              <fieldset><legend id="exercise-prompt"></legend><div id="exercise-options" class="quiz-options"></div></fieldset>
+              <div class="control-row">
+                <button class="arcade-button" type="submit">Провери</button>
+                <button class="arcade-button" id="exercise-next" type="button" hidden>Следна вежба</button>
+                <button class="arcade-button" id="exercise-retry" type="button">Почни одново</button>
+              </div>
+              <p id="exercise-feedback" class="lesson-note" role="status" tabindex="-1"></p>
+            </form>
+          </div>
+        </div>
+        <noscript><p>Вклучи JavaScript за да ги користиш симулациите и вежбите.</p></noscript>
+      </section>
+
+      <section class="advent-section" aria-labelledby="summary-title">
+        <h2 id="summary-title">Што научивме?</h2>
+        <ul>
+          <li>Системот избира и рангира содржини според цел. Критериумите и нивните тежини го менуваат редоследот.</li>
+          <li>Оцената е директен сигнал. Кликот и времето на гледање бараат толкување.</li>
+          <li>Content-based пристапот споредува особини. Collaborative пристапот бара обрасци во интеракциите на повеќе луѓе.</li>
+          <li>Кај cold start, нов корисник или нова ставка имаат малку историја. Ознаки и избрани интереси помагаат за почетна препорака.</li>
+          <li>Разновидноста го намалува ризикот од filter bubble. Дизајнерите треба да внимаваат што оптимизираат и да им дадат на корисниците контроли за приватност.</li>
+        </ul>
+      </section>
+
+      <section class="advent-section" aria-labelledby="fact-title">
+        <h2 id="fact-title">Дали знаеше?</h2>
+        <p>Уште во 1994 година, GroupLens користел оценки од читатели со сличен вкус за да процени кои објави на Usenet би му биле интересни на одреден читател. Препораките тогаш помагале да се прегледуваат дискусии, многу пред денешните видео доводи. <a href="https://files.grouplens.org/papers/algorithmstouserexperience.pdf" lang="en">GroupLens — From algorithms to user experience (PDF)</a></p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="references-title">
+        <h2 id="references-title">Извори</h2>
+        <ul lang="en">
+          <li><a href="https://developers.google.com/machine-learning/recommendation/overview/types">Google for Developers — Recommendation systems overview</a></li>
+          <li><a href="https://developers.google.com/machine-learning/recommendation/content-based/summary">Google for Developers — Content-based filtering advantages and disadvantages</a></li>
+          <li><a href="https://developers.google.com/machine-learning/recommendation/collaborative/basics">Google for Developers — Collaborative filtering</a></li>
+          <li><a href="https://developers.google.com/machine-learning/recommendation/dnn/re-ranking">Google for Developers — Re-ranking and diversity</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/fabric/data-science/retail-recommend-model">Microsoft Learn — Recommendation tutorial and cold start</a></li>
+          <li><a href="https://newsroom.tiktok.com/how-tik-tok-recommends-video-for-you?lang=en-MY">TikTok Newsroom — How TikTok recommends videos #ForYou</a></li>
+          <li><a href="https://reutersinstitute.politics.ox.ac.uk/echo-chambers-filter-bubbles-and-polarisation-literature-review">Reuters Institute, University of Oxford — Echo chambers and filter bubbles</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><small>© 2026 kodiraj.mk</small></footer>
+</body>
+</html>
