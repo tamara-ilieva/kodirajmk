@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 — Challenge #02</title>
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="carol.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release3" defer></script>
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="decoration-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-star" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M32 3 41 21 61 24 47 39 50 60 32 50 14 60 17 39 3 24 23 21Z"/>
+      <path fill="none" stroke="var(--paper)" stroke-opacity=".49" stroke-width="2" d="M32 11 26 26 12 28m16 18-8 4 2-13"/>
+    </symbol>
+    <symbol id="icon-gift" viewBox="0 0 64 64">
+      <path fill="none" stroke="currentColor" stroke-width="5" d="M32 22C8 22 12 0 23 10c4 3 7 8 9 12Zm0 0C56 22 52 0 41 10c-4 3-7 8-9 12Z"/>
+      <path fill="currentColor" d="M5 23h54v10H5zm4 13h46v23H9z"/>
+      <path fill="var(--paper)" d="M28 23h8v36h-8z"/>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 64 64">
+      <path fill="none" stroke="currentColor" stroke-width="4" d="M27 13V9a5 5 0 1 1 10 0v4"/>
+      <path fill="currentColor" d="M32 12c12 0 20 9 20 21v8l7 8v4H5v-4l7-8v-8c0-12 8-21 20-21Zm-6 43h12a6 6 0 1 1-12 0Z"/>
+      <path fill="none" stroke="var(--paper)" stroke-opacity=".52" stroke-width="2" d="M17 33q0-10 8-14M11 49h42"/>
+    </symbol>
+    <symbol id="icon-ornament" viewBox="0 0 64 64">
+      <path fill="none" stroke="currentColor" stroke-width="3" d="M28 11V7a4 4 0 0 1 8 0v4"/>
+      <path fill="currentColor" d="M25 10h14v9H25z"/>
+      <circle fill="currentColor" cx="32" cy="37" r="23"/>
+      <path fill="none" stroke="var(--paper)" stroke-opacity=".8" stroke-width="3" d="M11 30h42M11 44h42"/>
+      <path fill="var(--paper)" d="m32 32 5 5-5 5-5-5Z"/>
+    </symbol>
+  </svg>
+  <main class="window challenge-lock-screen" lang="mk" data-advent-day="2" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole OS</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">Овој предизвик сè уште не е достапен.</h1>
+      <p>Новиот предизвик те очекува наскоро!</p>
+      <div data-advent-status></div>
+      <noscript><p>Вклучи JavaScript за да се провери дали предизвикот е достапен.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-02">Назад до Advent календарот</a>
+    </div>
+  </main>
+  <main class="desktop lighting-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole OS</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-02T20:20">02 DEC 2026 | 20:20</time>
+      </div>
+      <div class="lighting-hero">
+        <div>
+          <h1>THE GRINCH PROTOCOL 2026</h1>
+          <p class="challenge-title mono"><span>CHALLENGE #02</span> — SILENT NIGHT? NOT QUITE.</p>
+        </div>
+        <button class="grinch-tag mono" type="button" aria-label="Outsmart me. If you can. Play a Grinch prank with sound." title="Grinch prank with sound" data-grinch-trigger disabled>OUTSMART ME.<br> IF YOU CAN.</button>
+      </div>
+    </header>
+
+    <section class="window alert" aria-labelledby="alert-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="alert-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> NORTH POLE SYSTEM ALERT</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content alert-content">
+        <p class="alert-status mono">LIGHTING CONTROLLER COMPROMISED</p>
+        <p>An unauthorized transmission has been detected in the Christmas lighting system.</p>
+        <p>Manual override required.</p>
+      </div>
+    </section>
+
+    <div class="evidence-windows">
+      <section class="window evidence-window controller" aria-labelledby="controller-title">
+        <header class="title-bar">
+          <h2 class="app-label" id="controller-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> CHRISTMAS LIGHTING CONTROLLER</h2>
+          <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+        </header>
+        <p class="evidence-caption mono">INTERCEPTED TRANSMISSION / 02</p>
+        <div class="controller-content">
+          <ul class="light-legend mono" aria-label="Morse light legend">
+            <li><i class="bulb" aria-hidden="true"></i> SHORT / DOT</li>
+            <li><i class="bulb bulb-long" aria-hidden="true"></i> LONG / DASH</li>
+          </ul>
+          <div class="signals">
+          <div class="signal-row">
+            <h3 class="mono">SIGNAL 01</h3>
+            <div class="signal-wire">
+              <span class="signal-letter" role="img" aria-label="Short, Long, Short"><i class="bulb"></i><i class="bulb bulb-long"></i><i class="bulb"></i></span>
+              <span class="signal-letter" role="img" aria-label="Short"><i class="bulb"></i></span>
+              <span class="signal-letter" role="img" aria-label="Short, Long"><i class="bulb"></i><i class="bulb bulb-long"></i></span>
+              <span class="signal-letter" role="img" aria-label="Long, Short, Short"><i class="bulb bulb-long"></i><i class="bulb"></i><i class="bulb"></i></span>
+            </div>
+          </div>
+          <div class="signal-row">
+            <h3 class="mono">SIGNAL 02</h3>
+            <div class="signal-wire">
+              <span class="signal-letter" role="img" aria-label="Long, Long, Short"><i class="bulb bulb-long"></i><i class="bulb bulb-long"></i><i class="bulb"></i></span>
+              <span class="signal-letter" role="img" aria-label="Short, Long, Short"><i class="bulb"></i><i class="bulb bulb-long"></i><i class="bulb"></i></span>
+              <span class="signal-letter" role="img" aria-label="Short"><i class="bulb"></i></span>
+              <span class="signal-letter" role="img" aria-label="Short"><i class="bulb"></i></span>
+              <span class="signal-letter" role="img" aria-label="Long, Short"><i class="bulb bulb-long"></i><i class="bulb"></i></span>
+            </div>
+          </div>
+          <div class="signal-row">
+            <h3 class="mono">SIGNAL 03</h3>
+            <div class="signal-wire">
+              <span class="signal-letter" role="img" aria-label="Short, Short, Short"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></span>
+              <span class="signal-letter" role="img" aria-label="Long"><i class="bulb bulb-long"></i></span>
+              <span class="signal-letter" role="img" aria-label="Short, Long"><i class="bulb"></i><i class="bulb bulb-long"></i></span>
+              <span class="signal-letter" role="img" aria-label="Short, Long, Short"><i class="bulb"></i><i class="bulb bulb-long"></i><i class="bulb"></i></span>
+              <span class="signal-letter" role="img" aria-label="Short, Short, Short"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></span>
+            </div>
+          </div>
+          </div>
+        </div>
+        <footer class="evidence-caption controller-status mono"><span>TRANSMISSION COMPLETE</span><span>3 WORDS RECEIVED</span></footer>
+      </section>
+
+      <section class="window evidence-window" aria-labelledby="inventory-title">
+        <header class="title-bar">
+          <h2 class="app-label" id="inventory-title"><span class="pixel-icon icon-tree" aria-hidden="true"></span> CHRISTMAS DECORATION INVENTORY</h2>
+          <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+        </header>
+        <p class="evidence-caption mono">16 OBJECTS FOUND</p>
+        <ol class="inventory-grid">
+          <li class="inventory-cell">
+            <svg class="decoration red" viewBox="0 0 64 64" role="img" aria-label="star"><use href="#icon-star"/></svg>
+            <span class="object-color">Red</span>
+            <strong class="object-digit mono">7</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration green" viewBox="0 0 64 64" role="img" aria-label="gift"><use href="#icon-gift"/></svg>
+            <span class="object-color">Green</span>
+            <strong class="object-digit mono">2</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration green" viewBox="0 0 64 64" role="img" aria-label="star"><use href="#icon-star"/></svg>
+            <span class="object-color">Green</span>
+            <strong class="object-digit mono">5</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration gold" viewBox="0 0 64 64" role="img" aria-label="bell"><use href="#icon-bell"/></svg>
+            <span class="object-color">Gold</span>
+            <strong class="object-digit mono">9</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration green" viewBox="0 0 64 64" role="img" aria-label="Round ornament"><use href="#icon-ornament"/></svg>
+            <span class="object-color">Green</span>
+            <strong class="object-digit mono">4</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration gold" viewBox="0 0 64 64" role="img" aria-label="star"><use href="#icon-star"/></svg>
+            <span class="object-color">Gold</span>
+            <strong class="object-digit mono">6</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration red" viewBox="0 0 64 64" role="img" aria-label="gift"><use href="#icon-gift"/></svg>
+            <span class="object-color">Red</span>
+            <strong class="object-digit mono">1</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration green" viewBox="0 0 64 64" role="img" aria-label="star"><use href="#icon-star"/></svg>
+            <span class="object-color">Green</span>
+            <strong class="object-digit mono">8</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration green" viewBox="0 0 64 64" role="img" aria-label="star"><use href="#icon-star"/></svg>
+            <span class="object-color">Green</span>
+            <strong class="object-digit mono">3</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration green" viewBox="0 0 64 64" role="img" aria-label="bell"><use href="#icon-bell"/></svg>
+            <span class="object-color">Green</span>
+            <strong class="object-digit mono">7</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration red" viewBox="0 0 64 64" role="img" aria-label="star"><use href="#icon-star"/></svg>
+            <span class="object-color">Red</span>
+            <strong class="object-digit mono">0</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration gold" viewBox="0 0 64 64" role="img" aria-label="Round ornament"><use href="#icon-ornament"/></svg>
+            <span class="object-color">Gold</span>
+            <strong class="object-digit mono">2</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration green" viewBox="0 0 64 64" role="img" aria-label="gift"><use href="#icon-gift"/></svg>
+            <span class="object-color">Green</span>
+            <strong class="object-digit mono">6</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration gold" viewBox="0 0 64 64" role="img" aria-label="star"><use href="#icon-star"/></svg>
+            <span class="object-color">Gold</span>
+            <strong class="object-digit mono">4</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration green" viewBox="0 0 64 64" role="img" aria-label="star"><use href="#icon-star"/></svg>
+            <span class="object-color">Green</span>
+            <strong class="object-digit mono">1</strong>
+          </li>
+          <li class="inventory-cell">
+            <svg class="decoration red" viewBox="0 0 64 64" role="img" aria-label="bell"><use href="#icon-bell"/></svg>
+            <span class="object-color">Red</span>
+            <strong class="object-digit mono">8</strong>
+          </li>
+        </ol>
+        <footer class="evidence-caption mono">SCAN ORDER: LEFT TO RIGHT / TOP TO BOTTOM</footer>
+      </section>
+    </div>
+
+    <section class="window mission" lang="mk" aria-labelledby="mission-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="mission-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> ТВОЈАТА МИСИЈА</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content mission-content">
+        <p>Grinch ја презел контролата врз системот за божиќно осветлување на Северниот Пол. Светилките кријат инструкција што ќе ти помогне да го откриеш тајниот код.</p>
+        <ol>
+          <li>Анализирај ги кратките и долгите светилки.</li>
+          <li>Декодирај ја скриената порака со помош на Morse Code.</li>
+          <li>Примени ја декодираната инструкција врз Christmas Decoration Inventory.</li>
+          <li>Читај ги избраните објекти од лево кон десно, почнувајќи од најгорниот ред.</li>
+        </ol>
+        <p>Пронајди го четирицифрениот код за враќање на контролата врз системот.</p>
+        <p class="answer-format">Формат на одговор: <code>XXXX</code></p>
+        <p>Поднеси го финалниот код преку приложената Google форма.</p>
+      </div>
+    </section>
+
+    <footer class="terminal-strip mono">
+      <span class="terminal-prompt" aria-hidden="true">&gt;_</span>
+      <blockquote>"Understanding my message is only half the challenge." <cite>— The Grinch</cite></blockquote>
+      <span class="winter-stars" aria-hidden="true">✦ ❄ ✦</span>
+    </footer>
+    <div class="taskbar" aria-hidden="true">
+      <span class="taskbar-start app-label"><span class="pixel-icon icon-tree"></span> Start</span>
+      <span class="taskbar-app app-label"><span class="pixel-icon icon-file"></span> Lighting Controller</span>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+  <template data-grinch-prank>
+    <div class="grinch-prank grinch-prank--carol">
+      <div class="prank-visual prank-carol" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span><span>♫</span><span>♪</span></div>
+      <p lang="en">I replaced the carols with elevator music. Festive enough?</p>
+    </div>
+  </template>
+</body>
+</html>

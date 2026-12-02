@@ -1,0 +1,132 @@
+.lighting-desktop {
+  --bulb: 21px;
+  --bulb-color: #a8e85e;
+  --board: #253327;
+}
+
+.decoration-defs { position: absolute; }
+
+.lighting-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block-start: 12px;
+}
+
+.grinch-tag {
+  flex: none;
+  border: 2px solid var(--edge-dark);
+  border-inline-start: 5px solid var(--red);
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.alert-content { display: grid; gap: 6px; }
+.alert-status { font-weight: 700; }
+
+.evidence-windows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  min-height: 0;
+}
+
+.evidence-window { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+
+.evidence-caption {
+  padding: 12px 16px;
+  border-block: 1px solid var(--edge-dark);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.controller-content {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 20px;
+  padding: 22px;
+  background: var(--board);
+  color: var(--paper);
+}
+
+.light-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  padding: 12px 14px;
+  border: 1px solid var(--edge-dark);
+  list-style: none;
+  font-size: 22px;
+}
+
+.light-legend li { display: flex; align-items: center; gap: 10px; }
+.bulb { display: inline-block; flex: none; width: var(--bulb); height: var(--bulb); border-radius: 999px; background: var(--bulb-color); box-shadow: 0 0 5px #a8e85680; }
+.bulb-long { width: calc(var(--bulb) * 3); }
+.signals { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+.signal-row {
+  display: grid;
+  align-content: center;
+  gap: 22px;
+  border: 1px solid var(--edge-dark);
+  padding: 18px;
+  background: var(--desktop);
+}
+
+.signal-row h3 { color: var(--paper); font-size: 24px; }
+.signal-wire { display: flex; align-items: center; gap: 14px; border-block-start: 2px solid var(--edge-dark); padding-block-start: 10px; }
+.signal-letter { display: flex; align-items: center; flex: none; gap: 7px; border: 1px solid var(--edge-dark); padding: 8px; }
+.controller-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  background: var(--well);
+  list-style: none;
+}
+
+.inventory-cell {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 10px 4px;
+  border: 2px solid var(--edge-dark);
+  background: var(--paper);
+}
+
+.decoration { width: 112px; max-width: 85%; height: auto; aspect-ratio: 1; }
+.decoration.green { color: #39713c; }
+.decoration.red { color: #b33340; }
+.decoration.gold { color: #9a600d; }
+.object-color { margin-block-start: 8px; color: var(--text-muted); font-size: 22px; }
+.object-digit { font-size: 43px; line-height: 1.1; }
+.answer-format { justify-self: start; padding: 4px 9px; border: 2px solid var(--rule); }
+.answer-format code { font-weight: 700; }
+.lighting-desktop .taskbar-start { cursor: default; }
+
+@media screen and (max-width: 1150px) {
+  .lighting-desktop { --bulb: clamp(8px, 2.5vw, 20px); }
+  .lighting-hero { flex-wrap: wrap; gap: .6rem; }
+  .grinch-tag { font-size: .875rem; }
+  .grinch-tag br { display: none; }
+  .evidence-windows { grid-template-columns: minmax(0, 1fr); }
+  .evidence-window { grid-template-rows: auto auto auto auto; }
+  .evidence-caption, .light-legend, .signal-row h3 { font-size: .875rem; }
+  .controller-content, .signals { gap: .65rem; }
+  .controller-content, .signal-row, .inventory-grid { padding: .65rem; }
+  .signal-row { gap: .55rem; }
+  .signal-wire { flex-wrap: wrap; gap: clamp(4px, 1.3vw, 14px); }
+  .signal-letter { gap: clamp(2px, .7vw, 7px); padding: clamp(3px, .7vw, 8px); }
+  .inventory-grid { grid-template-rows: none; gap: .35rem; }
+  .decoration { width: 75px; }
+  .object-color { font-size: .875rem; }
+  .object-digit { font-size: 1.5rem; }
+  .lighting-desktop .taskbar { position: static; }
+}
