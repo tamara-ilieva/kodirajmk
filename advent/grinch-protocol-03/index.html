@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 — Challenge #03</title>
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../grinch-protocol-02/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css?v=socks">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release3" defer></script>
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="decoration-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-game" viewBox="0 0 40 40"><path d="M10 14h20l5 14-3 4-8-6h-8l-8 6-3-4zM12 21h8m-4-4v8m10-4h1m3 3h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-science" viewBox="0 0 40 40"><path d="M15 6h10m-8 0v12L8 33h24L23 18V6M12 26h16m-11 4h1m5-7h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-art" viewBox="0 0 40 40"><path d="M34 19c0 6-6 5-9 5-6 0 1 9-6 9C10 33 5 26 5 20S12 7 20 7c9 0 14 6 14 12ZM13 16h1m6-4h1m6 5h1m-16 7h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 40 40"><path d="M20 5a15 15 0 1 0 0 30 15 15 0 0 0 0-30Zm0 9 6 4-2 7h-8l-2-7zm0 0V5m6 13 8-3M24 25l5 7m-13-7-5 7m3-14-8-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 40 40"><path d="M5 9h10l5 4 5-4h10v21H25l-5 4-5-4H5zm15 4v21M9 16h6m-6 5h6m10-5h6m-6 5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-music" viewBox="0 0 40 40"><path d="M7 22v-3a13 13 0 0 1 26 0v3M7 21h5v12H7l-3-3v-6zm26 0h-5v12h5l3-3v-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-blocks" viewBox="0 0 40 40"><path d="M5 17h30v15H5zm5 0v-6h7v6m6 0v-6h7v6m-10 0v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-socks" viewBox="0 0 40 40"><path d="M10 5h11v15l-8 8H5l-3-4 8-9Zm0 5h11m4 1h11v15l-7 8h-9l-3-4 8-9zm0 5h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 40 40"><path d="M5 13h7l3-5h10l3 5h7v18H5zm15 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm11 1h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="icon-avatar" viewBox="0 0 40 40"><path d="M14 7h12v12l-3 3h-6l-3-3zm-6 26v-6l7-4 5 4 5-4 7 4v6zM17 13h1m4 0h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  </svg>
+  <main class="window challenge-lock-screen" lang="mk" data-advent-day="3" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole OS</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">Овој предизвик сè уште не е достапен.</h1>
+      <p>Новиот предизвик те очекува наскоро!</p>
+      <div data-advent-status></div>
+      <noscript><p>Вклучи JavaScript за да се провери дали предизвикот е достапен.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-03">Назад до Advent календарот</a>
+    </div>
+  </main>
+  <main class="desktop recommendation-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole OS</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-03T20:20">03 DEC 2026 | 20:20</time>
+      </div>
+      <div class="lighting-hero">
+        <div>
+          <h1>THE GRINCH PROTOCOL 2026</h1>
+          <p class="challenge-title mono"><span>CHALLENGE #03</span> — EVERYONE GETS SOCKS</p>
+        </div>
+        <button class="grinch-tag mono" type="button" aria-label="Outsmart me. If you can. Play a Grinch prank." title="Grinch prank" data-grinch-trigger disabled>OUTSMART ME.<br> IF YOU CAN.</button>
+      </div>
+    </header>
+
+    <section class="window engine" aria-labelledby="engine-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="engine-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> NORTH POLE RECOMMENDATION ENGINE</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content engine-content">
+        <svg class="engine-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-socks"/></svg>
+        <div class="engine-summary">
+          <p class="engine-status mono">ALGORITHM COMPROMISED</p>
+          <p><strong>PERSONALIZATION FAILURE DETECTED</strong></p>
+          <p>Historical algorithm records recovered. Manual recommendation required.</p>
+        </div>
+        <ul class="engine-records mono">
+          <li>USER-01 → SOCKS</li>
+          <li>USER-02 → SOCKS</li>
+          <li>USER-03 → SOCKS</li>
+          <li>USER-04 → SOCKS</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="database-windows">
+      <section class="window products" aria-labelledby="products-title">
+        <header class="title-bar">
+        <h2 class="app-label" id="products-title"><span class="pixel-icon icon-tree" aria-hidden="true"></span> NORTH POLE GIFT DATABASE</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+        <p class="evidence-caption mono">9 PRODUCTS LOADED</p>
+        <ul class="gift-grid">
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-game"/></svg><p class="record-id mono">GIFT-01</p></div>
+            <h3>Gaming Controller</h3>
+            <p class="gift-tags">Gaming, Technology</p>
+          </li>
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-science"/></svg><p class="record-id mono">GIFT-02</p></div>
+            <h3>Science Kit</h3>
+            <p class="gift-tags">Science, Technology</p>
+          </li>
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-art"/></svg><p class="record-id mono">GIFT-03</p></div>
+            <h3>Art Set</h3>
+            <p class="gift-tags">Art, Creativity</p>
+          </li>
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-ball"/></svg><p class="record-id mono">GIFT-04</p></div>
+            <h3>Football</h3>
+            <p class="gift-tags">Sports, Outdoors</p>
+          </li>
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-book"/></svg><p class="record-id mono">GIFT-05</p></div>
+            <h3>Adventure Book</h3>
+            <p class="gift-tags">Reading, Adventure</p>
+          </li>
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-music"/></svg><p class="record-id mono">GIFT-06</p></div>
+            <h3>Headphones</h3>
+            <p class="gift-tags">Music, Technology</p>
+          </li>
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-blocks"/></svg><p class="record-id mono">GIFT-07</p></div>
+            <h3>LEGO Set</h3>
+            <p class="gift-tags">Creativity, Technology</p>
+          </li>
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-socks"/></svg><p class="record-id mono">GIFT-08</p></div>
+            <h3>Socks</h3>
+            <p class="gift-tags">Fashion</p>
+          </li>
+          <li class="gift-record">
+            <div class="gift-heading"><svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-camera"/></svg><p class="record-id mono">GIFT-09</p></div>
+            <h3>Camera</h3>
+            <p class="gift-tags">Art, Technology</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="window algorithm" aria-labelledby="algorithm-title">
+        <header class="title-bar">
+        <h2 class="app-label" id="algorithm-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> RECOVERED ALGORITHM LOGS</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+        <p class="evidence-caption mono">DATA RECOVERED BEFORE SYSTEM SABOTAGE</p>
+        <div class="window-content logs-content">
+          <table class="logs-table" aria-labelledby="algorithm-title">
+            <thead><tr><th scope="col">Matching interests</th><th scope="col">On wishlist</th><th scope="col">Score</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>NO</td><td>10</td></tr>
+              <tr><td>2</td><td>NO</td><td>20</td></tr>
+              <tr><td>0</td><td>YES</td><td>15</td></tr>
+              <tr><td>1</td><td>YES</td><td>25</td></tr>
+              <tr><td>2</td><td>YES</td><td>35</td></tr>
+              <tr><td>0</td><td>NO</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <div class="logs-status mono">
+            <p>SCORING RULES: CORRUPTED</p>
+            <p>HISTORICAL RECORDS: AVAILABLE</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="window profiles" aria-labelledby="profiles-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="profiles-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> SANTA'S USER DATABASE</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <p class="evidence-caption mono">4 USERS REQUIRE NEW RECOMMENDATIONS</p>
+      <ul class="profile-grid">
+        <li class="profile-record">
+          <svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-avatar"/></svg>
+          <div class="profile-heading"><p class="record-id mono">USER-01</p><h3>Emma</h3></div>
+          <dl class="profile-data"><dt>Interests</dt><dd>Science, Technology</dd><dt>Wishlist</dt><dd>Science Kit</dd></dl>
+        </li>
+        <li class="profile-record">
+          <svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-avatar"/></svg>
+          <div class="profile-heading"><p class="record-id mono">USER-02</p><h3>Oliver</h3></div>
+          <dl class="profile-data"><dt>Interests</dt><dd>Sports, Outdoors</dd><dt>Wishlist</dt><dd>Headphones</dd></dl>
+        </li>
+        <li class="profile-record">
+          <svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-avatar"/></svg>
+          <div class="profile-heading"><p class="record-id mono">USER-03</p><h3>Mia</h3></div>
+          <dl class="profile-data"><dt>Interests</dt><dd>Art, Creativity</dd><dt>Wishlist</dt><dd>LEGO Set</dd></dl>
+        </li>
+        <li class="profile-record">
+          <svg class="record-icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-avatar"/></svg>
+          <div class="profile-heading"><p class="record-id mono">USER-04</p><h3>Noah</h3></div>
+          <dl class="profile-data"><dt>Interests</dt><dd>Gaming, Technology</dd><dt>Wishlist</dt><dd>Gaming Controller</dd></dl>
+        </li>
+      </ul>
+    </section>
+
+    <div class="recovery-windows">
+      <section class="window mission" lang="mk" aria-labelledby="mission-title">
+        <header class="title-bar">
+        <h2 class="app-label" id="mission-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> ТВОЈАТА МИСИЈА</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+        <div class="window-content mission-content">
+          <p>Grinch го саботирал системот за препорачување подароци на Дедо Мраз. Сега сите деца добиваат чорапи, без разлика на нивните интереси и желби.</p>
+          <p>За среќа, зачувани се неколку записи од алгоритмот пред саботажата.</p>
+          <ol>
+            <li>Анализирај ги зачуваните записи и откриј ги правилата според кои алгоритмот пресметува поени.</li>
+            <li>Примени ги откриените правила врз достапните подароци и профилите на децата.</li>
+            <li>За секое дете избери го подарокот со најголем број поени.</li>
+            <li>Состави го финалниот код користејќи ги двоцифрените ID броеви на избраните подароци, според редоследот на корисниците: USER-01, USER-02, USER-03, USER-04.</li>
+          </ol>
+          <p>Секој подарок се оценува независно за секој корисник. Бројот на достапни подароци не е ограничен.</p>
+          <p class="answer-format">Формат на одговор: <code>XX-XX-XX-XX</code></p>
+          <p>Поднеси го финалниот код преку приложената Google форма.</p>
+        </div>
+      </section>
+
+      <section class="window recovery" aria-labelledby="recovery-title">
+        <header class="title-bar">
+        <h2 class="app-label" id="recovery-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> RECOVERY TERMINAL</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+        <div class="recovery-content mono">
+          <p class="recovery-heading">RECOMMENDATION ENGINE RECOVERY</p>
+          <ul>
+            <li>USER-01: GIFT-??</li>
+            <li>USER-02: GIFT-??</li>
+            <li>USER-03: GIFT-??</li>
+            <li>USER-04: GIFT-??</li>
+          </ul>
+          <p>RECOVERY CODE: XX-XX-XX-XX</p>
+          <p class="recovery-status">STATUS: AWAITING MANUAL INPUT</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="terminal-strip mono">
+      <span class="terminal-prompt" aria-hidden="true">&gt;_</span>
+      <blockquote>"Personalized recommendations? Completely unnecessary. Everyone gets socks." <cite>— The Grinch</cite></blockquote>
+      <span class="winter-stars" aria-hidden="true">✦ ❄ ✦</span>
+    </footer>
+
+    <div class="taskbar" aria-hidden="true">
+      <span class="taskbar-start app-label"><span class="pixel-icon icon-tree"></span> Start</span>
+      <span class="taskbar-app app-label"><span class="pixel-icon icon-file"></span> Recommendation Engine</span>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+  <template data-grinch-prank>
+    <div class="grinch-prank grinch-prank--socks">
+      <div class="prank-visual prank-socks" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg><svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg><svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+      </div>
+      <p lang="en">Surprise! The algorithm also recommends socks to the socks.</p>
+      <div class="sock-scatter" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+        <svg viewBox="0 0 40 40"><use href="#icon-socks"/></svg>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
