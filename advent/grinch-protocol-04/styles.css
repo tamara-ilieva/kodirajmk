@@ -1,0 +1,114 @@
+.gps-desktop { --gps-success: #346139; }
+.gps-desktop section.window:target { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.radar-sweep {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green), 0 5px 0 -1px var(--green);
+  pointer-events: none;
+}
+.radar-cookie { font-size: 2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .radar-sweep { animation: snack-scan 1.45s linear both; }
+  @keyframes snack-scan { to { transform: translateY(calc(100dvh - 2px)); } }
+}
+
+.tracker-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) 220px;
+  align-items: center;
+  gap: 22px;
+}
+.tracker-warning { display: flex; align-items: center; gap: 16px; }
+.tracker-warning p + p { margin-top: 8px; }
+.tracker-alert { color: #a42935; font-weight: 700; }
+.tracker-success { color: var(--gps-success); font-weight: 700; }
+.rudolph-icon { flex: none; width: 86px; height: 86px; color: var(--gps-success); }
+.radar { display: block; width: 100%; height: auto; border: 2px inset var(--panel); }
+.tracker-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; font-size: 21px; }
+.tracker-facts div { border: 1px solid var(--rule); padding: 8px 10px; }
+.tracker-facts dt { color: var(--text-muted); }
+.tracker-facts dd { font-weight: 700; }
+
+.gps-evidence { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-height: 0; gap: var(--gap); }
+.gps-evidence > .window { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.gps-log-body { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
+.gps-table-scroll { min-width: 0; overflow-x: auto; }
+.gps-table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
+.gps-table :is(th, td) { border: 1px solid var(--rule); padding: 8px 10px; text-align: center; }
+.gps-table thead { background: var(--panel); font-size: 22px; }
+.gps-table tbody { font: 700 27px var(--mono); font-variant-numeric: tabular-nums; }
+.gps-table tbody tr:nth-child(even) { background: var(--edge-light); }
+.gps-table tbody td { white-space: nowrap; }
+.gps-table tbody td:last-child { color: var(--text-muted); font-size: .83em; }
+.gps-log-status { border: 1px solid var(--rule); padding: 10px 12px; background: var(--panel); font-size: 22px; font-weight: 700; }
+.gps-log-status p + p { margin-top: 4px; }
+
+.investigation-list {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: var(--well);
+  list-style: none;
+}
+.investigation-list li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: center;
+  align-items: baseline;
+  gap: 14px;
+  border: 1px solid var(--edge-dark);
+  padding: 12px;
+  background: var(--paper);
+  font-size: 25px;
+}
+.investigation-list h3 { font-size: 22px; color: var(--gps-success); }
+.task-note { margin-top: 9px; border-top: 1px solid var(--rule); padding-top: 8px; color: var(--text-muted); }
+
+.gps-code-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 330px;
+  margin-top: 8px;
+}
+.gps-code-slots span {
+  border: 2px inset var(--edge-dark);
+  background: var(--desktop);
+  color: var(--green);
+  padding: 5px 0 8px;
+  text-align: center;
+  font-size: 29px;
+}
+
+@media screen and (max-width: 1150px) {
+  .tracker-content { grid-template-columns: minmax(0, 1fr) minmax(110px, 23%); gap: .75rem; }
+  .tracker-warning { grid-column: 1 / -1; }
+  .rudolph-icon { width: 54px; height: 54px; }
+  .tracker-facts { font-size: .875rem; }
+  .gps-evidence { grid-template-columns: minmax(0, 1fr); }
+  .gps-table thead, .gps-log-status { font-size: .875rem; }
+  .gps-table tbody { font-size: 1rem; }
+  .gps-table :is(th, td) { padding: .5rem .25rem; }
+  .investigation-list { gap: .5rem; padding: .65rem; }
+  .investigation-list li { gap: .5rem; padding: .65rem; font-size: 1rem; }
+  .investigation-list h3 { font-size: .875rem; }
+  .gps-code-slots { max-width: 240px; }
+  .gps-code-slots span { font-size: 1.1rem; }
+  .gps-desktop .taskbar { position: static; }
+}
+
+@media screen and (max-width: 500px) {
+  .tracker-content { grid-template-columns: minmax(0, 1fr); }
+  .tracker-warning { grid-column: auto; }
+  .tracker-facts { overflow-wrap: anywhere; }
+  .radar { display: none; }
+  .gps-table { table-layout: auto; }
+  .gps-table tbody { font-size: .875rem; }
+  .gps-table tbody th { white-space: nowrap; }
+  .gps-table :is(th, td) { padding-inline: 2px; }
+  .investigation-list li { grid-template-columns: minmax(0, 1fr); }
+}
