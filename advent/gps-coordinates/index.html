@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Како GPS знае каде си? — kodiraj.mk</title>
+  <meta name="description" content="Откриј како GPS ја пресметува твојата положба и научи како да пронајдеш место со географски координати.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/gps-coordinates/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="mk_MK">
+  <meta property="og:title" content="Како GPS знае каде си? — kodiraj.mk">
+  <meta property="og:description" content="Мини лекција за GPS, географски координати и пребарување на карта.">
+  <meta property="og:url" content="https://kodiraj.mk/advent/gps-coordinates/">
+  <meta property="og:image" content="https://kodiraj.mk/assets/images/social.png">
+  <meta property="article:published_time" content="2026-12-04T09:00:00+01:00">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/v2.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/easter-eggs.css?v=secret1">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <script src="../../assets/js/site.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements-data.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements.js?v=secret1" defer></script>
+  <script src="../../assets/js/themes.js?v=secret1" defer></script>
+  <script src="../../assets/js/easter-eggs.js?v=secret1" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release9" defer></script>
+</head>
+<body data-page="advent">
+  <main class="page content-page advent-page advent-lesson">
+    <div data-site-nav><nav class="site-nav" aria-label="Главна навигација"><a href="../../">Почетна</a><a href="../">Адвент</a></nav></div>
+    <section class="advent-lock-screen content-heading advent-heading" data-advent-day="4" aria-labelledby="advent-lock-title">
+      <div>
+        <h1 id="advent-lock-title">Оваа лекција сè уште не е достапна.</h1>
+        <div data-advent-status></div>
+        <noscript><p>Вклучи JavaScript за да се провери дали лекцијата е достапна.</p></noscript>
+        <a class="arcade-button advent-calendar-link" href="../#day-04">Назад до Адвент календарот</a>
+      </div>
+    </section>
+    <article hidden data-advent-content>
+      <header class="content-heading advent-heading">
+        <div>
+          <p><a href="../#day-04">Адвент · Ден 04</a></p>
+          <h1>Како GPS знае каде си?</h1>
+          <p><time datetime="2026-12-04">4 декември 2026</time> · GPS и географски координати · Почетно ниво · 5–8 мин.</p>
+        </div>
+        <span class="advent-tree" aria-hidden="true">✦</span>
+      </header>
+
+      <section class="advent-section" aria-labelledby="gps-title">
+        <h2 id="gps-title">Од сателитски сигнал до точка на карта</h2>
+        <p>Кога ќе отвориш карта на телефонот, сината точка ја покажува твојата проценета положба. Еден начин телефонот да ја одреди е преку GPS, глобален систем за позиционирање.</p>
+        <ol>
+          <li>Сателитите испраќаат сигнали со податоци за својата положба и времето на испраќање.</li>
+          <li>GPS приемникот во телефонот го користи времето на патување на секој сигнал за да процени колку е оддалечен сателитот.</li>
+          <li>Со сигнали од најмалку четири сателити, приемникот обично може да ја пресмета својата положба во три димензии и да ја поправи грешката на својот часовник.</li>
+        </ol>
+        <p>Замисли дека си на 2 km од училиште. На карта, сите можни места се на кружница со радиус од 2 km околу училиштето. Ако знаеш и дека си на 3 km од библиотека, можеш да бараш каде се сечат двете кружници. GPS ја користи истата идеја во три димензии: можните положби на дадено растојание од еден сателит лежат на површината на сфера.</p>
+        <p>Во тунел или меѓу високи згради сигналите може да бидат блокирани или одбиени. Затоа точката на картата понекогаш е помалку прецизна.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="coordinates-title">
+        <h2 id="coordinates-title">Два броја што покажуваат место</h2>
+        <dl>
+          <dt><strong>Географска ширина</strong> (<span lang="en">latitude</span>)</dt>
+          <dd>Од −90° до 90°. Позитивните вредности се северно од Екваторот, а негативните се јужно.</dd>
+          <dt><strong>Географска должина</strong> (<span lang="en">longitude</span>)</dt>
+          <dd>Од −180° до 180°. Позитивните вредности се источно од почетниот меридијан, а негативните се западно.</dd>
+        </dl>
+        <p>Ширина од 0° значи дека точката е на Екваторот, а должина од 0° значи дека е на почетниот меридијан.</p>
+        <p>Во пребарувањето на Google Maps внеси прво ширина, па должина. Користи точка за децималите и запирка меѓу двата броја, на пример <code>0.5, -30.5</code>. Знакот минус е дел од координатата.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="practice-title">
+        <h2 id="practice-title">Пробај со еден запис</h2>
+        <p>Од записот <code>51.5007, -0.1246</code> одреди дали точката е северно или јужно од Екваторот и источно или западно од почетниот меридијан. Потоа внеси ги броевите во Google Maps и провери која знаменитост е во близина.</p>
+        <details class="advent-entry">
+          <summary>Провери го одговорот</summary>
+          <p>Точката е северно од Екваторот и западно од почетниот меридијан. Се наоѓа кај Биг Бен во Лондон.</p>
+        </details>
+        <details class="advent-entry">
+          <summary>Што ако ги замениш двата броја?</summary>
+          <p>Со <code>-0.1246, 51.5007</code> добиваш друга точка. Сега ширината е негативна, а должината е позитивна, па точката е јужно од Екваторот и источно од почетниот меридијан. И двете вредности се во дозволениот опсег, па картата може да ги прифати иако редоследот е погрешен.</p>
+        </details>
+      </section>
+
+      <section class="advent-section" aria-labelledby="gps-facts-title">
+        <h2 id="gps-facts-title">Дали знаеше?</h2>
+        <p><strong>GPS може да работи без интернет.</strong> Ако телефонот има доволно добар сателитски сигнал, може да ја одреди твојата положба и без мобилен интернет или Wi‑Fi. Ако однапред ја преземеш картата за тој предел, можеш да видиш каде си и кога си офлајн.</p>
+        <p><strong>На GPS му треба теоријата на релативноста на Ајнштајн.</strong> Поради брзината на сателитите и послабата гравитација во орбитата, нивните часовници без корекција би оделе околу 38 милионити делови од секундата побрзо секој ден од часовниците на Земјата. GPS ја зема предвид таа разлика затоа што и мала грешка во времето влијае врз пресметаното растојание.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="sources-title">
+        <h2 id="sources-title">Дознај повеќе</h2>
+        <ul>
+          <li><a href="https://spaceplace.nasa.gov/gps/en/">NASA Space Place — Како работи GPS</a></li>
+          <li><a href="https://support.google.com/maps/answer/18539?co=GENIE.Platform%3DDesktop">Google Maps — Пребарување со географски координати</a></li>
+          <li><a href="https://support.google.com/maps/answer/6291838?hl=en">Google Maps — Преземање карти за користење офлајн</a></li>
+          <li><a href="https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test">NIST — Релативноста и часовниците на GPS сателитите</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><small>© 2026 kodiraj.mk</small></footer>
+</body>
+</html>
