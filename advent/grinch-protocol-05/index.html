@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 · Access Denied — kodiraj.mk</title>
+  <meta name="description" content="Примени ги правилата за биометриски влез во работилницата на Дедо Мраз и откриј го кодот за обновување.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-05/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release11" defer></script>
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="5" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Систем на Северниот Пол</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">Овој предизвик сè уште не е достапен.</h1>
+      <div data-advent-status></div>
+      <noscript><p>Вклучи JavaScript за да се провери дали предизвикот е достапен.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-05">Назад до Адвент календарот</a>
+    </div>
+  </main>
+
+  <main class="desktop access-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Систем на Северниот Пол</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-07T20:20:00+01:00">7 дек. 2026 · 20:20</time>
+      </div>
+      <div class="desktop-hero">
+        <div>
+          <h1 lang="en">The Grinch Protocol 2026</h1>
+          <p class="challenge-title mono" lang="en"><span>Challenge #05</span> · Access Denied</p>
+        </div>
+        <button class="grinch-tag mono" type="button" data-grinch-trigger disabled>Порака од Гринч</button>
+      </div>
+    </header>
+
+    <section class="window" id="workshop" tabindex="-1" aria-labelledby="workshop-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="workshop-title"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Работилницата на Дедо Мраз</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <p>Гринч го изменил биометрискиот систем и ја заклучил работилницата токму кога џуџињата пристигнале да ги завиткаат подароците. Дедо Мраз ги зачувал вистинските правила и записите од проверките. Утврди кој треба да влезе и состави го кодот за обновување од нивните цифри.</p>
+        <p><a href="../biometric-authentication/">Мини лекција за биометриска автентикација</a></p>
+      </div>
+    </section>
+
+    <section class="window" id="rules" tabindex="-1" aria-labelledby="rules-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="rules-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Правила за влез</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <ol>
+          <li><strong>Услови за сите.</strong> Џуџето мора да биде на смена <strong>и</strong> да има потврда дека пред камерата има живо лице. Ако еден од овие услови не е исполнет, пристапот се одбива.</li>
+          <li><strong>Редовна проверка.</strong> Ако има резултат од отпечатокот, потребни се <strong>најмалку 80</strong> за отпечаток <strong>и најмалку 85</strong> за лице. Резултатот за ирисот не се зема предвид.</li>
+          <li><strong>Резервна проверка.</strong> Ако резултатот од отпечатокот е недостапен (означен со „—“), потребни се <strong>најмалку 90</strong> за лице <strong>и најмалку 92</strong> за ирис. Ако отпечатокот има резултат под 80, нема преминување на резервната проверка.</li>
+        </ol>
+        <p>Резултатите се бодови на сличност од 0 до 100. Резултат еднаков на прагот го исполнува условот.</p>
+      </div>
+    </section>
+
+    <section class="window" id="records" tabindex="-1" aria-labelledby="records-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="records-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Зачувани проверки</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <p id="records-note">Записите се измешани. „Број на пристигнување“ го покажува вистинскиот редослед. Сите имиња и мерења се измислени.</p>
+        <p class="access-scroll-note">На тесен екран, повлечи ја табелата настрана за да ги видиш сите колони.</p>
+        <div class="access-table-scroll" tabindex="0" role="region" aria-labelledby="records-title">
+          <table class="access-table" aria-labelledby="records-title" aria-describedby="records-note">
+            <thead>
+              <tr>
+                <th scope="col">Џуџе</th><th scope="col">Број на пристигнување</th>
+                <th scope="col">Отпечаток</th><th scope="col">Лице</th><th scope="col">Ирис</th>
+                <th scope="col">На смена</th><th scope="col">Живо лице</th><th scope="col">Цифра</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Боровче</th><td>06</td><td>88</td><td>84</td><td>99</td><td>Да</td><td>Да</td><td>9</td></tr>
+              <tr><th scope="row">Снегулка</th><td>09</td><td>—</td><td>90</td><td>92</td><td>Да</td><td>Да</td><td>2</td></tr>
+              <tr><th scope="row">Ѕвонче</th><td>02</td><td>80</td><td>85</td><td>70</td><td>Да</td><td>Да</td><td>4</td></tr>
+              <tr><th scope="row">Цимет</th><td>08</td><td>100</td><td>100</td><td>100</td><td>Не</td><td>Да</td><td>6</td></tr>
+              <tr><th scope="row">Лешник</th><td>04</td><td>79</td><td>96</td><td>98</td><td>Да</td><td>Да</td><td>1</td></tr>
+              <tr><th scope="row">Искра</th><td>07</td><td>84</td><td>91</td><td>88</td><td>Да</td><td>Да</td><td>7</td></tr>
+              <tr><th scope="row">Шишарка</th><td>01</td><td>—</td><td>89</td><td>99</td><td>Да</td><td>Да</td><td>8</td></tr>
+              <tr><th scope="row">Мразулец</th><td>10</td><td>91</td><td>96</td><td>93</td><td>Да</td><td>Не</td><td>5</td></tr>
+              <tr><th scope="row">Карамела</th><td>05</td><td>—</td><td>94</td><td>95</td><td>Да</td><td>Да</td><td>0</td></tr>
+              <tr><th scope="row">Кокиче</th><td>03</td><td>—</td><td>96</td><td>91</td><td>Да</td><td>Да</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="mission" tabindex="-1" aria-labelledby="mission-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="mission-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Твојата мисија</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <ol>
+          <li>За секое џуџе примени ги условите за сите и соодветната биометриска проверка.</li>
+          <li>Подреди ги само џуџињата со дозволен пристап, од најмалиот до најголемиот број на пристигнување.</li>
+          <li>Земи по една цифра од последната колона за секое од нив и спои ги по тој редослед, без празни места.</li>
+        </ol>
+        <p>Кодот има четири цифри.</p>
+        <div class="access-code-slots mono" aria-hidden="true"><span>_</span><span>_</span><span>_</span><span>_</span></div>
+        <div class="submission-guide">
+          <h3>Како да го поднесеш одговорот</h3>
+          <p>Отвори ја Google формата од линкот што ќе го добиеш со предизвикот. Во полето за одговор внеси го само четирицифрениот код и избери „Поднеси“. За предизвикот користи ги само дадените записи.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="terminal-strip mono">
+      <span class="terminal-prompt" aria-hidden="true">&gt;_</span>
+      <blockquote>„Се надевам дека сите си ги симнавте ракавиците.“ <cite>Гринч</cite></blockquote>
+      <span class="winter-stars" aria-hidden="true">✦ ❄ ✦</span>
+    </footer>
+
+    <div class="taskbar">
+      <details class="start-menu">
+        <summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Мени</summary>
+        <nav class="window start-links" aria-label="Кратенки за предизвикот">
+          <a href="#rules">Правила за влез</a>
+          <a href="#records">Зачувани проверки</a>
+          <a href="#mission">Твојата мисија</a>
+          <a href="../#grinch-protocol-05">Адвент календар</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#workshop"><span class="pixel-icon icon-file" aria-hidden="true"></span> Работилница</a>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+
+  <template data-grinch-prank>
+    <div class="grinch-prank">
+      <span class="prank-visual prank-mitten" aria-hidden="true">🧤</span>
+      <p>Гринч: Ракавица препознаена. Раката ќе ја провериме по празниците!</p>
+    </div>
+  </template>
+</body>
+</html>

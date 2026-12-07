@@ -1,0 +1,94 @@
+.desktop.access-desktop {
+  width: min(100%, 72rem);
+  height: auto;
+  padding: clamp(.65rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  gap: 1rem;
+  font: 1rem/1.5 var(--sans);
+  zoom: 1;
+}
+
+.access-desktop .desktop-banner { flex-wrap: wrap; gap: .65rem; font-size: .9rem; }
+.access-desktop .holiday-lights { gap: 10px; }
+.access-desktop .desktop-hero { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
+.access-desktop .desktop-header h1 { font-size: clamp(1.55rem, 5vw, 3.2rem); }
+.access-desktop .challenge-title { font-size: clamp(1.05rem, 3vw, 1.5rem); }
+.access-desktop .grinch-tag {
+  min-height: 44px;
+  border: 2px solid var(--edge-dark);
+  border-inline-start: 5px solid var(--red);
+  padding: .5rem .75rem;
+  background: var(--ink);
+  color: var(--gold);
+  font: 700 .9rem var(--mono);
+}
+
+.access-desktop .title-bar h2 { font-size: 1rem; }
+.access-desktop .app-label .pixel-icon { width: 18px; height: 18px; flex-basis: 18px; }
+.access-desktop .window-controls span { width: 23px; height: 22px; font-size: 1rem; }
+.access-desktop section.window:is(:focus, :target) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.access-copy { display: grid; gap: .65rem; }
+.access-copy li + li { margin-block-start: .4rem; }
+.access-copy a { color: #285623; }
+.access-scroll-note { display: none; color: var(--text-muted); }
+
+.access-table-scroll { min-width: 0; overflow-x: auto; }
+.access-table-scroll:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.access-table { width: 100%; min-width: 41rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.access-table :is(th, td) { border: 1px solid var(--rule); padding: .45rem .5rem; text-align: center; }
+.access-table thead { background: var(--panel); }
+.access-table tbody tr:nth-child(even) { background: var(--edge-light); }
+.access-table tr > :first-child { text-align: start; }
+
+.access-code-slots { display: flex; gap: .5rem; }
+.access-code-slots span {
+  min-width: 2.3rem;
+  border: 2px inset var(--edge-dark);
+  padding: .2rem;
+  background: var(--desktop);
+  color: var(--green);
+  text-align: center;
+}
+
+.access-desktop .submission-guide :is(h3, p) { font-size: 1rem; }
+.access-desktop .terminal-strip { font-size: .875rem; }
+.access-desktop .taskbar { position: static; font-size: .875rem; }
+.access-desktop .taskbar :is(summary, .taskbar-app) { min-height: 44px; }
+.access-desktop .taskbar-time { align-content: center; }
+.access-desktop .start-links a { min-height: 44px; }
+.prank-mitten { font-size: 2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .prank-mitten { animation: mitten-wave .45s ease-in-out 4 alternate; }
+  @keyframes mitten-wave {
+    from { transform: rotate(-16deg); }
+    to { transform: rotate(16deg); }
+  }
+}
+
+@media screen and (max-width: 46rem) {
+  .access-scroll-note { display: block; }
+  .access-table tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--paper);
+    box-shadow: 1px 0 var(--rule);
+  }
+  .access-table thead th:first-child { background: var(--panel); }
+  .access-table tbody tr:nth-child(even) th { background: var(--edge-light); }
+}
+
+@media screen and (max-width: 34rem) {
+  .access-desktop .desktop-hero { grid-template-columns: 1fr; justify-items: start; }
+  .access-desktop .holiday-lights { order: 1; }
+}
+
+@media print {
+  .desktop.access-desktop { padding: 0; color: var(--ink); background: white; }
+  .access-desktop .desktop-header, .access-desktop .desktop-banner time { color: var(--ink); }
+  .access-desktop :is(.grinch-tag, .taskbar) { display: none; }
+  .access-table { min-width: 0; font-size: .8rem; }
+  .access-table tr { break-inside: avoid; }
+}
