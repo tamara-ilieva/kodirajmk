@@ -1,0 +1,27 @@
+.advent-lesson .biometric-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .65rem;
+  padding: 0;
+  counter-reset: biometric-step;
+}
+
+.advent-lesson .biometric-flow li {
+  list-style: none;
+  counter-increment: biometric-step;
+  margin: 0;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--green);
+  background: color-mix(in srgb, var(--green) 6%, var(--paper));
+}
+
+.biometric-flow li > strong::before {
+  content: counter(biometric-step) ". ";
+  color: var(--green);
+  font-family: var(--mono);
+}
+
+.biometric-flow li > span { display: block; margin-block-start: .25rem; }
+.biometric-lesson .lesson-pairs + p { margin-block-start: .85rem; }
+.biometric-lesson .advent-calendar-link + .fine-print { margin-block-start: 1rem; }
