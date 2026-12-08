@@ -1,0 +1,36 @@
+.archive-error {
+  border-inline-start: 4px solid var(--red);
+  padding: .5rem .65rem;
+  background: var(--edge-light);
+}
+
+.archive-evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.archive-capture { border: 1px solid var(--rule); }
+.archive-capture summary {
+  min-height: 44px;
+  padding: .55rem .75rem;
+  background: var(--panel);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.archive-desktop .archive-table { min-width: 0; }
+.archive-table caption { padding: .45rem; color: var(--text-muted); font-size: .875rem; text-align: start; }
+.archive-desktop .access-code-slots span { min-width: clamp(1.6rem, 7vw, 2.3rem); }
+.prank-rewind { font-size: 1.75rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .prank-rewind { animation: archive-rewind .4s ease-in-out 4 alternate; }
+  @keyframes archive-rewind { to { transform: translateX(-4px) scale(1.12); } }
+}
+
+@media screen and (max-width: 27rem) {
+  .archive-desktop .archive-table { font-size: .875rem; }
+  .archive-desktop .archive-table :is(th, td) { padding: .3rem .22rem; }
+}
