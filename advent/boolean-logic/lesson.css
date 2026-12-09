@@ -1,0 +1,110 @@
+.logic-table {
+  width: 100%;
+  margin-block-start: .65rem;
+  border-collapse: collapse;
+}
+
+.logic-table caption { margin-block-end: .4rem; text-align: start; font-weight: 700; }
+.logic-table :is(th, td) {
+  padding: clamp(.25rem, 1.25vw, .55rem);
+  border: 1px solid var(--line);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.logic-table thead { background: color-mix(in srgb, var(--green) 8%, var(--paper)); }
+.logic-table [aria-current="true"] {
+  background: color-mix(in srgb, var(--green) 16%, var(--paper));
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.logic-value { font-weight: 700; }
+.logic-value[data-value="1"] { text-decoration: underline; text-underline-offset: .2em; }
+
+.logic-code {
+  max-inline-size: 100%;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  overflow: auto;
+  font: .9rem/1.5 var(--mono);
+}
+
+.logic-simulator {
+  margin-block-start: 1rem;
+  padding-block: .8rem;
+  border-block: 1px solid var(--line);
+}
+.logic-simulator [hidden], #logic-practice [hidden] { display: none !important; }
+.logic-inputs, .logic-options, .logic-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin-block-start: .55rem;
+}
+
+.logic-inputs :is(select, button), .logic-score button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: .35rem .65rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.logic-inputs button, .logic-score button { cursor: pointer; }
+.logic-inputs button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--green) 16%, var(--paper));
+  border-color: currentColor;
+}
+.logic-inputs button span { margin-inline-start: .35rem; font: 700 1rem var(--mono); }
+
+.logic-gate {
+  display: block;
+  width: min(100%, 23rem);
+  height: auto;
+  margin-block: .65rem .35rem;
+  color: var(--ink);
+}
+.logic-gate .logic-symbol, .logic-gate .logic-wire {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.logic-gate .logic-wire { stroke-dasharray: 5 4; }
+.logic-gate .logic-wire[data-active="true"] { stroke: var(--green); stroke-width: 4; stroke-dasharray: none; }
+.logic-gate text {
+  fill: currentColor;
+  font: 700 15px var(--mono);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.logic-expression { margin-block-start: .65rem; font: 700 .95rem/1.5 var(--mono); }
+
+.logic-question {
+  min-inline-size: 0;
+  margin-block-start: .65rem;
+  padding: .6rem;
+  border: 1px solid var(--line);
+}
+.logic-question legend { font-weight: 700; overflow-wrap: anywhere; }
+.logic-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .25rem .45rem;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.logic-options input { accent-color: var(--green); }
+.logic-feedback:not(:empty) {
+  margin-block-start: .6rem;
+  padding: .4rem .55rem;
+  border-inline-start: 3px solid var(--green);
+  background: color-mix(in srgb, var(--green) 6%, var(--paper));
+}
+.logic-feedback[data-correct="false"] { border-inline-start-color: var(--advent-red); }
+.logic-score { justify-content: space-between; }

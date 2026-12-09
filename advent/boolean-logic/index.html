@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Булова логика и логички оператори — kodiraj.mk</title>
+  <meta name="description" content="Булова логика за почетници, со логички оператори, табели на вистинитост, симулатор на логички порти и проверка на знаењето.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/boolean-logic/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="mk_MK">
+  <meta property="og:title" content="Булова логика и логички оператори">
+  <meta property="og:description" content="Лекција за Булова логика, табели на вистинитост и логички порти.">
+  <meta property="og:url" content="https://kodiraj.mk/advent/boolean-logic/">
+  <meta property="og:image" content="https://kodiraj.mk/assets/images/social.png">
+  <meta property="article:published_time" content="2026-12-09T17:00:00+01:00">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/v2.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/easter-eggs.css?v=secret1">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="lesson.css">
+  <script src="../../assets/js/site.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements-data.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements.js?v=secret1" defer></script>
+  <script src="../../assets/js/themes.js?v=secret1" defer></script>
+  <script src="../../assets/js/easter-eggs.js?v=secret1" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release14" defer></script>
+  <script src="lesson.js" defer></script>
+</head>
+<body data-page="advent">
+  <main class="page content-page advent-page advent-lesson">
+    <div data-site-nav><nav class="site-nav" aria-label="Главна навигација"><a href="../../">Почетна</a><a href="../">Адвент</a></nav></div>
+    <section class="advent-lock-screen content-heading advent-heading" data-advent-day="7" aria-labelledby="advent-lock-title">
+      <div>
+        <h1 id="advent-lock-title">Оваа лекција сè уште не е достапна.</h1>
+        <div data-advent-status></div>
+        <noscript><p>Вклучи JavaScript за да се провери дали лекцијата е достапна.</p></noscript>
+        <a class="arcade-button advent-calendar-link" href="../#day-07">Назад до Адвент календарот</a>
+      </div>
+    </section>
+
+    <article hidden data-advent-content>
+      <header class="content-heading advent-heading">
+        <div>
+          <p class="lesson-day"><a href="../#day-07">Адвент · Ден 07</a></p>
+          <h1>Булова логика и логички оператори</h1>
+          <p>Логика и програмирање · Почетно ниво · 8–10 минути</p>
+        </div>
+      </header>
+
+      <div class="advent-section">
+        <p>Компјутерските програми често треба да донесуваат одлуки врз основа на еден или повеќе услови.</p>
+        <p>На пример, при најава на корисничка сметка, системот може да проверува дали лозинката е точна, дали корисничката сметка е активна и дали е успешно завршена дополнителната автентикација.</p>
+        <p>За комбинирање и проверување на ваквите услови се користи Булова логика.</p>
+      </div>
+
+      <section class="advent-section" aria-labelledby="basics-title">
+        <h2 id="basics-title">1. Што е Булова логика?</h2>
+        <p><strong>Буловата логика (Boolean Logic)</strong> е математички систем заснован на две логички вредности:</p>
+        <ul>
+          <li>TRUE – вистинито;</li>
+          <li>FALSE – невистинито.</li>
+        </ul>
+        <p>Името го добила според англискиот математичар Џорџ Бул (George Boole), кој во XIX век поставил основи на Буловата алгебра.</p>
+        <p>Во програмирањето, логичките вредности претставуваат посебен тип на податоци наречен <strong>Boolean</strong>.</p>
+        <p>Во дигиталните системи тие често се претставуваат со 1 и 0.</p>
+        <table class="logic-table">
+          <thead><tr><th scope="col">Логичка вредност</th><th scope="col">Бинарна претстава</th></tr></thead>
+          <tbody>
+            <tr><td><code class="logic-value" data-value="1">TRUE</code></td><td>1</td></tr>
+            <tr><td><code class="logic-value" data-value="0">FALSE</code></td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>Буловата логика е една од основите на програмирањето, дигиталната електроника и компјутерските системи.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="expressions-title">
+        <h2 id="expressions-title">2. Логички изрази</h2>
+        <p>Логички израз е израз чиј резултат е логичка вредност, односно TRUE или FALSE.</p>
+        <p>На пример:</p>
+        <table class="logic-table">
+          <thead><tr><th scope="col">Израз</th><th scope="col">Резултат</th></tr></thead>
+          <tbody>
+            <tr><td>10 &gt; 5</td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td>3 &gt; 8</td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+            <tr><td>7 = 7</td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td>12 ≤ 10</td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+            <tr><td>4 ≠ 6</td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+          </tbody>
+        </table>
+        <p>Логичките изрази може да се користат за проверка на различни услови.</p>
+        <p>На пример, доколку корисникот има 18 години, условот „возраст ≥ 18“ е вистинит.</p>
+        <p>За комбинирање повеќе логички изрази се користат логички оператори.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="and-title">
+        <h2 id="and-title">3. Логички оператор AND</h2>
+        <p>Операторот <strong>AND</strong> (логичко И) враќа TRUE само доколку двата услови се вистинити.</p>
+        <p>Доколку барем еден од условите е FALSE, резултатот е FALSE.</p>
+        <h3>Табела на вистинитост</h3>
+        <table class="logic-table" data-truth-table="AND">
+          <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A AND B</th></tr></thead>
+          <tbody>
+            <tr><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+          </tbody>
+        </table>
+        <h3>Пример</h3>
+        <p>За да добие пристап до одреден систем, корисникот треба да има:</p>
+        <ul>
+          <li>точна лозинка;</li>
+          <li>активна корисничка сметка.</li>
+        </ul>
+        <p>Логичкиот израз е:</p>
+        <p><code>Точна лозинка AND Активна сметка</code></p>
+        <p>Доколку лозинката е точна, но сметката е деактивирана, пристапот ќе биде одбиен.</p>
+        <p>Операторот AND се користи кога е потребно истовремено исполнување на повеќе услови.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="or-title">
+        <h2 id="or-title">4. Логички оператор OR</h2>
+        <p>Операторот <strong>OR</strong> (логичко ИЛИ) враќа TRUE доколку барем еден од условите е вистинит.</p>
+        <p>Резултатот е FALSE само кога двата услови се невистинити.</p>
+        <h3>Табела на вистинитост</h3>
+        <table class="logic-table" data-truth-table="OR">
+          <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A OR B</th></tr></thead>
+          <tbody>
+            <tr><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+          </tbody>
+        </table>
+        <h3>Пример</h3>
+        <p>Еден систем овозможува најава преку:</p>
+        <ul>
+          <li>отпечаток од прст;</li>
+          <li>препознавање лице.</li>
+        </ul>
+        <p>Доволно е една од двете проверки да биде успешна.</p>
+        <p>Логичкиот израз е:</p>
+        <p><code>Валиден отпечаток OR Препознаено лице</code></p>
+        <p>Важно е да се забележи дека OR враќа TRUE и кога двата услови се вистинити.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="not-title">
+        <h2 id="not-title">5. Логички оператор NOT</h2>
+        <p>Операторот <strong>NOT</strong> (логичко НЕ) ја менува логичката вредност во нејзината спротивна вредност.</p>
+        <p>За разлика од AND и OR, операторот NOT работи со еден услов.</p>
+        <h3>Табела на вистинитост</h3>
+        <table class="logic-table" data-truth-table="NOT">
+          <thead><tr><th scope="col">A</th><th scope="col">NOT A</th></tr></thead>
+          <tbody>
+            <tr><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+          </tbody>
+        </table>
+        <h3>Пример</h3>
+        <p>Да претпоставиме дека системот ја проверува состојбата на корисничката сметка:</p>
+        <p><code>Блокирана сметка = FALSE</code></p>
+        <p>Изразот:</p>
+        <p><code>NOT Блокирана сметка</code></p>
+        <p>ќе врати TRUE, бидејќи сметката не е блокирана.</p>
+        <p>Операторот NOT се користи кога сакаме да провериме дали одреден услов не е исполнет.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="combinations-title">
+        <h2 id="combinations-title">6. Комбинирање логички оператори</h2>
+        <p>Во реалните системи често се комбинираат повеќе логички оператори во еден израз.</p>
+        <p>На пример, за пристап до системот потребно е корисникот:</p>
+        <ul>
+          <li>да има точна лозинка;</li>
+          <li>да има успешна SMS-автентикација или успешна автентикација преку апликација;</li>
+          <li>да нема блокирана корисничка сметка.</li>
+        </ul>
+        <p>Ако условите ги означиме со:</p>
+        <ul>
+          <li>A – точна лозинка;</li>
+          <li>B – успешна SMS-автентикација;</li>
+          <li>C – успешна автентикација преку апликација;</li>
+          <li>D – блокирана сметка;</li>
+        </ul>
+        <p>тогаш логичкиот израз е:</p>
+        <p><code>A AND (B OR C) AND NOT D</code></p>
+        <p>Да ги разгледаме следните вредности:</p>
+        <table class="logic-table">
+          <thead><tr><th scope="col">Услов</th><th scope="col">Вредност</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td>B</td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+            <tr><td>C</td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td>D</td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+          </tbody>
+        </table>
+        <p>Прво се пресметува изразот во заградите:</p>
+        <p><code>FALSE OR TRUE = TRUE</code></p>
+        <p>Потоа се пресметува NOT D:</p>
+        <p><code>NOT FALSE = TRUE</code></p>
+        <p>На крајот:</p>
+        <p><code>TRUE AND TRUE AND TRUE = TRUE</code></p>
+        <p>Корисникот добива пристап до системот.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="precedence-title">
+        <h2 id="precedence-title">7. Редослед на извршување</h2>
+        <p>Слично како кај математичките операции, логичките оператори имаат редослед на извршување.</p>
+        <p>Во Буловата логика вообичаено се користи следниот приоритет:</p>
+        <ol>
+          <li>Изрази во загради</li>
+          <li>NOT</li>
+          <li>AND</li>
+          <li>OR</li>
+        </ol>
+        <p>Да го разгледаме изразот:</p>
+        <p><code>TRUE OR FALSE AND FALSE</code></p>
+        <p>Бидејќи AND има поголем приоритет од OR, прво се пресметува:</p>
+        <p><code>FALSE AND FALSE = FALSE</code></p>
+        <p>Потоа:</p>
+        <p><code>TRUE OR FALSE = TRUE</code></p>
+        <p>Но, доколку додадеме загради:</p>
+        <p><code>(TRUE OR FALSE) AND FALSE</code></p>
+        <p>резултатот ќе биде FALSE.</p>
+        <p>Заградите овозможуваат јасно дефинирање на редоследот на извршување и спречуваат погрешно толкување на логичките изрази.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="languages-title">
+        <h2 id="languages-title">8. Логички оператори во програмирањето</h2>
+        <p>Логичките оператори се присутни во речиси сите програмски јазици, но нивната синтакса може да се разликува.</p>
+        <table class="logic-table">
+          <thead><tr><th scope="col">Оператор</th><th scope="col">Python</th><th scope="col">C++</th><th scope="col">JavaScript</th></tr></thead>
+          <tbody>
+            <tr><td>AND</td><td>and</td><td>&amp;&amp;</td><td>&amp;&amp;</td></tr>
+            <tr><td>OR</td><td>or</td><td>||</td><td>||</td></tr>
+            <tr><td>NOT</td><td>not</td><td>!</td><td>!</td></tr>
+          </tbody>
+        </table>
+        <p>На пример, во Python:</p>
+        <pre class="logic-code"><code class="language-python">password_correct = True
+account_active = True
+account_blocked = False
+
+access = (
+    password_correct
+    and account_active
+    and not account_blocked
+)
+
+print(access)</code></pre>
+        <p>Резултатот е:</p>
+        <pre class="logic-code"><code class="language-python">True</code></pre>
+        <p>Логичките изрази најчесто се користат во условни структури, како if и else.</p>
+        <pre class="logic-code"><code class="language-python">if access:
+    print(&quot;Access granted&quot;)
+else:
+    print(&quot;Access denied&quot;)</code></pre>
+        <p>За решавање логички изрази не е неопходно познавање програмски јазик. Истите правила може да се применат и без пишување код.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="gates-title">
+        <h2 id="gates-title">9. Логички порти</h2>
+        <p>Буловата логика се применува и во физичките компоненти на компјутерите.</p>
+        <p><strong>Логичките порти (logic gates)</strong> се електронски кола што извршуваат логички операции врз бинарни влезни вредности.</p>
+        <p>Основни логички порти се:</p>
+        <ul>
+          <li>AND gate;</li>
+          <li>OR gate;</li>
+          <li>NOT gate.</li>
+        </ul>
+        <p>Тие примаат една или повеќе бинарни вредности и генерираат бинарен излез.</p>
+        <p>Со комбинирање голем број логички порти се градат посложени дигитални кола, процесори и други компјутерски компоненти.</p>
+
+        <div class="logic-simulator" id="logic-simulator" hidden>
+          <h3>Симулатор на логички порти</h3>
+          <p>Испрекинатата линија означува 0 (FALSE), а полната линија означува 1 (TRUE).</p>
+          <div class="logic-inputs">
+            <label for="logic-operator">Порта</label>
+            <select id="logic-operator">
+              <option>AND</option>
+              <option>OR</option>
+              <option>NOT</option>
+              <option>XOR</option>
+            </select>
+            <button type="button" data-input="a" aria-pressed="false">Влез A <span aria-hidden="true">0</span></button>
+            <button type="button" data-input="b" aria-pressed="false">Влез B <span aria-hidden="true">0</span></button>
+          </div>
+          <div data-gate-diagram="AND" data-expression="A AND B">
+            <svg class="logic-gate" viewBox="0 0 270 120" aria-hidden="true" focusable="false">
+              <path class="logic-wire" data-wire="a" d="M33 42 H75"/>
+              <path class="logic-wire" data-wire="b" d="M33 78 H75"/>
+              <path class="logic-wire" data-wire="output" d="M158 60 H220"/>
+              <path class="logic-symbol" d="M75 22 H120 A38 38 0 0 1 120 98 H75 Z"/>
+              <text x="17" y="42">A</text>
+              <text x="17" y="78">B</text>
+              <text x="239" y="60" data-diagram-output>0</text>
+            </svg>
+            <p>Резултатот е 1 само кога двата влеза се 1.</p>
+          </div>
+          <div data-gate-diagram="OR" data-expression="A OR B" hidden>
+            <svg class="logic-gate" viewBox="0 0 270 120" aria-hidden="true" focusable="false">
+              <path class="logic-wire" data-wire="a" d="M33 42 H76"/>
+              <path class="logic-wire" data-wire="b" d="M33 78 H76"/>
+              <path class="logic-wire" data-wire="output" d="M176 60 H220"/>
+              <path class="logic-symbol" d="M64 22 H107 C138 22 160 39 176 60 C160 81 138 98 107 98 H64 Q94 60 64 22 Z"/>
+              <text x="17" y="42">A</text>
+              <text x="17" y="78">B</text>
+              <text x="239" y="60" data-diagram-output>0</text>
+            </svg>
+            <p>Резултатот е 1 кога барем еден влез е 1.</p>
+          </div>
+          <div data-gate-diagram="NOT" data-expression="NOT A" hidden>
+            <svg class="logic-gate" viewBox="0 0 270 120" aria-hidden="true" focusable="false">
+              <path class="logic-wire" data-wire="a" d="M33 60 H75"/>
+              <path class="logic-wire" data-wire="output" d="M167 60 H220"/>
+              <path class="logic-symbol" d="M75 24 L153 60 L75 96 Z"/>
+              <circle class="logic-symbol" cx="160" cy="60" r="7"/>
+              <text x="17" y="60">A</text>
+              <text x="239" y="60" data-diagram-output>0</text>
+            </svg>
+            <p>Единствениот влез се превртува. Од 0 се добива 1, а од 1 се добива 0.</p>
+          </div>
+          <div data-gate-diagram="XOR" data-expression="A XOR B" hidden>
+            <svg class="logic-gate" viewBox="0 0 270 120" aria-hidden="true" focusable="false">
+              <path class="logic-wire" data-wire="a" d="M33 42 H67"/>
+              <path class="logic-wire" data-wire="b" d="M33 78 H67"/>
+              <path class="logic-wire" data-wire="output" d="M176 60 H220"/>
+              <path class="logic-symbol" d="M64 22 H107 C138 22 160 39 176 60 C160 81 138 98 107 98 H64 Q94 60 64 22 Z"/>
+              <path class="logic-symbol" d="M55 22 Q85 60 55 98"/>
+              <text x="17" y="42">A</text>
+              <text x="17" y="78">B</text>
+              <text x="239" y="60" data-diagram-output>0</text>
+            </svg>
+            <p>Резултатот е 1 кога влезовите се различни.</p>
+          </div>
+          <p class="logic-expression" id="logic-result" aria-live="polite" aria-atomic="true"></p>
+          <div id="logic-active-table"></div>
+        </div>
+      </section>
+
+      <section class="advent-section" aria-labelledby="xor-title">
+        <h2 id="xor-title">10. Дополнителен оператор – XOR</h2>
+        <p>Операторот <strong>XOR</strong> (Exclusive OR) враќа TRUE само кога двата услова имаат различни логички вредности.</p>
+        <table class="logic-table" data-truth-table="XOR">
+          <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A XOR B</th></tr></thead>
+          <tbody>
+            <tr><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td></tr>
+            <tr><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="1">TRUE</code></td><td><code class="logic-value" data-value="0">FALSE</code></td></tr>
+          </tbody>
+        </table>
+        <p>Главната разлика помеѓу OR и XOR е тоа што OR враќа TRUE и кога двата услова се вистинити, додека XOR во тој случај враќа FALSE.</p>
+        <p>XOR има примена во дигиталната електроника, обработката на бинарни податоци и криптографијата.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="applications-title">
+        <h2 id="applications-title">11. Практична примена на Буловата логика</h2>
+        <p>Буловата логика се применува во:</p>
+        <ul>
+          <li>системи за автентикација и контрола на пристап;</li>
+          <li>пребарувачи;</li>
+          <li>филтрирање податоци;</li>
+          <li>бази на податоци;</li>
+          <li>компјутерски мрежи;</li>
+          <li>видеоигри;</li>
+          <li>автоматизација;</li>
+          <li>дигитална електроника.</li>
+        </ul>
+        <p>На пример, во онлајн продавница можеме да пребаруваме производи што чинат помалку од 1.000 денари AND се достапни на залиха.</p>
+        <p>Во база на податоци можеме да ги пронајдеме сите корисници што се администратори OR модератори.</p>
+        <p>Во видеоигра можеме да провериме дали играчот има клуч AND вратата не е заклучена.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="practice-title">
+        <h2 id="practice-title">12. Провери го своето знаење</h2>
+        <p>Одреди го резултатот на следните логички изрази:</p>
+        <form id="logic-practice">
+          <ol>
+            <li>
+              <fieldset class="logic-question" data-answer="false" data-explanation="AND враќа TRUE само кога двата операнда се TRUE. Вториот операнд е FALSE.">
+                <legend><code>TRUE AND FALSE</code></legend>
+                <div class="logic-options" hidden>
+                  <label><input type="radio" name="logic-1" value="true"> TRUE</label>
+                  <label><input type="radio" name="logic-1" value="false"> FALSE</label>
+                </div>
+                <p class="logic-feedback" aria-live="polite" aria-atomic="true"></p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="logic-question" data-answer="true" data-explanation="OR враќа TRUE кога барем еден операнд е TRUE. Тука вториот е TRUE.">
+                <legend><code>FALSE OR TRUE</code></legend>
+                <div class="logic-options" hidden>
+                  <label><input type="radio" name="logic-2" value="true"> TRUE</label>
+                  <label><input type="radio" name="logic-2" value="false"> FALSE</label>
+                </div>
+                <p class="logic-feedback" aria-live="polite" aria-atomic="true"></p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="logic-question" data-answer="false" data-explanation="NOT ја превртува вредноста TRUE во FALSE.">
+                <legend><code>NOT TRUE</code></legend>
+                <div class="logic-options" hidden>
+                  <label><input type="radio" name="logic-3" value="true"> TRUE</label>
+                  <label><input type="radio" name="logic-3" value="false"> FALSE</label>
+                </div>
+                <p class="logic-feedback" aria-live="polite" aria-atomic="true"></p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="logic-question" data-answer="true" data-explanation="Во заградите, FALSE OR FALSE дава FALSE. Потоа NOT FALSE дава TRUE.">
+                <legend><code>NOT (FALSE OR FALSE)</code></legend>
+                <div class="logic-options" hidden>
+                  <label><input type="radio" name="logic-4" value="true"> TRUE</label>
+                  <label><input type="radio" name="logic-4" value="false"> FALSE</label>
+                </div>
+                <p class="logic-feedback" aria-live="polite" aria-atomic="true"></p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="logic-question" data-answer="true" data-explanation="Во заградите, FALSE OR TRUE дава TRUE. Потоа TRUE AND TRUE дава TRUE.">
+                <legend><code>TRUE AND (FALSE OR TRUE)</code></legend>
+                <div class="logic-options" hidden>
+                  <label><input type="radio" name="logic-5" value="true"> TRUE</label>
+                  <label><input type="radio" name="logic-5" value="false"> FALSE</label>
+                </div>
+                <p class="logic-feedback" aria-live="polite" aria-atomic="true"></p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="logic-question" data-answer="false" data-explanation="TRUE OR FALSE дава TRUE, а NOT TRUE дава FALSE. Потоа TRUE AND FALSE дава FALSE.">
+                <legend><code>(TRUE OR FALSE) AND NOT TRUE</code></legend>
+                <div class="logic-options" hidden>
+                  <label><input type="radio" name="logic-6" value="true"> TRUE</label>
+                  <label><input type="radio" name="logic-6" value="false"> FALSE</label>
+                </div>
+                <p class="logic-feedback" aria-live="polite" aria-atomic="true"></p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="logic-question" data-answer="true" data-explanation="Прво NOT FALSE дава TRUE, па TRUE AND TRUE дава TRUE. На крајот, FALSE OR TRUE дава TRUE.">
+                <legend><code>FALSE OR TRUE AND NOT FALSE</code></legend>
+                <div class="logic-options" hidden>
+                  <label><input type="radio" name="logic-7" value="true"> TRUE</label>
+                  <label><input type="radio" name="logic-7" value="false"> FALSE</label>
+                </div>
+                <p class="logic-feedback" aria-live="polite" aria-atomic="true"></p>
+              </fieldset>
+            </li>
+            <li>
+              <fieldset class="logic-question" data-answer="true" data-explanation="Во заградите, TRUE AND FALSE дава FALSE. Потоа NOT FALSE дава TRUE, па TRUE AND TRUE дава TRUE.">
+                <legend><code>NOT (TRUE AND FALSE) AND TRUE</code></legend>
+                <div class="logic-options" hidden>
+                  <label><input type="radio" name="logic-8" value="true"> TRUE</label>
+                  <label><input type="radio" name="logic-8" value="false"> FALSE</label>
+                </div>
+                <p class="logic-feedback" aria-live="polite" aria-atomic="true"></p>
+              </fieldset>
+            </li>
+          </ol>
+          <div class="logic-score" hidden>
+            <p id="logic-score" aria-live="polite" aria-atomic="true"></p>
+            <button type="reset">Почни одново</button>
+          </div>
+        </form>
+        <p>Обиди се да ги решиш изразите без користење програмски јазик.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="terms-title">
+        <h2 id="terms-title">Клучни поими</h2>
+        <ul>
+          <li>Boolean</li>
+          <li>TRUE / FALSE</li>
+          <li>AND</li>
+          <li>OR</li>
+          <li>NOT</li>
+          <li>XOR</li>
+          <li>Truth table</li>
+          <li>Logic gate</li>
+          <li>Operator precedence</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><small>© 2026 kodiraj.mk</small></footer>
+</body>
+</html>
