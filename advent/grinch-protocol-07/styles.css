@@ -1,0 +1,31 @@
+.santa-attributes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .45rem;
+}
+
+.santa-attributes div { display: flex; gap: .55rem; }
+.santa-attributes dt { font-weight: 700; }
+.santa-rule {
+  border-inline-start: 4px solid var(--green);
+  padding: .55rem .7rem;
+  background: var(--desktop);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.santa-records td { font-family: var(--mono); }
+.santa-tip { border-block: 1px solid var(--rule); }
+.santa-tip summary { min-height: 44px; padding: .55rem .3rem; font-weight: 700; cursor: pointer; }
+.santa-tip p { padding: 0 .3rem .55rem; }
+.prank-parentheses { display: inline-flex; align-items: center; color: var(--gold); font-size: 1.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .prank-parentheses span:nth-child(2) { animation: grinch-gift .45s ease-in-out 4 alternate; }
+  @keyframes grinch-gift { to { transform: translateY(-.3rem); } }
+}
+
+@media print {
+  .santa-list-desktop .santa-records { min-width: 0; }
+  .santa-records tr { break-inside: avoid; }
+}

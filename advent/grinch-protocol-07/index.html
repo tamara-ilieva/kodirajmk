@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 · Naughty or Nice — kodiraj.mk</title>
+  <meta name="description" content="Пресметај ги условите на Дедо Мраз и обнови ја божиќната листа со Булова логика.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-07/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release15" defer></script>
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="7" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Систем на Северниот Пол</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">Овој предизвик сè уште не е достапен.</h1>
+      <div data-advent-status></div>
+      <noscript><p>Вклучи JavaScript за да се провери дали предизвикот е достапен.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-07">Назад до Адвент календарот</a>
+    </div>
+  </main>
+
+  <main class="desktop access-desktop santa-list-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Систем на Северниот Пол</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-09T20:20:00+01:00">9 дек. 2026 · 20:20</time>
+      </div>
+      <div class="desktop-hero">
+        <div>
+          <h1 lang="en">The Grinch Protocol 2026</h1>
+          <p class="challenge-title mono" lang="en"><span>Challenge #07</span> · Naughty or Nice</p>
+        </div>
+        <button class="grinch-tag mono" type="button" data-grinch-trigger disabled>Порака од Гринч</button>
+      </div>
+    </header>
+
+    <section class="window" id="incident" tabindex="-1" aria-labelledby="incident-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="incident-title"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Божиќната листа е оштетена</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <p>Гринч го сменил системот што ја води листата на Дедо Мраз. Ознаките за дванаесет божиќни ликови исчезнале, но записите за нивните постапки се зачувани. Примени го правилото што сега го користи системот, обнови ја листата и состави го кодот.</p>
+        <p><a href="../boolean-logic/">Мини лекција за Булова логика</a></p>
+      </div>
+    </section>
+
+    <section class="window" id="rules" tabindex="-1" aria-labelledby="rules-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="rules-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Правило за класификација</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <dl class="santa-attributes">
+          <div><dt><code>A</code></dt><dd>Помогна во работилницата.</dd></div>
+          <div><dt><code>B</code></dt><dd>Врати изгубен подарок.</dd></div>
+          <div><dt><code>C</code></dt><dd>Пријави грешка во списокот.</dd></div>
+          <div><dt><code>D</code></dt><dd>Го попречи пакувањето.</dd></div>
+        </dl>
+        <p><code>1</code> значи <code>TRUE</code> (да), а <code>0</code> значи <code>FALSE</code> (не).</p>
+        <p class="santa-rule"><code>(A OR B) AND (NOT D OR (B AND C))</code></p>
+        <ol>
+          <li>Првата група бара ликот да помогнал во работилницата или да вратил изгубен подарок. Може да ги направил и двете.</li>
+          <li>Втората група е точна ако ликот не го попречил пакувањето, или ако и вратил подарок и пријавил грешка.</li>
+          <li>Ако двете групи се точни, резултатот е <code>TRUE</code> и ознаката е <strong>„Послушен“</strong>. Во секој друг случај резултатот е <code>FALSE</code> и ознаката е <strong>„Палав“</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="window" id="records" tabindex="-1" aria-labelledby="records-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="records-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Зачувани записи за ликовите</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <p id="records-note">Записите се измешани. Замени ги буквите во правилото со вредностите од секој ред.</p>
+        <p class="access-scroll-note">На тесен екран, повлечи ја табелата настрана за да ги видиш сите колони.</p>
+        <div class="access-table-scroll" tabindex="0" role="region" aria-labelledby="records-title">
+          <table class="access-table santa-records" aria-labelledby="records-title" aria-describedby="records-note">
+            <thead><tr><th scope="col">Лик</th><th scope="col">Број</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">Цифра за „Послушен“</th><th scope="col">Цифра за „Палав“</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Леденка</th><td>04</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>4</td></tr>
+              <tr><th scope="row">Гирланда</th><td>08</td><td>1</td><td>1</td><td>0</td><td>0</td><td>4</td><td>6</td></tr>
+              <tr><th scope="row">Борче</th><td>02</td><td>1</td><td>0</td><td>1</td><td>1</td><td>5</td><td>9</td></tr>
+              <tr><th scope="row">Оревче</th><td>12</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>7</td></tr>
+              <tr><th scope="row">Бадник</th><td>06</td><td>1</td><td>1</td><td>1</td><td>1</td><td>7</td><td>1</td></tr>
+              <tr><th scope="row">Ѕвонар</th><td>05</td><td>0</td><td>0</td><td>1</td><td>0</td><td>8</td><td>3</td></tr>
+              <tr><th scope="row">Ѕвездичка</th><td>01</td><td>1</td><td>0</td><td>0</td><td>0</td><td>6</td><td>2</td></tr>
+              <tr><th scope="row">Мразулка</th><td>10</td><td>1</td><td>1</td><td>0</td><td>1</td><td>9</td><td>5</td></tr>
+              <tr><th scope="row">Снешко</th><td>03</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>7</td></tr>
+              <tr><th scope="row">Снегулка</th><td>11</td><td>1</td><td>0</td><td>0</td><td>1</td><td>3</td><td>6</td></tr>
+              <tr><th scope="row">Рудолф</th><td>07</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0</td></tr>
+              <tr><th scope="row">Карамелко</th><td>09</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="mission" tabindex="-1" aria-labelledby="mission-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="mission-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Состави го кодот за обновување</h2>
+        <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <ol>
+          <li>Одреди по една ознака за секој лик и земи ја цифрата од соодветната колона во неговиот ред.</li>
+          <li>Нареди ги цифрите по бројот на ликот, од <code>01</code> до <code>12</code>. Задржи ги сите нули.</li>
+          <li>Стави цртички по четвртата и осмата цифра. Внеси го кодот во формат <code>XXXX-XXXX-XXXX</code>, каде што секое <code>X</code> е една цифра. Не додавај празни места.</li>
+        </ol>
+        <details class="santa-tip">
+          <summary>Како да ги провериш редовите</summary>
+          <p>На хартија, запиши ги резултатите од двете групи во посебни колони. Ако програмираш, можеш да ги внесеш записите во низа, да ја пресметаш ознаката за секој запис и потоа да ги подредиш записите по број.</p>
+        </details>
+        <div class="submission-guide">
+          <h3>Поднесување во рок од 24 часа</h3>
+          <p>Отвори ја Google формата од линкот што ќе го добиеш со предизвикот. Внеси го само кодот и избери „Поднеси“.</p>
+          <p>Рокот е од <time datetime="2026-12-09T20:20:00+01:00">9 декември 2026 во 20:20</time> до <time datetime="2026-12-10T20:20:00+01:00">10 декември 2026 во 20:20</time>, по скопско време.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="terminal-strip mono">
+      <span class="terminal-prompt" aria-hidden="true">&gt;_</span>
+      <blockquote>„Палав или послушен? И двете? Ставив неколку загради. Снајдете се!“ <cite>Гринч</cite></blockquote>
+      <span class="winter-stars" aria-hidden="true">✦ ❄ ✦</span>
+    </footer>
+
+    <div class="taskbar">
+      <details class="start-menu">
+        <summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Мени</summary>
+        <nav class="window start-links" aria-label="Кратенки за предизвикот">
+          <a href="#rules">Правило за класификација</a>
+          <a href="#records">Зачувани записи</a>
+          <a href="#mission">Код за обновување</a>
+          <a href="../#grinch-protocol-07">Адвент календар</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#incident"><span class="pixel-icon icon-file" aria-hidden="true"></span> Божиќна листа</a>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+
+  <template data-grinch-prank>
+    <div class="grinch-prank">
+      <span class="prank-visual prank-parentheses" aria-hidden="true"><span>(</span><span>🎁</span><span>)</span></span>
+      <p>Гринч: Ги ставив подароците во загради. Сега мора прво нив да ги отворите!</p>
+    </div>
+  </template>
+</body>
+</html>

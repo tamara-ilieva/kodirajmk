@@ -10,7 +10,7 @@
     { day: 4, lessonAt: '2026-12-04T09:00:00+01:00', lessonPath: 'gps-coordinates/', challengeAt: '2026-12-04T20:20:00+01:00', challengePath: 'grinch-protocol-04/' },
     { day: 5, lessonAt: '2026-12-07T09:00:00+01:00', lessonPath: 'biometric-authentication/', challengeAt: '2026-12-07T20:20:00+01:00', challengePath: 'grinch-protocol-05/' },
     { day: 6, lessonAt: '2026-12-08T17:00:00+01:00', lessonPath: 'wayback-machine/', challengeAt: '2026-12-08T20:20:00+01:00', challengePath: 'grinch-protocol-06/' },
-    { day: 7, lessonAt: '2026-12-09T17:00:00+01:00', lessonPath: 'boolean-logic/', challengeAt: '2026-12-09T20:20:00+01:00', challengePath: null }
+    { day: 7, lessonAt: '2026-12-09T17:00:00+01:00', lessonPath: 'boolean-logic/', challengeAt: '2026-12-09T20:20:00+01:00', challengePath: 'grinch-protocol-07/' }
   ];
 
   const words = {
