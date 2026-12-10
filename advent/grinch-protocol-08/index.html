@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 · Scan If You Dare — kodiraj.mk</title>
+  <meta name="description" content="Read the QR labels, identify the four authorized parcels, and rebuild the dispatch code.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-08/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="../challenge-missions.css">
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release17" defer></script>
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+  <script src="mission.js" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="8" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">This challenge is still locked.</h1>
+      <div data-advent-status></div>
+      <noscript><p>Enable JavaScript to check the release time.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-08">Back to the Advent calendar</a>
+    </div>
+  </main>
+  <main class="desktop access-desktop mission-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-10T20:20:00+01:00">Dec 10, 2026 · 20:20 Skopje</time>
+      </div>
+      <div class="desktop-hero">
+        <div><h1>The Grinch Protocol 2026</h1><p class="challenge-title mono"><span>Challenge #08</span> · Scan If You Dare</p></div>
+        <button class="grinch-tag mono" type="button" data-grinch-trigger disabled>Message from the Grinch</button>
+      </div>
+    </header>
+
+    <section class="window" id="mission" tabindex="-1" aria-labelledby="mission-title">
+      <header class="title-bar"><h2 class="app-label" id="mission-title"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Mission</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <p>I replaced the parcel labels. The elves found eight perfectly square reasons to stop thinking. Thank you for setting the bar so low.</p>
+        <p>Read the eight QR labels as plain text. Match the crate and run number together against dispatch control. Use the scan previews below or a camera on another device. You do not need to open any address.</p>
+        <p><a href="../qr-codes/">Mini lesson · QR Codes</a></p>
+      </div>
+    </section>
+
+    <section class="window" id="dispatch" tabindex="-1" aria-labelledby="dispatch-title">
+      <header class="title-bar"><h2 class="app-label" id="dispatch-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Dispatch control</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <p>Authorized labels use <code>crate|run|seal</code>. The crate and run must both match the same row. Address labels and old runs are out. Keep the seals as two-digit strings.</p>
+         <div class="access-table-scroll" tabindex="0" role="region" aria-label="Dispatch slot table"><table class="access-table packet-table"><thead><tr><th scope="col">Dispatch slot</th><th scope="col">Crate</th><th scope="col">Authorized run</th></tr></thead><tbody>
+        <tr><th scope="row">1</th><td>ST</td><td>28</td></tr>
+        <tr><th scope="row">2</th><td>EL</td><td>15</td></tr>
+        <tr><th scope="row">3</th><td>NW</td><td>31</td></tr>
+        <tr><th scope="row">4</th><td>BX</td><td>40</td></tr>
+        </tbody></table></div>
+         <p>Submit the four seals in dispatch-slot order, separated by hyphens. Label numbers tell you where to look, never which order to use.</p>
+      </div>
+    </section>
+
+    <section class="window" id="labels" tabindex="-1" aria-labelledby="labels-title">
+      <header class="title-bar"><h2 class="app-label" id="labels-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Loading dock labels</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <div class="qr-labels">
+        <figure class="qr-label"><canvas width="174" height="174" data-qr="1fc57f,104141,17545d,17415d,174b5d,104e41,1fd57f,1400,1df5c4,b0210,1c7e1b,307a3,187e5a,1856,1fdd17,10506a,175168,17429a,175ef9,10538a,1fd6db" role="img" aria-label="QR label 1"></canvas><figcaption>Label 1</figcaption><button type="button" data-read-label>Read label 1 as text</button><output aria-live="polite"></output></figure>
+        <figure class="qr-label"><canvas width="174" height="174" data-qr="1fc57f,104141,17545d,17415d,174b5d,104e41,1fd57f,1400,1df5c4,103e90,106617,10bb91,1cde59,1054,1fd917,10586a,175568,17429e,1756f5,105fba,1fd6db" role="img" aria-label="QR label 2"></canvas><figcaption>Label 2</figcaption><button type="button" data-read-label>Read label 2 as text</button><output aria-live="polite"></output></figure>
+        <figure class="qr-label"><canvas width="174" height="174" data-qr="1fc87f,104641,175d5d,17445d,17425d,104841,1fd57f,1900,1df5c4,30171,19d797,163c12,1c5728,1b73,1fd317,105230,175389,174198,175b95,105792,1fda1b" role="img" aria-label="QR label 3"></canvas><figcaption>Label 3</figcaption><button type="button" data-read-label>Read label 3 as text</button><output aria-live="polite"></output></figure>
+        <figure class="qr-label"><canvas width="174" height="174" data-qr="1fc57f,104141,17545d,17415d,174b5d,104e41,1fd57f,1400,1df5c4,61c,1a4a57,1aab93,14f679,1856,1fd517,105c6a,175568,174292,175af5,1053aa,1fdedb" role="img" aria-label="QR label 4"></canvas><figcaption>Label 4</figcaption><button type="button" data-read-label>Read label 4 as text</button><output aria-live="polite"></output></figure>
+        <figure class="qr-label"><canvas width="174" height="174" data-qr="1fc57f,104141,17545d,17415d,174b5d,104e41,1fd57f,1400,1df5c4,922d6,16cad7,1dafa0,9e64b,1456,1fd517,105c6a,175d68,174a9a,175efd,10578a,1fd2fb" role="img" aria-label="QR label 5"></canvas><figcaption>Label 5</figcaption><button type="button" data-read-label>Read label 5 as text</button><output aria-live="polite"></output></figure>
+        <figure class="qr-label"><canvas width="174" height="174" data-qr="1fc57f,104141,17545d,17415d,174b5d,104e41,1fd57f,1400,1df5c4,1d2290,cc6db,a3783,bf64a,1c56,1fdd17,10506a,175d68,17469a,1752fd,10539a,1fd2db" role="img" aria-label="QR label 6"></canvas><figcaption>Label 6</figcaption><button type="button" data-read-label>Read label 6 as text</button><output aria-live="polite"></output></figure>
+        <figure class="qr-label"><canvas width="174" height="174" data-qr="1fc87f,104641,175d5d,17445d,17425d,104841,1fd57f,1900,1df5c4,1f0d71,6e797,33012,56f28,1773,1fd317,1052b0,175389,174918,1753d5,105392,1fde1b" role="img" aria-label="QR label 7"></canvas><figcaption>Label 7</figcaption><button type="button" data-read-label>Read label 7 as text</button><output aria-live="polite"></output></figure>
+        <figure class="qr-label"><canvas width="174" height="174" data-qr="1fc57f,104141,17545d,17415d,174b5d,104e41,1fd57f,1400,1df5c4,1e2e90,a7e97,10a381,3f679,1c54,1fd517,10506a,175968,17469a,1756f1,105faa,1fdecb" role="img" aria-label="QR label 8"></canvas><figcaption>Label 8</figcaption><button type="button" data-read-label>Read label 8 as text</button><output aria-live="polite"></output></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="submit" tabindex="-1" aria-labelledby="submit-title">
+      <header class="title-bar"><h2 class="app-label" id="submit-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Submit your answer</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <div class="submission-guide"><p>Use the Google Form shared with this mission. Enter the recovery code only, in the format <code>DD-DD-DD-DD</code>. Preserve leading zeroes and use no spaces.</p></div>
+      </div>
+    </section>
+
+    <div class="taskbar">
+      <details class="start-menu"><summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Menu</summary>
+        <nav class="window start-links" aria-label="Mission shortcuts">
+          <a href="#mission">Mission</a>
+          <a href="#dispatch">Dispatch control</a>
+          <a href="#labels">Loading dock labels</a>
+          <a href="#submit">Submit your answer</a>
+          <a href="../#grinch-protocol-08">Advent calendar</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#mission"><span class="pixel-icon icon-file" aria-hidden="true"></span> Mission</a>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+  <template data-grinch-prank><div class="grinch-prank"><p>Grinch: A scanner reads the label. It does not decide which labels to trust.</p></div></template>
+</body>
+</html>
