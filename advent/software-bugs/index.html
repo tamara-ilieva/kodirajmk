@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Софтверски грешки што го променија светот — kodiraj.mk</title>
+  <meta name="description" content="Видови софтверски грешки, историски примери и основи на дебагирање.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/software-bugs/">
+  <meta property="article:published_time" content="2026-12-11T17:00:00+01:00">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/v2.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/easter-eggs.css?v=secret1">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../boolean-logic/lesson.css">
+  <link rel="stylesheet" href="../lesson-preview.css">
+  <script src="../../assets/js/site.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements-data.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements.js?v=secret1" defer></script>
+  <script src="../../assets/js/themes.js?v=secret1" defer></script>
+  <script src="../../assets/js/easter-eggs.js?v=secret1" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release16" defer></script>
+  <script src="../lesson-preview.js" defer></script>
+  <script src="lesson.js" defer></script>
+</head>
+<body data-page="advent">
+  <main class="page content-page advent-page advent-lesson">
+    <div data-site-nav><nav class="site-nav" aria-label="Главна навигација"><a href="../../">Почетна</a><a href="../">Адвент</a></nav></div>
+    <section class="advent-lock-screen content-heading advent-heading" data-advent-day="9" aria-labelledby="advent-lock-title">
+      <div>
+        <h1 id="advent-lock-title">Оваа лекција сè уште не е достапна.</h1>
+        <div data-advent-status></div>
+        <noscript><p>Вклучи JavaScript за да се провери дали лекцијата е достапна.</p></noscript>
+        <a class="arcade-button advent-calendar-link" href="../#day-09">Назад до Адвент календарот</a>
+      </div>
+    </section>
+
+    <article hidden data-advent-content>
+      <header class="content-heading advent-heading">
+        <div>
+          <p class="lesson-day"><a href="../#day-09">Адвент · Ден 09</a></p>
+          <h1>Софтверски грешки што го променија светот</h1>
+          <p>Програмирање и тестирање · Почетно ниво · 10–15 минути</p>
+        </div>
+      </header>
+
+      <section class="advent-section" aria-labelledby="bugs-intro">
+        <h2 id="bugs-intro">1. Што е софтверска грешка?</h2>
+        <p><strong>Софтверска грешка</strong> (software bug) е недостаток во програмата или во нејзините правила поради кој резултатот се разликува од очекуваното однесување. На пример, ако попустот важи за сметки од 1.000 денари нагоре, програмата што го пресметува само за сметки над 1.000 денари греши на точно 1.000 денари.</p>
+        <p>За да тврдиме дека нешто е грешка, треба да знаеме што е очекувано и под кои услови. Добар извештај ги наведува влезните податоци, чекорите, очекуваниот резултат и она што навистина се случило. Извештајот „не работи“ остава многу отворени прашања.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="bugs-types">
+        <h2 id="bugs-types">2. Синтаксичка, извршна и логичка грешка</h2>
+        <table class="logic-table"><thead><tr><th scope="col">Вид</th><th scope="col">Кога се забележува</th><th scope="col">Пример во Python</th></tr></thead><tbody>
+        <tr><th scope="row">Синтаксичка</th><td>Програмскиот јазик не може да го прочита изразот</td><td><code>print(4</code> има незатворена заграда</td></tr>
+        <tr><th scope="row">При извршување</th><td>Програмата почнува, но при некоја операција настанува исклучок</td><td><code>12 / 0</code> предизвикува <code>ZeroDivisionError</code></td></tr>
+        <tr><th scope="row">Логичка</th><td>Програмата се извршува и дава погрешен резултат</td><td><code>total &gt; 1000</code> ја пропушта граничната вредност</td></tr>
+        </tbody></table>
+        <p>Грешката при извршување може да се појави само со одредени податоци. Делењето со бројот на ученици работи за клас од 24 ученици, но пресметката треба да има јасно правило и за празен список. Логичката грешка е потешко да се забележи кога резултатот изгледа уверливо. За неа е важна споредбата со однапред познат очекуван резултат.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="bugs-history">
+        <h2 id="bugs-history">3. Два вистински случаи</h2>
+        <h3>Mars Climate Orbiter, 1999</h3>
+        <p>При навигацијата на леталото се разменувале податоци за импулсот на потисниците. Една земна програма испорачувала фунта-секунди, а навигацискиот софтвер очекувал њутн-секунди. Истите броеви имале различно физичко значење. Несогласувањето придонело траекторијата да се пресмета погрешно и леталото било изгубено.</p>
+        <p>Овој случај покажува зошто форматот на податоците треба да ги наведе и единиците. Тест што проверува само дали полето содржи број би го пропуштил проблемот. Потребен е и тест што проверува дали двете програми се согласуваат за значењето на тој број.</p>
+        <h3>Ariane 5, лет 501, 1996</h3>
+        <p>Во системот за инерцијална навигација една вредност била претворана од 64-битен број со подвижна запирка во 16-битен цел број со знак. Вредноста не можела да се претстави во помалиот опсег. Исклучокот довел до губење на навигациските информации. Резервниот систем имал ист софтвер и бил подложен на истата грешка. Ракетата била изгубена при првиот лет на Ariane 5.</p>
+        <p>Код што работел во претходен систем може да има претпоставки што веќе не важат. Повторната употреба на софтвер е корисна, но неговото однесување треба да се тестира со податоци што ги претставуваат новите услови.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="bugs-debug">
+        <h2 id="bugs-debug">4. Дебагирање и тестирање</h2>
+        <p><strong>Дебагирање</strong> (debugging) е постапка за наоѓање на причината. Најпрво повтори го проблемот. Потоа сведи го примерот на најмал влез со кој грешката и понатаму се јавува. Провери ги меѓурезултатите, смени една работа и повтори го тестот. Случајните промени можат да го прикријат симптомот без да го поправат правилото.</p>
+        <p>За попустот од 1.000 денари се корисни тестови со 999, 1.000 и 1.001 денари. Тие проверуваат што се случува непосредно под границата, на самата граница и над неа. <strong>Регресиски тест</strong> е проверка што ја чуваме и по поправката, за истата грешка да не се врати при идна промена.</p>
+        <p>Единечен тест проверува мало парче од програмата. Интеграциски тест проверува како повеќе делови работат заедно. За размената на податоци меѓу две програми, интеграциски тест може да открие несогласување што секоја од нив посебно го пропушта.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="bugs-lab">
+        <h2 id="bugs-lab">5. Лабораторија за грешки</h2>
+        <p>За секој случај спореди го очекуваното однесување со забележаното. Избери го видот на грешката, па прочитај ја предложената поправка. Примерите се однапред подготвени и прелистувачот не го извршува прикажаниот Python-код.</p>
+        <div class="preview-lab" data-bug-lab>
+          <label>Случај <select data-case><option value="0">Порака</option><option value="1">Просек</option><option value="2">Попуст</option></select></label>
+          <pre class="logic-code"><code data-snippet></code></pre>
+          <p data-observed></p>
+          <div class="preview-controls"><label>Вид на грешка <select data-choice><option value="">Избери</option><option value="syntax">Синтаксичка</option><option value="runtime">При извршување</option><option value="logic">Логичка</option></select></label><button type="button" data-verify>Провери</button></div>
+          <p data-bug-feedback role="status"></p>
+        </div>
+      </section>
+
+      <section class="advent-section" aria-labelledby="check">
+        <h2 id="check">Провери го своето знаење</h2>
+        <form data-preview-quiz>
+            <ol>
+              <li><fieldset class="logic-question" data-answer="1" data-explanation="Само на 1000 овие два услова имаат различни резултати.">
+                <legend>Кој внес најдобро ја открива разликата меѓу > 1000 и ≥ 1000?</legend>
+                <div class="logic-options"><label><input type="radio" name="q0" value="0"> 999</label><label><input type="radio" name="q0" value="1"> 1000</label><label><input type="radio" name="q0" value="2"> 1001</label></div>
+                <p class="logic-feedback" data-feedback role="status"></p>
+              </fieldset></li>
+              <li><fieldset class="logic-question" data-answer="2" data-explanation="Тестот ја проверува размената и толкувањето на податоците од двете страни.">
+                <legend>Кој тест е најсоодветен за проверка на единиците меѓу две програми?</legend>
+                <div class="logic-options"><label><input type="radio" name="q1" value="0"> Проверка на бојата на екранот</label><label><input type="radio" name="q1" value="1"> Тест само на копчето за излез</label><label><input type="radio" name="q1" value="2"> Интеграциски тест со позната вредност</label></div>
+                <p class="logic-feedback" data-feedback role="status"></p>
+              </fieldset></li>
+              <li><fieldset class="logic-question" data-answer="0" data-explanation="Тестот повторно се извршува по идните промени.">
+                <legend>За што служи регресискиот тест?</legend>
+                <div class="logic-options"><label><input type="radio" name="q2" value="0"> Да провери дека поправената грешка не се враќа</label><label><input type="radio" name="q2" value="1"> Да го замени очекуваниот резултат</label><label><input type="radio" name="q2" value="2"> Да го сокрие исклучокот</label></div>
+                <p class="logic-feedback" data-feedback role="status"></p>
+              </fieldset></li>
+            </ol>
+            <div class="logic-score"><p data-score role="status"></p><button type="reset">Почни одново</button></div>
+          </form>
+      </section>
+
+      <section class="advent-section" aria-labelledby="sources">
+        <h2 id="sources">Извори</h2>
+        <ul><li><a href="https://www.jpl.nasa.gov/news/mars-climate-orbiter-team-finds-likely-cause-of-loss/">NASA JPL · Mars Climate Orbiter</a></li><li><a href="https://www.esa.int/media-advisories/news-media/media/media-advisories/n-33-1996-ariane-501-presentation-of-inquiry-board-report">ESA · Извештај за Ariane 501</a></li><li><a href="https://www.mssl.ucl.ac.uk/www_plasma/missions/cluster/about_cluster/cluster1/ariane5rep.php">ESA/CNES · Технички наоди за Ariane 501</a></li></ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><small>© 2026 kodiraj.mk</small></footer>
+</body>
+</html>

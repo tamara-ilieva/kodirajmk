@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR-кодови — kodiraj.mk</title>
+  <meta name="description" content="Како се чита QR-код, што може да содржи и како се поправаат грешки при читање.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/qr-codes/">
+  <meta property="article:published_time" content="2026-12-10T17:00:00+01:00">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/v2.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/easter-eggs.css?v=secret1">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../boolean-logic/lesson.css">
+  <link rel="stylesheet" href="../lesson-preview.css">
+  <script src="../../assets/js/site.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements-data.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements.js?v=secret1" defer></script>
+  <script src="../../assets/js/themes.js?v=secret1" defer></script>
+  <script src="../../assets/js/easter-eggs.js?v=secret1" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release16" defer></script>
+  <script src="../lesson-preview.js" defer></script>
+  <script src="lesson.js" defer></script>
+</head>
+<body data-page="advent">
+  <main class="page content-page advent-page advent-lesson">
+    <div data-site-nav><nav class="site-nav" aria-label="Главна навигација"><a href="../../">Почетна</a><a href="../">Адвент</a></nav></div>
+    <section class="advent-lock-screen content-heading advent-heading" data-advent-day="8" aria-labelledby="advent-lock-title">
+      <div>
+        <h1 id="advent-lock-title">Оваа лекција сè уште не е достапна.</h1>
+        <div data-advent-status></div>
+        <noscript><p>Вклучи JavaScript за да се провери дали лекцијата е достапна.</p></noscript>
+        <a class="arcade-button advent-calendar-link" href="../#day-08">Назад до Адвент календарот</a>
+      </div>
+    </section>
+
+    <article hidden data-advent-content>
+      <header class="content-heading advent-heading">
+        <div>
+          <p class="lesson-day"><a href="../#day-08">Адвент · Ден 08</a></p>
+          <h1>QR-кодови</h1>
+          <p>Кодирање податоци · Почетно ниво · 10–15 минути</p>
+        </div>
+      </header>
+
+      <section class="advent-section" aria-labelledby="qr-intro">
+        <h2 id="qr-intro">1. Што е QR-код?</h2>
+        <p>На билет за концерт може да има квадрат составен од црни и бели полиња. Кога читачот го скенира, од тие полиња добива податоци, на пример број на билет. Дали билетот е важечки е посебно прашање. Тоа може да го провери системот што ги води продадените билети.</p>
+        <p><strong>QR-код</strong> (Quick Response code) е дводимензионален баркод. Секое мало поле се вика <strong>модул</strong>. Темните и светлите модули следат правила што им овозможуваат на различни уреди да го прочитаат истиот симбол. Информацијата е во распоредот на модулите.</p>
+        <table class="logic-table"><thead><tr><th scope="col">Особина</th><th scope="col">Линеарен баркод</th><th scope="col">QR-код</th></tr></thead><tbody>
+        <tr><th scope="row">Распоред</th><td>Линии и празнини со различна ширина</td><td>Квадратна мрежа</td></tr>
+        <tr><th scope="row">Насока на кодирање</th><td>Во една насока, попреку на линиите</td><td>Во две насоки, по редови и колони</td></tr>
+        <tr><th scope="row">Чест пример</th><td>Број на производ на каса</td><td>Веб-адреса, текст или податоци за билет</td></tr>
+        </tbody></table>
+      </section>
+
+      <section class="advent-section" aria-labelledby="qr-anatomy">
+        <h2 id="qr-anatomy">2. Како читачот се снаоѓа во мрежата?</h2>
+        <p>Трите големи квадрати во аглите се <strong>обрасци за пронаоѓање</strong> (finder patterns). Нивниот распоред му помага на читачот да го најде симболот и да утврди како е свртен. Меѓу нив има наизменични светли и темни модули што помагаат да се одреди чекорот на мрежата. Светлата рамка околу кодот (quiet zone) го одделува симболот од околниот текст или слика.</p>
+        <p>Кодовите се произведуваат во различни големини, наречени верзии. Верзија 1 има мрежа од 21 × 21 модул. Поголемите верзии имаат повеќе место за податоци, а може да содржат и дополнителни обрасци за порамнување. Читачот прво ја препознава мрежата, па ги чита полињата според правилата на форматот.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="qr-data">
+        <h2 id="qr-data">3. Кодирање и исправка на грешки</h2>
+        <p>Кодирањето почнува со избор на режим. Броевите може да се групираат поефикасно од произволни бајти. Податоците стануваат низа битови, на која се додаваат информации за режимот и должината. Дел од битовите се менуваат според избрана <strong>маска</strong>, за да се избегнат големи еднобојни области и обрасци што го отежнуваат читањето. Читачот знае која маска да ја отстрани.</p>
+        <p>Кодот содржи и дополнителни бајти за <strong>исправка на грешки</strong>. Со постапката Reed–Solomon читачот може да обнови дел од оштетените податоци. Посилна исправка остава помалку простор за порака во код со иста големина. Дали изгребан или покриен симбол ќе се прочита зависи од големината и местото на оштетувањето, како и од квалитетот на сликата.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="qr-uses">
+        <h2 id="qr-uses">4. Што се зачувува и што се случува при скенирање?</h2>
+        <p>QR-код може да содржи краток текст, веб-адреса, податоци за контакт, поставки за Wi-Fi или идентификатор. QR-код на музејска табличка обично содржи адреса на страницата со опис на предметот. Содржината на таа страница може подоцна да се смени, иако отпечатениот QR-код останува ист. Обичен текст, за разлика од веб-страница, може да се прочита и без интернет.</p>
+        <p>QR-кодот сам по себе не го потврдува изворот. Налепница со друг код може да го покрие оригиналот. Пред да отвориш адреса, провери го целиот домен што го покажува читачот. За најава или плаќање, отвори ја познатата страница или официјалната апликација кога изворот на кодот е нејасен. QR-кодовите со лозинка за Wi-Fi треба да се споделуваат со истата внимателност како самата лозинка.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="qr-demo">
+        <h2 id="qr-demo">5. Демонстрација на QR-код</h2>
+        <p>Промени еден знак во пораката и спореди ги двата симбола. Потоа вклучи го обележувањето на трите агли. Податоците се менуваат, а обрасците за пронаоѓање остануваат на своите места. Со исклучено обележување можеш да го скенираш кодот со друг уред и да ја споредиш прочитаната порака со внесот.</p>
+        <div class="preview-lab" data-qr-demo>
+          <div class="preview-controls"><label>Порака <input data-message value="KODIRAJ" maxlength="17" autocomplete="off" spellcheck="false"></label><label><input data-guides type="checkbox"> Обележи ги аглите</label></div>
+          <canvas width="290" height="290" data-qr-image role="img" aria-label="QR-код за KODIRAJ"></canvas>
+          <p data-qr-status role="status"></p>
+        </div>
+        <p>Демонстрацијата создава QR-код од верзија 1 со ниво L на исправка, режим за бајти и фиксна маска 0. Прифаќа 1–17 печатливи ASCII-знаци, на пример латинични букви, цифри и интерпункција. Други QR-кодови можат да кодираат и текст на кирилица.</p>
+      </section>
+
+      <section class="advent-section" aria-labelledby="check">
+        <h2 id="check">Провери го своето знаење</h2>
+        <form data-preview-quiz>
+            <ol>
+              <li><fieldset class="logic-question" data-answer="0" data-explanation="Распоредот на трите обрасци за пронаоѓање покажува како е свртен кодот.">
+                <legend>Кои обрасци му помагаат на читачот да ја одреди ориентацијата?</legend>
+                <div class="logic-options"><label><input type="radio" name="q0" value="0"> Трите големи аголни квадрати</label><label><input type="radio" name="q0" value="1"> Само белата рамка</label><label><input type="radio" name="q0" value="2"> Бројот на букви во пораката</label></div>
+                <p class="logic-feedback" data-feedback role="status"></p>
+              </fieldset></li>
+              <li><fieldset class="logic-question" data-answer="1" data-explanation="Читачот ја извлекува адресата, а прелистувачот ја презема страницата.">
+                <legend>Што обично содржи QR-код што води до мени?</legend>
+                <div class="logic-options"><label><input type="radio" name="q1" value="0"> Целата веб-страница</label><label><input type="radio" name="q1" value="1"> Веб-адреса</label><label><input type="radio" name="q1" value="2"> Лозинката на веб-серверот</label></div>
+                <p class="logic-feedback" data-feedback role="status"></p>
+              </fieldset></li>
+              <li><fieldset class="logic-question" data-answer="2" data-explanation="Дополнителните бајти служат за исправка и зафаќаат дел од капацитетот.">
+                <legend>Што се добива со посилна исправка при иста големина?</legend>
+                <div class="logic-options"><label><input type="radio" name="q2" value="0"> Повеќе простор за порака</label><label><input type="radio" name="q2" value="1"> Потврда на изворот</label><label><input type="radio" name="q2" value="2"> Поголема отпорност и помалку простор за порака</label></div>
+                <p class="logic-feedback" data-feedback role="status"></p>
+              </fieldset></li>
+            </ol>
+            <div class="logic-score"><p data-score role="status"></p><button type="reset">Почни одново</button></div>
+          </form>
+      </section>
+
+      <section class="advent-section" aria-labelledby="sources">
+        <h2 id="sources">Извори</h2>
+        <ul><li><a href="https://www.qrcode.com/en/about/version.html">DENSO WAVE · Верзии и капацитет</a></li><li><a href="https://www.qrcode.com/en/about/error_correction.html">DENSO WAVE · Исправка на грешки</a></li></ul>
+      </section>
+    </article>
+  </main>
+  <footer class="footer"><small>© 2026 kodiraj.mk</small></footer>
+</body>
+</html>
