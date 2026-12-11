@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 · One Tiny Bug — kodiraj.mk</title>
+  <meta name="description" content="Repair the Christmas postage calculation by comparing patch candidates against a regression suite.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-09/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="../challenge-missions.css">
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release18" defer></script>
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+  <script src="mission.js" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="9" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">This challenge is still locked.</h1>
+      <div data-advent-status></div>
+      <noscript><p>Enable JavaScript to check the release time.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-09">Back to the Advent calendar</a>
+    </div>
+  </main>
+  <main class="desktop access-desktop mission-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-11T20:20:00+01:00">Dec 11, 2026 · 20:20 Skopje</time>
+      </div>
+      <div class="desktop-hero">
+        <div><h1>The Grinch Protocol 2026</h1><p class="challenge-title mono"><span>Challenge #09</span> · One Tiny Bug</p></div>
+        <button class="grinch-tag mono" type="button" data-grinch-trigger disabled>Message from the Grinch</button>
+      </div>
+    </header>
+
+    <section class="window" id="mission" tabindex="-1" aria-labelledby="mission-title">
+      <header class="title-bar"><h2 class="app-label" id="mission-title"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Mission</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <p>Santa's postage calculator now produces a beautifully formatted wrong number. Everyone is very pleased with the formatting.</p>
+        <p>Use the pricing specification and the regression bench to identify one patch for each stage. Then use those patches to calculate postage for the held-out order.</p>
+        <p><a href="../software-bugs/">Mini lesson · Software Bugs That Changed the World</a></p>
+      </div>
+    </section>
+
+    <section class="window" id="spec" tabindex="-1" aria-labelledby="spec-title">
+      <header class="title-bar"><h2 class="app-label" id="spec-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Pricing specification</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <ol><li>Add the parcel weights in grams. Charge <strong>180 credits for each started kilogram</strong> of that total.</li><li>A member qualifies for a discount if the total is <strong>at least 2,500 g</strong>.</li><li>Subtract <strong>120 credits once per eligible order</strong>. All other orders pay the full price.</li></ol><p>Each installed patch changes one stage. The cases include ordinary orders, a threshold case, and an order with multiple parcels. A patch set is valid only if it matches the entire bench.</p>
+      </div>
+    </section>
+
+    <section class="window" id="bench" tabindex="-1" aria-labelledby="bench-title">
+      <header class="title-bar"><h2 class="app-label" id="bench-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Regression bench</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <div data-patch-bench>
+          <div class="mission-controls">
+            <label>Billing weight <select><option value="J2">J2 · nearest kilogram</option><option value="R8">R8 · completed kilograms</option><option value="M4">M4 · started kilograms</option></select></label>
+            <label>Member threshold <select><option value="P3">P3 · above 2,500 g</option><option value="T9">T9 · at or below 2,500 g</option><option value="K7">K7 · at or above 2,500 g</option></select></label>
+            <label>Discount policy <select><option value="W2">W2 · per parcel</option><option value="Q5">Q5 · skip discount</option><option value="N6">N6 · once per order</option></select></label>
+            <button type="button" data-run-tests>Run tests</button>
+          </div>
+          <div class="access-table-scroll" tabindex="0" role="region" aria-label="Regression results">
+          <table class="access-table packet-table"><thead><tr><th scope="col">Case</th><th scope="col">Parcels (g)</th><th scope="col">Member</th><th scope="col">Expected</th><th scope="col">Observed</th></tr></thead><tbody>
+            <tr data-grams="1250" data-member="no"><th scope="row">A</th><td>1250</td><td>No</td><td>360</td><td data-observed>—</td></tr>
+            <tr data-grams="1200,1300" data-member="yes"><th scope="row">B</th><td>1200 + 1300</td><td>Yes</td><td>420</td><td data-observed>—</td></tr>
+            <tr data-grams="2400" data-member="yes"><th scope="row">C</th><td>2400</td><td>Yes</td><td>540</td><td data-observed>—</td></tr>
+            <tr data-grams="3100" data-member="no"><th scope="row">D</th><td>3100</td><td>No</td><td>720</td><td data-observed>—</td></tr>
+            <tr data-grams="1700,1800" data-member="yes"><th scope="row">E</th><td>1700 + 1800</td><td>Yes</td><td>600</td><td data-observed>—</td></tr>
+          </tbody></table></div>
+          <p data-patch-status role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="held-out" tabindex="-1" aria-labelledby="held-out-title">
+      <header class="title-bar"><h2 class="app-label" id="held-out-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Held-out order</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <p>A member is posting three parcels weighing <strong>1,600 g, 1,450 g, and 1,400 g</strong>. Calculate the postage using the repaired stages.</p><p>Submit the three patch IDs in stage order (billing weight, threshold, discount), then the postage left-padded to four digits. Use hyphens, as in <code>XX-XX-XX-DDDD</code>.</p>
+      </div>
+    </section>
+
+    <section class="window" id="submit" tabindex="-1" aria-labelledby="submit-title">
+      <header class="title-bar"><h2 class="app-label" id="submit-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Submit your answer</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <div class="submission-guide"><p>Use the Google Form shared with this mission. Enter the recovery code only, in the format <code>XX-XX-XX-DDDD</code>. Preserve leading zeroes and use no spaces.</p></div>
+      </div>
+    </section>
+
+    <div class="taskbar">
+      <details class="start-menu"><summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Menu</summary>
+        <nav class="window start-links" aria-label="Mission shortcuts">
+          <a href="#mission">Mission</a>
+          <a href="#spec">Pricing specification</a>
+          <a href="#bench">Regression bench</a>
+          <a href="#held-out">Held-out order</a>
+          <a href="#submit">Submit your answer</a>
+          <a href="../#grinch-protocol-09">Advent calendar</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#mission"><span class="pixel-icon icon-file" aria-hidden="true"></span> Mission</a>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+  <template data-grinch-prank><div class="grinch-prank"><p>Grinch: If the tests pass only after you change the expected numbers, I have a job opening.</p></div></template>
+</body>
+</html>

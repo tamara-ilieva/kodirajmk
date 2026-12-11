@@ -12,7 +12,7 @@
     { day: 6, lessonAt: '2026-12-08T17:00:00+01:00', lessonPath: 'wayback-machine/', challengeAt: '2026-12-08T20:20:00+01:00', challengePath: 'grinch-protocol-06/' },
     { day: 7, lessonAt: '2026-12-09T17:00:00+01:00', lessonPath: 'boolean-logic/', challengeAt: '2026-12-09T20:20:00+01:00', challengePath: 'grinch-protocol-07/' },
     { day: 8, lessonAt: '2026-12-10T17:00:00+01:00', lessonPath: 'qr-codes/', challengeAt: '2026-12-10T20:20:00+01:00', challengePath: 'grinch-protocol-08/' },
-    { day: 9, lessonAt: '2026-12-11T17:00:00+01:00', lessonPath: 'software-bugs/' },
+    { day: 9, lessonAt: '2026-12-11T17:00:00+01:00', lessonPath: 'software-bugs/', challengeAt: '2026-12-11T20:20:00+01:00', challengePath: 'grinch-protocol-09/' },
     { day: 10, lessonAt: '2026-12-14T17:00:00+01:00', lessonPath: 'web-investigation/' },
     { day: 11, lessonAt: '2026-12-15T17:00:00+01:00', lessonPath: 'braille-accessibility/' },
     { day: 12, lessonAt: '2026-12-16T17:00:00+01:00', lessonPath: 'pathfinding/' }
