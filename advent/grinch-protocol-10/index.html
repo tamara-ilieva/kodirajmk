@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 · Nothing to See Here — kodiraj.mk</title>
+  <meta name="description" content="Compare the bulletin source, the live DOM and public network responses to identify the current dispatch.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-10/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release19">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="../challenge-missions.css">
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release17" defer></script>
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+  <script src="mission.js" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="10" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">This challenge is still locked.</h1>
+      <div data-advent-status></div>
+      <noscript><p>Enable JavaScript to check the release time.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-10">Back to the Advent calendar</a>
+    </div>
+  </main>
+  <main class="desktop access-desktop mission-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-14T20:20:00+01:00">Dec 14, 2026 · 20:20 Skopje</time>
+      </div>
+      <div class="desktop-hero">
+        <div><h1>The Grinch Protocol 2026</h1><p class="challenge-title mono"><span>Challenge #10</span> · Nothing to See Here</p></div>
+        <button class="grinch-tag mono" type="button" data-grinch-trigger disabled>Message from the Grinch</button>
+      </div>
+    </header>
+
+    <section class="window" id="mission" tabindex="-1" aria-labelledby="mission-title">
+      <header class="title-bar"><h2 class="app-label" id="mission-title"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Mission</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <p>I left all the evidence on the public bulletin. The elves saw a heading that said “No changes” and went to lunch. Excellent work, everyone.</p>
+        <p>Investigate the bulletin with the built-in inspector or your browser's developer tools. Match the current bulletin to the public manifests. Everything you need is in this exercise.</p>
+        <p><a href="../web-investigation/">Mini lesson · Web Investigation</a></p>
+      </div>
+    </section>
+
+    <section class="window" id="bulletin" tabindex="-1" aria-labelledby="bulletin-title">
+      <header class="title-bar"><h2 class="app-label" id="bulletin-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Public bulletin</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <div data-investigation>
+          <div data-bulletin data-bay="D6">
+            <!-- Dispatch note: use the data-bay attribute from this original bulletin. Match bay, current revision and live ticket in the manifests. Read the matching row in this order: bay, crate, seal. -->
+            <p>No changes since the last printed bulletin.</p>
+            <p data-live-run hidden></p>
+          </div>
+          <div class="mission-controls">
+            <button type="button" data-load-board>Refresh bulletin</button>
+            <label>Inspector view <select data-inspector><option value="source">Initial HTML</option><option value="dom">Live DOM</option><option value="network">Network responses</option></select></label>
+            <label data-resource-control hidden>Response <select data-resource><option value="board-status.json">Board status</option><option value="manifest-east.json">East manifest</option><option value="manifest-west.json">West manifest</option></select></label>
+          </div>
+          <pre class="mission-readout"><code data-investigation-output></code></pre>
+          <p data-investigation-status role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="notes" tabindex="-1" aria-labelledby="notes-title">
+      <header class="title-bar"><h2 class="app-label" id="notes-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Inspection notes</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <ol><li>Start with Initial HTML. Check what the comment says to collect and which field identifies the location.</li><li>Refresh the bulletin, then compare it with the Live DOM. Use the values transmitted for this run, even if the old printed line is still visible.</li><li>Both manifests are public and can include past and future records. Check the Network responses and use all the matching fields.</li></ol>
+        <p>Do not include the revision or ticket in your submission. Use the field order in the dispatch note and preserve any leading zeroes.</p>
+      </div>
+    </section>
+
+    <section class="window" id="submit" tabindex="-1" aria-labelledby="submit-title">
+      <header class="title-bar"><h2 class="app-label" id="submit-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Submit your answer</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <div class="submission-guide"><p>Use the Google Form shared with this mission. Enter the recovery code only, in the format <code>XX-XXX-XXX</code>. Preserve leading zeroes and use no spaces.</p></div>
+      </div>
+    </section>
+
+    <div class="taskbar">
+      <details class="start-menu"><summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Menu</summary>
+        <nav class="window start-links" aria-label="Mission shortcuts">
+          <a href="#mission">Mission</a>
+          <a href="#bulletin">Public bulletin</a>
+          <a href="#notes">Inspection notes</a>
+          <a href="#submit">Submit your answer</a>
+          <a href="../#grinch-protocol-10">Advent calendar</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#mission"><span class="pixel-icon icon-file" aria-hidden="true"></span> Mission</a>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+  <template data-grinch-prank><div class="grinch-prank"><p>Grinch: The elves inspected the heading very thoroughly. The heading remains a heading.</p></div></template>
+</body>
+</html>

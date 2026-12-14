@@ -1,0 +1,30 @@
+[
+  {
+    "revision": 17,
+    "ticket": "OPAL",
+    "bay": "D6",
+    "crate": "K42",
+    "seal": "073"
+  },
+  {
+    "revision": 17,
+    "ticket": "OPAL",
+    "bay": "A1",
+    "crate": "P62",
+    "seal": "123"
+  },
+  {
+    "revision": 16,
+    "ticket": "JADE",
+    "bay": "D6",
+    "crate": "V11",
+    "seal": "514"
+  },
+  {
+    "revision": 18,
+    "ticket": "AMBER",
+    "bay": "D6",
+    "crate": "H20",
+    "seal": "665"
+  }
+]
