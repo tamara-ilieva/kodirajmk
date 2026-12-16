@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 · The Impossible Delivery — kodiraj.mk</title>
+  <meta name="description" content="Find the unique lowest-fuel delivery route that collects a parcel en route.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-12/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release21">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="../challenge-missions.css">
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release17" defer></script>
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+  <script src="mission.js" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="12" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">This challenge is still locked.</h1>
+      <div data-advent-status></div>
+      <noscript><p>Enable JavaScript to check the release time.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-12">Back to the Advent calendar</a>
+    </div>
+  </main>
+  <main class="desktop access-desktop mission-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-16T20:20:00+01:00">Dec 16, 2026 · 20:20 Skopje</time>
+      </div>
+      <div class="desktop-hero">
+        <div><h1>The Grinch Protocol 2026</h1><p class="challenge-title mono"><span>Challenge #12</span> · The Impossible Delivery</p></div>
+        <button class="grinch-tag mono" type="button" data-grinch-trigger disabled>Message from the Grinch</button>
+      </div>
+    </header>
+
+    <section class="window" id="mission" tabindex="-1" aria-labelledby="mission-title">
+      <header class="title-bar"><h2 class="app-label" id="mission-title"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Mission</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <p>Rudolph volunteered to navigate by confidence alone. I added fuel prices to the map. This has apparently ruined his entire method.</p>
+        <p>Start at <strong>F1</strong>, pick up the parcel at <strong>C4</strong>, and deliver it at <strong>A7</strong>. Find the route with the lowest total fuel cost. A route with fewer moves can cost more.</p>
+        <p><a href="../pathfinding/">Mini lesson · Pathfinding Algorithms</a></p>
+      </div>
+    </section>
+
+    <section class="window" id="rules" tabindex="-1" aria-labelledby="rules-title">
+      <header class="title-bar"><h2 class="app-label" id="rules-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Flight rules</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <ul><li>Move one cell north, east, south, or west. There are no diagonal moves. Cells marked × are closed.</li><li>Pay the cost printed on each cell you enter, including the pickup and delivery cells. The initial placement at F1 is free. If you enter a cell again, pay its cost again.</li><li>Entering C4 collects the parcel. Entering A7 after pickup ends the route. You can revisit cells.</li></ul>
+         <p>For a weighted map, use Dijkstra’s approach or compare the cheapest paths from F1 to C4 and from C4 to A7 separately. A step count alone is insufficient.</p>
+      </div>
+    </section>
+
+    <section class="window" id="map" tabindex="-1" aria-labelledby="map-title">
+      <header class="title-bar"><h2 class="app-label" id="map-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Flight map</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <div data-route-board>
+          <div class="mission-grid-wrap"><table class="access-table route-map"><caption>Entry fuel costs by grid cell</caption>
+            <thead><tr><th scope="col">Row</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead>
+            <tbody><tr><th scope="row">A</th><td data-cell="A1" data-kind="terrain" data-cost="4" aria-label="entry costs 4">4</td><td data-cell="A2" data-kind="blocked" data-cost="0" aria-label="blocked">×</td><td data-cell="A3" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="A4" data-kind="terrain" data-cost="3" aria-label="entry costs 3">3</td><td data-cell="A5" data-kind="terrain" data-cost="3" aria-label="entry costs 3">3</td><td data-cell="A6" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="A7" data-kind="delivery" data-cost="1" aria-label="delivery, entry costs 1">D · 1</td></tr>
+        <tr><th scope="row">B</th><td data-cell="B1" data-kind="terrain" data-cost="3" aria-label="entry costs 3">3</td><td data-cell="B2" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="B3" data-kind="terrain" data-cost="3" aria-label="entry costs 3">3</td><td data-cell="B4" data-kind="blocked" data-cost="0" aria-label="blocked">×</td><td data-cell="B5" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="B6" data-kind="terrain" data-cost="2" aria-label="entry costs 2">2</td><td data-cell="B7" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td></tr>
+        <tr><th scope="row">C</th><td data-cell="C1" data-kind="blocked" data-cost="0" aria-label="blocked">×</td><td data-cell="C2" data-kind="terrain" data-cost="5" aria-label="entry costs 5">5</td><td data-cell="C3" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="C4" data-kind="pickup" data-cost="1" aria-label="pickup, entry costs 1">P · 1</td><td data-cell="C5" data-kind="terrain" data-cost="5" aria-label="entry costs 5">5</td><td data-cell="C6" data-kind="terrain" data-cost="4" aria-label="entry costs 4">4</td><td data-cell="C7" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td></tr>
+        <tr><th scope="row">D</th><td data-cell="D1" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="D2" data-kind="blocked" data-cost="0" aria-label="blocked">×</td><td data-cell="D3" data-kind="terrain" data-cost="5" aria-label="entry costs 5">5</td><td data-cell="D4" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="D5" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="D6" data-kind="terrain" data-cost="3" aria-label="entry costs 3">3</td><td data-cell="D7" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td></tr>
+        <tr><th scope="row">E</th><td data-cell="E1" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="E2" data-kind="blocked" data-cost="0" aria-label="blocked">×</td><td data-cell="E3" data-kind="terrain" data-cost="4" aria-label="entry costs 4">4</td><td data-cell="E4" data-kind="terrain" data-cost="4" aria-label="entry costs 4">4</td><td data-cell="E5" data-kind="terrain" data-cost="4" aria-label="entry costs 4">4</td><td data-cell="E6" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="E7" data-kind="blocked" data-cost="0" aria-label="blocked">×</td></tr>
+        <tr><th scope="row">F</th><td data-cell="F1" data-kind="start" data-cost="1" aria-label="start, entry costs 1">S · 1</td><td data-cell="F2" data-kind="terrain" data-cost="5" aria-label="entry costs 5">5</td><td data-cell="F3" data-kind="terrain" data-cost="5" aria-label="entry costs 5">5</td><td data-cell="F4" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="F5" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="F6" data-kind="terrain" data-cost="1" aria-label="entry costs 1">1</td><td data-cell="F7" data-kind="terrain" data-cost="2" aria-label="entry costs 2">2</td></tr></tbody>
+          </table></div>
+          <p>S = start, P = pickup, D = delivery, × = blocked. An outline marks the current cell.</p>
+          <div class="mission-controls" aria-label="Route controls">
+            <button type="button" data-move="N">North</button><button type="button" data-move="E">East</button><button type="button" data-move="S">South</button><button type="button" data-move="W">West</button>
+            <button type="button" data-route-undo>Undo</button><button type="button" data-route-reset>Reset route</button>
+          </div>
+          <p>Fuel <output data-route-fuel>0</output> · Moves <output data-route-moves>—</output></p>
+          <p data-route-status role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="format" tabindex="-1" aria-labelledby="format-title">
+      <header class="title-bar"><h2 class="app-label" id="format-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Record the flight</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <p>Submit the minimum fuel cost left-padded to three digits, a hyphen, and the complete uppercase direction string. Use <code>N</code>, <code>E</code>, <code>S</code>, and <code>W</code> once per move, in order.</p>
+      </div>
+    </section>
+
+    <section class="window" id="submit" tabindex="-1" aria-labelledby="submit-title">
+      <header class="title-bar"><h2 class="app-label" id="submit-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Submit your answer</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span></header>
+      <div class="window-content access-copy">
+        <div class="submission-guide"><p>Use the Google Form shared with this mission. Enter the recovery code only, in the format <code>DDD-DIRECTIONS</code>. Preserve leading zeroes and use no spaces.</p></div>
+      </div>
+    </section>
+
+    <div class="taskbar">
+      <details class="start-menu"><summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Menu</summary>
+        <nav class="window start-links" aria-label="Mission shortcuts">
+          <a href="#mission">Mission</a>
+          <a href="#rules">Flight rules</a>
+          <a href="#map">Flight map</a>
+          <a href="#format">Record the flight</a>
+          <a href="#submit">Submit your answer</a>
+          <a href="../#grinch-protocol-12">Advent calendar</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#mission"><span class="pixel-icon icon-file" aria-hidden="true"></span> Mission</a>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+  <template data-grinch-prank><div class="grinch-prank"><p>Grinch: A shortcut that costs more fuel is still a shortcut. It is also a terrible plan.</p></div></template>
+</body>
+</html>
