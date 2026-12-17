@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Компјутерски вируси што влегоа во историјата — kodiraj.mk</title>
+  <meta name="description" content="Истражи четири историски инциденти и препознај ги трагите што ги оставиле.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/computer-viruses/">
+  <meta property="article:published_time" content="2026-12-17T17:00:00+01:00">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/v2.css?v=2.0">
+  <link rel="stylesheet" href="../../assets/css/easter-eggs.css?v=secret1">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release21">
+  <link rel="stylesheet" href="../boolean-logic/lesson.css">
+  <link rel="stylesheet" href="../lesson-preview.css">
+  <script src="../../assets/js/site.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements-data.js?v=secret1" defer></script>
+  <script src="../../assets/js/achievements.js?v=secret1" defer></script>
+  <script src="../../assets/js/themes.js?v=secret1" defer></script>
+  <script src="../../assets/js/easter-eggs.js?v=secret1" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release22" defer></script>
+  <script src="../lesson-preview.js" defer></script>
+  <script src="timeline.js" defer></script>
+</head>
+<body data-page="advent">
+  <main class="page content-page advent-page advent-lesson">
+    <div data-site-nav><nav class="site-nav" aria-label="Главна навигација"><a href="../../">Почетна</a><a href="../">Адвент</a></nav></div>
+    <section class="advent-lock-screen content-heading advent-heading" data-advent-day="13" aria-labelledby="advent-lock-title">
+      <div>
+        <h1 id="advent-lock-title">Оваа лекција сè уште не е достапна.</h1>
+        <div data-advent-status></div>
+        <noscript><p>Вклучи JavaScript за да се провери дали лекцијата е достапна.</p></noscript>
+        <a class="arcade-button advent-calendar-link" href="../#day-13">Назад до Адвент календарот</a>
+      </div>
+    </section>
+
+    <article hidden data-advent-content>
+      <header class="content-heading advent-heading">
+        <div>
+          <p class="lesson-day"><a href="../#day-13">Адвент · Ден 13</a></p>
+          <h1>Компјутерски вируси што влегоа во историјата</h1>
+          <p>Сајбербезбедност · Почетно ниво · 10–15 минути</p>
+        </div>
+      </header>
+
+      <section class="advent-section">
+        <h2>Една порака, цело училиште без пошта</h2>
+        <p>Замисли дека во понеделник во 8 часот сите добивате прилог од претседателот на класот. За десет минути училишното сандаче веќе не прима пораки. Кои траги би покажале дека станува збор за зараза? Додека ги читаш досиејата, следи три работи: како стигнала програмата, што направила и кој ги почувствувал последиците.</p>
+        <p><strong>Злонамерен софтвер</strong> (malware) е програма намерно создадена да нанесе штета, да украде информации или да преземе контрола. И обична грешка може да избрише документ. Самата загуба не ја докажува намерата.</p>
+      </section>
+      <section class="advent-section">
+        <h2>Четири поими за препознавање</h2>
+        <dl>
+          <dt><strong>Вирус</strong>
+          </dt>
+          <dd>Се вградува во друга датотека или програма и се умножува кога заразениот домаќин ќе се активира.</dd>
+          <dt><strong>Црв</strong>
+          </dt>
+          <dd>Самостојна програма што испраќа свои копии. За првото активирање понекогаш е потребен клик.</dd>
+          <dt><strong>Тројанец</strong>
+          </dt>
+          <dd>Се претставува како нешто корисно за да го убеди човекот да го пушти. Името ја опишува измамата.</dd>
+          <dt><strong>Уценувачки софтвер</strong> (ransomware)</dt>
+          <dd>Го ограничува пристапот до податоците, често со шифрирање, и бара откуп. Името ја опишува целта. Една програма може истовремено да биде црв и уценувачки софтвер.</dd>
+        </dl>
+      </section>
+      <section class="advent-section">
+        <h2>Временска линија · отвори досие</h2>
+        <p>Избери период за да скокнеш до досието. Отвори уште едно досие со неговиот наслов. Спореди ги прво двата поштенски инциденти, а потоа двата од 2017 година. Кај секој пар пронајди една заедничка трага и една разлика.</p>
+        <nav class="logic-inputs" aria-label="Историски периоди"><a href="#case-0">Мај 2000</a> · <a href="#case-1">Јануари 2004</a> · <a href="#case-2">Мај 2017</a> · <a href="#case-3">Јуни 2017</a>
+        </nav>
+        <details class="advent-entry" id="case-0">
+          <summary>Мај 2000 · ILOVEYOU</summary>
+          <p>Порака што личела на љубовно писмо пристигнувала од познато име. Кога примачот го отворал прилогот, црвот испраќал копии до контакти од адресарот и препишувал датотеки.</p>
+          <p><strong>Последица.</strong> Сандачињата се полнеле толку брзо што организации привремено ја исклучувале електронската пошта. Дури и колегите чии компјутери биле здрави останувале без работен канал.</p>
+          <p>Дали наставникот навистина ти пратил неочекуван прилог? Прашај го во живо или преку друг познат канал пред да го отвориш.</p>
+        </details>
+        <details class="advent-entry" id="case-1">
+          <summary>Јануари 2004 · Mydoom</summary>
+          <p>Уште еден црв се ширел преку електронска пошта. Дел од пораките личеле на известување за неуспешна испорака. Некои заразени компјутери подоцна истовремено испраќале сообраќај кон иста веб-услуга.</p>
+          <p><strong>Последица.</strong> Масовната пошта ги оптоварила поштенските системи. Здружениот сообраќај можел да им го попречи пристапот до веб-услугата и на луѓе што никогаш не го примиле прилогот.</p>
+          <p>Спореди го со ILOVEYOU. Кај двата има пошта, но кај Mydoom заразената машина учествува и во преоптоварување на туѓа услуга.</p>
+        </details>
+        <details class="advent-entry" id="case-2">
+          <summary>Мај 2017 · WannaCry</summary>
+          <p>На заразениот екран се појавувало барање за откуп. Датотеките биле шифрирани, а програмата можела самостојно да се шири на други ранливи компјутери во мрежата.</p>
+          <p><strong>Последица.</strong> Во Англија делови од здравствениот систем останале без пристап до системите и биле откажани прегледи. За пациентот последицата била пропуштен термин.</p>
+          <p>Размисли одделно за препреката и за закрепнувањето. Навремена безбедносна надградба ја намалува изложеноста, а проверена резервна копија помага да се вратат податоци.</p>
+        </details>
+        <details class="advent-entry" id="case-3">
+          <summary>Јуни 2017 · NotPetya</summary>
+          <p>Во Украина заразата стигнала до организации преку изменета надградба на сметководствен софтвер. Пораката барала откуп, но оштетувањето било деструктивно и плаќањето не овозможувало сигурно враќање.</p>
+          <p><strong>Последица.</strong> Последиците се прошириле преку границите. Меѓу погодените била и транспортната компанија Maersk. Исклучен деловен систем може да го запре движењето на вистински пратки.</p>
+          <p>Спореди ги двата екрана за откуп од 2017 година. Текстот на екранот кажува што тврди испраќачот. За последиците се потребни и докази од системот.</p>
+        </details>
+      </section>
+      <section class="advent-section">
+        <h2>Симулација · преглед на четири пријави</h2>
+        <p>Како дежурен во училишната лабораторија, додели една ознака на секоја пријава според конкретното набљудување. Сите примери се текстуални.</p><form data-preview-quiz>
+          <fieldset class="logic-question" data-answer="0" data-explanation="Менувањето други датотеки преку заразен домаќин е трага за вирус.">
+            <legend>Во повеќе програми е вметнат ист додаток. Со пуштање заразена програма се менува следната.</legend>
+            <div class="logic-options"><label><input type="radio" name="q0" value="0"> Вирус</label>
+              <label><input type="radio" name="q0" value="1"> Црв</label>
+              <label><input type="radio" name="q0" value="2"> Тројанец</label>
+              <label><input type="radio" name="q0" value="3"> Уценувачки софтвер</label></div>
+            <p class="logic-feedback" data-feedback role="status"></p>
+          </fieldset>
+          <fieldset class="logic-question" data-answer="1" data-explanation="Овде е опишано самостојно ширење.">
+            <legend>Една самостојна програма автоматски испраќа свои копии до други компјутери.</legend>
+            <div class="logic-options"><label><input type="radio" name="q1" value="0"> Вирус</label>
+              <label><input type="radio" name="q1" value="1"> Црв</label>
+              <label><input type="radio" name="q1" value="2"> Тројанец</label>
+              <label><input type="radio" name="q1" value="3"> Уценувачки софтвер</label></div>
+            <p class="logic-feedback" data-feedback role="status"></p>
+          </fieldset>
+          <fieldset class="logic-question" data-answer="2" data-explanation="Маската на корисен речник го наведува корисникот да ја пушти програмата.">
+            <legend>Бесплатен речник при инсталирање тајно ги чита зачуваните лозинки.</legend>
+            <div class="logic-options"><label><input type="radio" name="q2" value="0"> Вирус</label>
+              <label><input type="radio" name="q2" value="1"> Црв</label>
+              <label><input type="radio" name="q2" value="2"> Тројанец</label>
+              <label><input type="radio" name="q2" value="3"> Уценувачки софтвер</label></div>
+            <p class="logic-feedback" data-feedback role="status"></p>
+          </fieldset>
+          <fieldset class="logic-question" data-answer="3" data-explanation="Заклучувањето и барањето откуп ја откриваат уцената.">
+            <legend>Документите се заклучени. На екранот се бара уплата за клуч.</legend>
+            <div class="logic-options"><label><input type="radio" name="q3" value="0"> Вирус</label>
+              <label><input type="radio" name="q3" value="1"> Црв</label>
+              <label><input type="radio" name="q3" value="2"> Тројанец</label>
+              <label><input type="radio" name="q3" value="3"> Уценувачки софтвер</label></div>
+            <p class="logic-feedback" data-feedback role="status"></p>
+          </fieldset>
+          <div class="logic-score"><p data-score role="status"></p><button type="reset">Почни одново</button></div>
+        </form>
+      </section>
+      <section class="advent-section">
+        <h2>Што би направил денес?</h2>
+        <p><strong>Пред инцидент.</strong> Инсталирај ги безбедносните надградби преку официјалните поставки. Чувај одвоена резервна копија на проектот и пробај да вратиш еден документ. Копија што секогаш е приклучена може да биде погодена заедно со оригиналот.</p>
+        <p><strong>При сомнителна порака.</strong> Остави го прилогот затворен. Провери преку друг канал и пријави ја пораката кај наставникот или администраторот. Ако веќе си ја отворил и забележиш необично однесување, извести ги веднаш. Запомни го времето и што виде на екранот.</p>
+      </section>
+      <section class="advent-section">
+        <h2>Проверка на знаењето</h2>
+        <form data-preview-quiz>
+          <fieldset class="logic-question" data-answer="1" data-explanation="Начинот на ширење и дејството врз податоците се различни својства.">
+            <legend>Зошто WannaCry може да има две ознаки?</legend>
+            <div class="logic-options"><label><input type="radio" name="q0" value="0"> Имал две имиња</label>
+              <label><input type="radio" name="q0" value="1"> Се ширел самостојно и барал откуп</label>
+              <label><input type="radio" name="q0" value="2"> Погодил две држави</label></div>
+            <p class="logic-feedback" data-feedback role="status"></p>
+          </fieldset>
+          <fieldset class="logic-question" data-answer="2" data-explanation="Пробното враќање проверува дали копијата е употреблива.">
+            <legend>Кој доказ покажува дека копијата ќе ти помогне по инцидент?</legend>
+            <div class="logic-options"><label><input type="radio" name="q1" value="0"> Иконата е зелена</label>
+              <label><input type="radio" name="q1" value="1"> Папката е голема</label>
+              <label><input type="radio" name="q1" value="2"> Успешно враќаш и отвораш документ од одвоената копија</label></div>
+            <p class="logic-feedback" data-feedback role="status"></p>
+          </fieldset>
+          <fieldset class="logic-question" data-answer="0" data-explanation="Услугата е заедничка и прекинот ги засега сите нејзини корисници.">
+            <legend>Ученици без заразен компјутер останале без пошта. Како е можно тоа?</legend>
+            <div class="logic-options"><label><input type="radio" name="q2" value="0"> Заедничкиот поштенски систем е преоптоварен</label>
+              <label><input type="radio" name="q2" value="1"> Секој примач мора да е заразен</label></div>
+            <p class="logic-feedback" data-feedback role="status"></p>
+          </fieldset>
+          <div class="logic-score"><p data-score role="status"></p><button type="reset">Почни одново</button></div>
+        </form>
+      </section>
+      <section class="advent-section">
+        <h2>Извори за историските досиеја</h2>
+        <ul>
+          <li><a href="https://archives.fbi.gov/archives/news/testimony/cyber-security">ФБИ · ширењето на ILOVEYOU</a>
+          </li>
+          <li><a href="https://www.ibm.com/think/topics/malware-history">IBM · историјата на Mydoom и другите црви</a>
+          </li>
+          <li><a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">Британска државна ревизија · WannaCry и болниците</a>
+          </li>
+          <li><a href="https://www.nca.gov.uk/who-we-are/publications/178-the-cyber-threat-to-uk-business-2017-18/file">Британска национална агенција за криминал · NotPetya, стр. 16</a>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+  <footer class="footer"><small>© 2026 kodiraj.mk</small></footer>
+</body>
+</html>

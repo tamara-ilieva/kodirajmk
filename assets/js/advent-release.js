@@ -15,7 +15,9 @@
     { day: 9, lessonAt: '2026-12-11T17:00:00+01:00', lessonPath: 'software-bugs/', challengeAt: '2026-12-11T20:20:00+01:00', challengePath: 'grinch-protocol-09/' },
     { day: 10, lessonAt: '2026-12-14T17:00:00+01:00', lessonPath: 'web-investigation/', challengeAt: '2026-12-14T20:20:00+01:00', challengePath: 'grinch-protocol-10/' },
     { day: 11, lessonAt: '2026-12-15T17:00:00+01:00', lessonPath: 'braille-accessibility/', challengeAt: '2026-12-15T20:20:00+01:00', challengePath: 'grinch-protocol-11/' },
-    { day: 12, lessonAt: '2026-12-16T17:00:00+01:00', lessonPath: 'pathfinding/', challengeAt: '2026-12-16T20:20:00+01:00', challengePath: 'grinch-protocol-12/' }
+    { day: 12, lessonAt: '2026-12-16T17:00:00+01:00', lessonPath: 'pathfinding/', challengeAt: '2026-12-16T20:20:00+01:00', challengePath: 'grinch-protocol-12/' },
+    { day: 13, lessonAt: '2026-12-17T17:00:00+01:00', lessonPath: 'computer-viruses/', challengeAt: '2026-12-17T20:20:00+01:00', challengePath: 'grinch-protocol-13/' },
+    { day: 14, lessonAt: '2026-12-18T17:00:00+01:00', lessonPath: 'ux-ui-psychology/', challengeAt: '2026-12-18T20:20:00+01:00', challengePath: 'grinch-protocol-14/' }
   ];
 
   const words = {

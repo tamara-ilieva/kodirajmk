@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch Protocol 2026 · The Worst Website Ever — kodiraj.mk</title>
+  <meta name="description" content="Audit Santa’s broken dispatch website and choose four repairs against testable requirements.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-14/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release21">
+  <link rel="stylesheet" href="../../assets/css/advent-antics.css">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="../challenge-missions.css">
+  <link rel="stylesheet" href="../../assets/css/challenge-copy.css">
+  <script src="../../assets/js/advent-antics.js" defer></script>
+  <script src="../../assets/js/advent-release.js?v=release22" defer></script>
+  <script src="../../assets/js/challenge-copy.js" defer></script>
+  <link rel="stylesheet" href="audit.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="14" data-advent-kind="challenge" aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">This challenge is still locked.</h1>
+      <div data-advent-status></div>
+      <noscript><p>Enable JavaScript to check the release time.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-14">Back to the Advent calendar</a>
+    </div>
+  </main>
+  <main class="desktop access-desktop mission-desktop" hidden data-advent-content data-challenge-copy-protected>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-18T20:20:00+01:00">Dec 18, 2026 · 20:20 Skopje</time>
+      </div>
+      <div class="desktop-hero">
+        <div><h1>The Grinch Protocol 2026</h1><p class="challenge-title mono"><span>Challenge #14</span> · The Worst Website Ever</p></div>
+        <button class="grinch-tag mono" type="button" data-grinch-trigger disabled>Message from the Grinch</button>
+      </div>
+    </header>
+
+    <section class="window" id="mission" tabindex="-1" aria-labelledby="mission-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="mission-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Mission</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <p>Santa asked for a website that gets parcels out the door. I gave him two menus, an enthusiastic mailing list and a button that believes in itself. The parcels are still here.</p>
+        <p>You are the release auditor. Read the four tickets, reproduce each problem in the test shop, and choose a patch that passes every condition on its ticket. All bookings and receipts are local props. You can reset the shop without clearing your audit.</p>
+        <p><a href="../ux-ui-psychology/">Mini lesson · UX/UI Psychology</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="window" id="shop" tabindex="-1" aria-labelledby="shop-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="shop-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Santa’s dispatch website</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <div class="test-shop" aria-label="Fictional shop">
+          <header><strong>SANTA DIRECT</strong>
+          <p>Dispatch counter · staff edition</p>
+        </header>
+        <div class="counters">
+          <section>
+            <h3>Welcome desk</h3>
+            <details>
+              <summary>Other</summary>
+              <details>
+                <summary>Assorted winter facts</summary>
+                <p>Dispatch cutoff · <strong>16:15</strong>
+                </p>
+              </details>
+            </details>
+          </section>
+          <section>
+            <h3>Delivery desk</h3>
+            <p>Booked slot · <strong id="booked">Morning</strong>
+            </p>
+            <button type="button" id="preview-slot">Preview afternoon slot</button>
+          </section>
+          <section>
+            <h3>Receipt desk</h3>
+            <label><input type="checkbox" id="paper"> Paper receipt</label>
+            <label><input type="checkbox" id="promo" checked> Include peppermint promotions</label>
+            <button type="button" id="issue">Issue receipt</button>
+            <p role="status" id="receipt">
+            </p>
+          </section>
+          <section>
+            <h3>Bag desk</h3>
+            <p>Bag tag · N-27</p>
+            <button type="button" id="seal">Seal bag</button>
+            <details>
+              <summary>Inspect dispatch ledger</summary>
+              <p>Seal entries for N-27 · <output id="entries">0</output>
+              </p>
+            </details>
+          </section>
+        </div>
+        </div>
+        <div class="mission-controls">
+          <button type="button" id="reset-shop">Reset test shop</button><span id="reset-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="audit" tabindex="-1" aria-labelledby="audit-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="audit-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Repair tickets</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <p>Use these as your test script. For each ticket, record what happened in the shop and why the two rejected patches would fail. Then select one repair. Compare similar patches carefully: a correct label can still lead to the wrong time, bag or outcome.</p>
+        <fieldset class="audit-ticket">
+          <legend>Ticket 1 · Find the dispatch desk</legend>
+          <p>Starting with both menus closed, find the dispatch cutoff. Count the disclosures you open. The repair must show a control named “Dispatch hours” on the home screen, reveal the existing cutoff in one activation and preserve its exact time.</p>
+          <label><input type="radio" name="ticket0"> <strong>L2</strong> · Home button “Dispatch hours” → 16:45.</label>
+          <label><input type="radio" name="ticket0"> <strong>Q4</strong> · Home button “Dispatch hours” → 16:15.</label>
+          <label><input type="radio" name="ticket0"> <strong>T7</strong> · Keep “Other” on Home. Inside it add “Dispatch hours” → 16:15.</label><label>Audit notes <textarea rows="2"></textarea></label></fieldset>
+        <fieldset class="audit-ticket">
+          <legend>Ticket 2 · Inspect a delivery slot</legend>
+          <p>Read the current booking. Try the button that promises a preview and compare the booking before and after. A preview must show the proposed slot, keep the original booking intact, and require a separate explicit action to commit.</p>
+          <label><input type="radio" name="ticket1"> <strong>M8</strong> · Preview shows the proposed slot. The booking stays as it was until “Confirm change” is activated.</label>
+          <label><input type="radio" name="ticket1"> <strong>D1</strong> · Preview changes the booking immediately and adds an Undo control.</label>
+          <label><input type="radio" name="ticket1"> <strong>X5</strong> · Preview preserves the booking. Closing the preview automatically commits the proposed slot.</label>
+          <label>Audit notes <textarea rows="2"></textarea></label>
+          </fieldset>
+        <fieldset class="audit-ticket">
+          <legend>Ticket 3 · Request a plain receipt</legend>
+          <p>Inspect both defaults before changing anything. Try issuing a receipt. A fresh visit must give a paper receipt by default. Promotions require a separate opt-in. The receipt must still be available when promotions are declined.</p>
+          <label><input type="radio" name="ticket2"> <strong>S9</strong> · Paper on, promotions off. Disable Issue until promotions are selected.</label>
+          <label><input type="radio" name="ticket2"> <strong>C2</strong> · Paper off, promotions off. Issue always available.</label>
+          <label><input type="radio" name="ticket2"> <strong>H3</strong> · Paper on, promotions off. Issue always available and honours each selection independently.</label>
+          <label>Audit notes <textarea rows="2"></textarea></label>
+          </fieldset>
+        <fieldset class="audit-ticket">
+          <legend>Ticket 4 · Verify a bag was sealed</legend>
+          <p>Read the bag tag, activate Seal twice and inspect the dispatch ledger. The user needs an immediate visible and announced confirmation naming this bag. Repeated activation must leave exactly one ledger entry for it.</p>
+          <label><input type="radio" name="ticket3"> <strong>B6</strong> · Show and announce “Bag N-27 sealed”. Reuse its existing ledger entry on repeat.</label>
+          <label><input type="radio" name="ticket3"> <strong>V8</strong> · Show and announce “Bag N-72 sealed”. Reuse its existing ledger entry on repeat.</label>
+          <label><input type="radio" name="ticket3"> <strong>P4</strong> · Show and announce “Bag N-27 sealed”. Append a fresh ledger entry on every activation.</label><label>Audit notes <textarea rows="2"></textarea></label></fieldset>
+      </div>
+    </section>
+
+    <section class="window" id="submit" tabindex="-1" aria-labelledby="submit-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="submit-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Submit your answer</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <div class="submission-guide">
+          <p>Read the two-character identifiers of your four repairs in ticket order, 1 through 4. Join them with single hyphens, preserving capital letters and digits. Submit only the resulting code in the Google Form shared with this mission.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="taskbar">
+      <details class="start-menu"><summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Menu</summary>
+        <nav class="window start-links" aria-label="Mission shortcuts">
+          <a href="#mission">Mission</a>
+          <a href="#shop">Santa’s dispatch website</a>
+          <a href="#audit">Repair tickets</a>
+          <a href="#submit">Submit your answer</a>
+          <a href="../#grinch-protocol-14">Advent calendar</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#mission"><span class="pixel-icon icon-file" aria-hidden="true"></span> Mission</a>
+      <span class="taskbar-time mono">20:20</span>
+    </div>
+  </main>
+  <template data-grinch-prank><div class="grinch-prank"><p>Grinch: The preview works beautifully. It previews the decision I already made for you.</p></div></template>
+</body>
+</html>

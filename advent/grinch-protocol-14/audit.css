@@ -1,0 +1,15 @@
+.test-shop { border: 3px ridge var(--edge-dark); background: #fff8db; color: #212016; }
+.test-shop header { padding: .65rem 1rem; color: white; background: repeating-linear-gradient(135deg, #7b2022 0 14px, #862a2c 14px 28px); }
+.test-shop header strong { font: bold 1.5rem Georgia, serif; }
+.counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.counters section { padding: .85rem; border: 2px dotted #675a32; }
+.counters section:nth-child(even) { background: #e4efcb; }
+.counters h3 { font: bold 1.1rem Georgia, serif; margin-bottom: .6rem; }
+.counters label, .audit-ticket label { display: block; padding: .45rem; }
+.counters details { padding: .45rem; }
+.counters button { margin-block: .45rem; padding: .5rem; min-height: 44px; font: inherit; }
+.audit-ticket { min-width: 0; padding: .85rem; border: 1px solid var(--rule); }
+.audit-ticket legend { max-width: 100%; font-weight: bold; }
+.audit-ticket label { cursor: pointer; }
+.audit-ticket textarea { display: block; width: 100%; max-width: 32rem; font: inherit; }
+.audit-ticket label:has(:checked) { box-shadow: inset 3px 0 var(--green); background: var(--panel); }
