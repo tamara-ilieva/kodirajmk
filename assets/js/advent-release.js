@@ -17,7 +17,8 @@
     { day: 11, lessonAt: '2026-12-15T17:00:00+01:00', lessonPath: 'braille-accessibility/', challengeAt: '2026-12-15T20:20:00+01:00', challengePath: 'grinch-protocol-11/' },
     { day: 12, lessonAt: '2026-12-16T17:00:00+01:00', lessonPath: 'pathfinding/', challengeAt: '2026-12-16T20:20:00+01:00', challengePath: 'grinch-protocol-12/' },
     { day: 13, lessonAt: '2026-12-17T17:00:00+01:00', lessonPath: 'computer-viruses/', challengeAt: '2026-12-17T20:20:00+01:00', challengePath: 'grinch-protocol-13/' },
-    { day: 14, lessonAt: '2026-12-18T17:00:00+01:00', lessonPath: 'ux-ui-psychology/', challengeAt: '2026-12-18T20:20:00+01:00', challengePath: 'grinch-protocol-14/' }
+    { day: 14, lessonAt: '2026-12-18T17:00:00+01:00', lessonPath: 'ux-ui-psychology/', challengeAt: '2026-12-18T20:20:00+01:00', challengePath: 'grinch-protocol-14/' },
+    { day: 22, challengeAt: '2026-12-22T00:00:00+01:00', challengePath: 'grinch-protocol-22/' }
   ];
 
   const words = {
@@ -27,6 +28,12 @@
   const formatter = new Intl.DateTimeFormat('mk-MK', {
     timeZone: 'Europe/Skopje', dateStyle: 'long', timeStyle: 'short', hourCycle: 'h23'
   });
+  const englishFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Skopje', dateStyle: 'long', timeStyle: 'short', hourCycle: 'h23'
+  });
+  const englishChallenge = {
+    locked: 'Locked', released: 'Available', pending: 'Challenge in preparation.', link: 'Open the challenge'
+  };
   const content = document.querySelector('[data-advent-content]');
 
   function element(tag, text, className) {
@@ -39,7 +46,8 @@
   function bind(container) {
     const day = schedule.find(entry => String(entry.day) === container.dataset.adventDay);
     const isChallenge = container.dataset.adventKind === 'challenge';
-    const copy = isChallenge ? words.challenge : words.lesson;
+    const english = container.hasAttribute('data-advent-english');
+    const copy = english ? englishChallenge : isChallenge ? words.challenge : words.lesson;
     const path = isChallenge ? day?.challengePath : day?.lessonPath;
     const releaseAt = isChallenge ? day?.challengeAt : day?.lessonAt;
     const releaseTime = Date.parse(releaseAt);
@@ -55,9 +63,9 @@
 
     const date = element('p', undefined, 'advent-release-date');
     if (scheduled) {
-      const time = element('time', formatter.format(releaseTime));
+      const time = element('time', (english ? englishFormatter : formatter).format(releaseTime));
       time.dateTime = releaseAt;
-      date.append(time, ' · Скопје');
+      date.append(time, english ? ' · Skopje' : ' · Скопје');
     } else {
       date.hidden = true;
     }
@@ -66,15 +74,16 @@
     countdown.setAttribute('role', 'timer');
     status.classList.add('advent-release');
     status.replaceChildren(state, date, countdown);
-    return { container, releaseTime, scheduled, summary, label, icon, countdown, status, path, copy };
+    return { container, releaseTime, scheduled, summary, label, icon, countdown, status, path, copy, english };
   }
 
-  function countDown(milliseconds) {
+  function countDown(milliseconds, english) {
     const seconds = Math.ceil(milliseconds / 1000);
     const days = Math.floor(seconds / 86400);
     const hours = Math.floor(seconds / 3600) % 24;
     const minutes = Math.floor(seconds / 60) % 60;
     const remainder = seconds % 60;
+    if (english) return `${days ? `${days}d · ` : ''}${hours}h · ${minutes}m · ${remainder}s`;
     return `${days ? `${days} д · ` : ''}${hours} ч · ${minutes} мин · ${remainder} сек`;
   }
 
@@ -115,7 +124,8 @@
       if (binding.finished) continue;
       const remaining = binding.releaseTime - now;
       if (binding.scheduled && remaining > 0) {
-        binding.countdown.textContent = `До објавување: ${countDown(remaining)}`;
+        const prefix = binding.english ? 'Opens in' : 'До објавување:';
+        binding.countdown.textContent = `${prefix} ${countDown(remaining, binding.english)}`;
         nextRelease = Math.min(nextRelease, remaining);
         continue;
       }

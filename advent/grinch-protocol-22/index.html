@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101914">
+  <title>The Grinch’s Vault · Advent Challenge #22 — kodiraj.mk</title>
+  <meta name="description" content="Crack five digital locks and rescue Christmas in the North Pole’s Advent escape room.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-22/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="vault.css">
+  <script src="../../assets/js/advent-release.js?v=vault22" defer></script>
+  <script src="vault.js" defer></script>
+</head>
+<body>
+  <main class="release-gate" data-advent-day="22" data-advent-kind="challenge" data-advent-english>
+    <p class="eyebrow">North Pole Systems</p>
+    <h1>The Grinch’s Vault</h1>
+    <p>Advent Challenge #22 opens on December 22.</p>
+    <div data-advent-status></div>
+    <noscript><p>Enable JavaScript to check the release time and play the challenge.</p></noscript>
+    <a class="advent-calendar-link" href="../#grinch-protocol-22">Back to the Advent calendar</a>
+  </main>
+
+  <main class="console" data-advent-content hidden>
+    <header class="topbar">
+      <a class="brand" href="../#grinch-protocol-22"><span class="tree" aria-hidden="true"></span> North Pole Systems</a>
+      <div class="top-controls">
+        <button type="button" class="sound-button" id="sound" aria-pressed="false">Sound <span aria-hidden="true">off</span></button>
+        <div class="clock"><span>Elapsed</span><span id="elapsed" role="timer">00:00</span></div>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="mission-title">
+      <div class="briefing">
+        <p class="eyebrow">The Grinch Protocol 2026 <span>·</span> Challenge #22</p>
+        <h1 id="mission-title">The Grinch’s <em>Vault</em></h1>
+        <p>The Grinch locked every Christmas present in a digital vault. Crack five security layers, recover one digit from each, and open the vault before the sleigh leaves.</p>
+        <div class="briefing-actions">
+          <button class="primary" id="begin" type="button">Start mission <span aria-hidden="true">↘</span></button>
+          <span class="duration">10–15 min · No time limit</span>
+        </div>
+      </div>
+      <div class="vault-scene" aria-hidden="true">
+        <div class="scene-label"><span class="status-light"></span> <span id="vault-state">Vault sealed</span></div>
+        <div class="vault">
+          <div class="chamber">
+            <div class="gift gift-small"></div><div class="gift gift-tall"></div><div class="gift gift-wide"></div>
+          </div>
+          <div class="door">
+            <div class="door-face">
+              <i class="seal" style="--angle:0deg"></i>
+              <i class="seal" style="--angle:72deg"></i>
+              <i class="seal" style="--angle:144deg"></i>
+              <i class="seal" style="--angle:216deg"></i>
+              <i class="seal" style="--angle:288deg"></i>
+              <div class="wheel"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <span class="scene-mark">NP-22</span>
+      </div>
+    </section>
+
+    <section class="workbench" id="workbench" aria-label="Vault console">
+      <div class="progress-bar">
+        <div class="progress-label"><span>Security layers</span><strong id="progress">0 / 5 unlocked</strong></div>
+        <div class="progress-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="workbench-grid">
+        <nav class="layer-nav" aria-label="Security layers">
+          <button type="button" data-layer="message" aria-controls="message" aria-current="step"><span class="layer-number">01</span><span class="layer-name">Corrupted Message</span><span class="layer-digit"><i class="mini-lock" aria-hidden="true"></i></span></button>
+          <button type="button" data-layer="logic" aria-controls="logic"><span class="layer-number">02</span><span class="layer-name">Logic Lock</span><span class="layer-digit"><i class="mini-lock" aria-hidden="true"></i></span></button>
+          <button type="button" data-layer="logs" aria-controls="logs"><span class="layer-number">03</span><span class="layer-name">Digital Forensics</span><span class="layer-digit"><i class="mini-lock" aria-hidden="true"></i></span></button>
+          <button type="button" data-layer="circuit" aria-controls="circuit"><span class="layer-number">04</span><span class="layer-name">Circuit Repair</span><span class="layer-digit"><i class="mini-lock" aria-hidden="true"></i></span></button>
+          <button type="button" data-layer="algorithm" aria-controls="algorithm"><span class="layer-number">05</span><span class="layer-name">Algorithm Lock</span><span class="layer-digit"><i class="mini-lock" aria-hidden="true"></i></span></button>
+          <button type="button" class="keypad-link" id="show-keypad" aria-controls="keypad" disabled>Vault keypad <span aria-hidden="true">↗</span></button>
+        </nav>
+
+        <div class="puzzle-console">
+          <section class="puzzle" id="message" aria-labelledby="message-title">
+            <p class="eyebrow">Layer 01 · Signal recovery</p>
+            <h2 id="message-title" tabindex="-1">Corrupted Message</h2>
+            <p>A dispatch arrived as decimal ASCII. Decode the numbers into uppercase letters. Each slash separates two words.</p>
+            <div class="packet">
+              <span class="packet-header">Intercepted dispatch <span aria-hidden="true">· 13 bytes</span></span>
+              <div class="bytes"><code>83 84 65 82</code><span>/</span><code>85 78 68 69 82</code><span>/</span><code>83 76 69 68</code></div>
+            </div>
+            <details class="reference">
+              <summary>Open ASCII reference</summary>
+              <p>Uppercase letters follow alphabet order, one number at a time. After 65 (A) comes 66 (B) and then 67 (C).</p>
+              <dl class="ascii"><div><dt>A</dt><dd>65</dd></div><div><dt>E</dt><dd>69</dd></div><div><dt>J</dt><dd>74</dd></div><div><dt>O</dt><dd>79</dd></div><div><dt>T</dt><dd>84</dd></div><div><dt>Z</dt><dd>90</dd></div></dl>
+            </details>
+            <form>
+              <fieldset class="answer-row">
+                <label>Decoded dispatch <input name="dispatch" type="text" required maxlength="60" placeholder="Enter the three words" autocomplete="off" spellcheck="false"></label>
+                <button class="primary" type="submit">Verify dispatch</button>
+              </fieldset>
+            </form>
+            <p class="feedback" role="status"></p>
+            <button type="button" class="next" hidden>Next security layer <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="puzzle" id="logic" aria-labelledby="logic-title" hidden>
+            <p class="eyebrow">Layer 02 · Control panel</p>
+            <h2 id="logic-title" tabindex="-1">Logic Lock</h2>
+            <p>Set the five switches so all four conditions hold at once. ON means true and OFF means false.</p>
+            <ul class="rules">
+              <li><code>BEACON XOR HEATER</code><span>Exactly one is ON.</span></li>
+              <li><code>HEATER = RELAY</code><span>Both have the same setting.</span></li>
+              <li><code>BYPASS XOR ALARM</code><span>Exactly one is ON.</span></li>
+              <li><code>NOT (ALARM OR (BEACON AND BYPASS))</code><span>Keep the alarm OFF. The beacon and bypass may never both be ON.</span></li>
+            </ul>
+            <form>
+              <fieldset class="answer-row">
+                <div class="switchboard">
+                  <label class="switch"><span>Beacon</span><input type="checkbox" role="switch" name="beacon"><span class="switch-state" aria-hidden="true"></span></label>
+                  <label class="switch"><span>Heater</span><input type="checkbox" role="switch" name="heater"><span class="switch-state" aria-hidden="true"></span></label>
+                  <label class="switch"><span>Relay</span><input type="checkbox" role="switch" name="relay"><span class="switch-state" aria-hidden="true"></span></label>
+                  <label class="switch"><span>Bypass</span><input type="checkbox" role="switch" name="bypass"><span class="switch-state" aria-hidden="true"></span></label>
+                  <label class="switch"><span>Alarm</span><input type="checkbox" role="switch" name="alarm"><span class="switch-state" aria-hidden="true"></span></label>
+                </div>
+                <button class="primary" type="submit">Test switches</button>
+              </fieldset>
+            </form>
+            <p class="feedback" role="status"></p>
+            <button type="button" class="next" hidden>Next security layer <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="puzzle" id="logs" aria-labelledby="logs-title" hidden>
+            <p class="eyebrow">Layer 03 · Incident review</p>
+            <h2 id="logs-title" tabindex="-1">Digital Forensics</h2>
+            <p>Find the successful RELEASE that broke protocol. A successful release needs an earlier APPROVE record for the <strong>same session and crate</strong>. Report the release’s event ID and the last digit of its crate tag.</p>
+            <div class="log-toolbar">
+              <label for="log-filter">Filter audit log</label>
+              <select id="log-filter"><option value="">All sessions</option><option>W-12</option><option>W-19</option><option>W-23</option><option>W-31</option></select>
+              <span id="log-count" role="status">13 events</span>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Vault audit log">
+              <table class="audit-log" aria-label="Chronological vault events">
+                <thead><tr><th scope="col">Time</th><th scope="col">Event ID</th><th scope="col">Session</th><th scope="col">Action</th><th scope="col">Crate</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                  <tr><td>20:01</td><th scope="row">E-440</th><td>W-12</td><td>SIGN IN</td><td>—</td><td>OK</td></tr>
+                  <tr><td>20:02</td><th scope="row">E-441</th><td>W-19</td><td>SIGN IN</td><td>—</td><td>OK</td></tr>
+                  <tr><td>20:03</td><th scope="row">E-442</th><td>W-12</td><td>APPROVE</td><td>GFT-184</td><td>OK</td></tr>
+                  <tr><td>20:04</td><th scope="row">E-443</th><td>W-23</td><td>RELEASE</td><td>GFT-567</td><td>DENIED</td></tr>
+                  <tr><td>20:05</td><th scope="row">E-444</th><td>W-19</td><td>APPROVE</td><td>GFT-232</td><td>OK</td></tr>
+                  <tr><td>20:06</td><th scope="row">E-445</th><td>W-31</td><td>APPROVE</td><td>GFT-230</td><td>OK</td></tr>
+                  <tr><td>20:07</td><th scope="row">E-446</th><td>W-12</td><td>RELEASE</td><td>GFT-184</td><td>OK</td></tr>
+                  <tr><td>20:08</td><th scope="row">E-447</th><td>W-19</td><td>SCAN</td><td>GFT-230</td><td>OK</td></tr>
+                  <tr><td>20:09</td><th scope="row">E-448</th><td>W-19</td><td>RELEASE</td><td>GFT-230</td><td>OK</td></tr>
+                  <tr><td>20:10</td><th scope="row">E-449</th><td>W-19</td><td>APPROVE</td><td>GFT-230</td><td>OK</td></tr>
+                  <tr><td>20:11</td><th scope="row">E-450</th><td>W-31</td><td>RELEASE</td><td>GFT-230</td><td>OK</td></tr>
+                  <tr><td>20:12</td><th scope="row">E-451</th><td>W-23</td><td>APPROVE</td><td>GFT-567</td><td>OK</td></tr>
+                  <tr><td>20:13</td><th scope="row">E-452</th><td>W-23</td><td>RELEASE</td><td>GFT-567</td><td>OK</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <form>
+              <fieldset class="answer-row">
+                <label>Event ID <input name="incident" type="text" required maxlength="12" placeholder="E-…" autocomplete="off" spellcheck="false"></label>
+                <label>Crate digit <input class="digit-input" name="crate" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></label>
+                <button class="primary" type="submit">File incident</button>
+              </fieldset>
+            </form>
+            <p class="feedback" role="status"></p>
+            <button type="button" class="next" hidden>Next security layer <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="puzzle" id="circuit" aria-labelledby="circuit-title" hidden>
+            <p class="eyebrow">Layer 04 · Power routing</p>
+            <h2 id="circuit-title" tabindex="-1">Circuit Repair</h2>
+            <p>Rotate the tiles to make one continuous route through <strong>all 16 tiles</strong>, from the power source on the left to the vault relay on the right. Connected tiles light up as power reaches them.</p>
+            <form>
+              <fieldset>
+                <div class="circuit-layout">
+                  <span class="power-terminal">Power <span aria-hidden="true">→</span></span>
+                  <div id="circuit-grid" aria-label="Four by four circuit board" role="group"></div>
+                  <span class="relay-terminal"><span aria-hidden="true">→</span> Relay</span>
+                </div>
+                <div class="answer-row">
+                  <button class="primary" type="submit">Test circuit</button>
+                  <button type="button" id="reset-circuit">Reset tiles</button>
+                </div>
+              </fieldset>
+            </form>
+            <p class="feedback" role="status"></p>
+            <button type="button" class="next" hidden>Next security layer <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="puzzle" id="algorithm" aria-labelledby="algorithm-title" hidden>
+            <p class="eyebrow">Layer 05 · Program trace</p>
+            <h2 id="algorithm-title" tabindex="-1">Algorithm Lock</h2>
+            <p>Trace the parcels in order. Enter the value of <code>charge</code> at the end of each pass, after both checks. The last box is what the program prints.</p>
+            <form>
+              <fieldset>
+                <div class="trace-layout">
+                  <div class="program">
+                    <pre><code>charge = 1
+FOR parcel IN [4, 7, 2, 3, 6, 9, 8]
+  IF parcel MOD 2 = 0
+    charge = charge + parcel / 2
+  ELSE IF parcel &gt; charge
+    charge = charge + 1
+  ELSE
+    charge = charge - 2
+
+  IF charge &gt;= 8
+    charge = charge - 5
+PRINT charge</code></pre>
+                    <p><code>MOD</code> gives the remainder after division.</p>
+                  </div>
+                  <div class="trace">
+                    <p>Charge after each parcel</p>
+                    <div class="trace-inputs">
+                      <label><span>Parcel 4</span><input class="digit-input" aria-label="Charge after parcel 4" name="trace" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></label>
+                      <label><span>Parcel 7</span><input class="digit-input" aria-label="Charge after parcel 7" name="trace" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></label>
+                      <label><span>Parcel 2</span><input class="digit-input" aria-label="Charge after parcel 2" name="trace" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></label>
+                      <label><span>Parcel 3</span><input class="digit-input" aria-label="Charge after parcel 3" name="trace" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></label>
+                      <label><span>Parcel 6</span><input class="digit-input" aria-label="Charge after parcel 6" name="trace" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></label>
+                      <label><span>Parcel 9</span><input class="digit-input" aria-label="Charge after parcel 9" name="trace" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></label>
+                      <label><span>Parcel 8</span><input class="digit-input" aria-label="Charge after parcel 8, printed output" name="trace" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" required autocomplete="off"></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="answer-row"><button class="primary" type="submit">Verify trace</button></div>
+              </fieldset>
+            </form>
+            <p class="feedback" role="status"></p>
+            <button type="button" class="next" hidden>Next security layer <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="puzzle" id="keypad" aria-labelledby="keypad-title" hidden>
+            <p class="eyebrow">All five security layers unlocked</p>
+            <h2 id="keypad-title" tabindex="-1">Open the vault</h2>
+            <p id="keypad-instructions">Enter the recovered digits in lock order, 01 through 05.</p>
+            <form id="vault-entry">
+              <div class="answer-row">
+                <label>Five-digit access code <input id="access-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="off"></label>
+                <button class="primary" type="submit">Release the presents</button>
+              </div>
+            </form>
+            <p class="feedback" role="status"></p>
+            <div id="victory" hidden>
+              <h2 id="victory-title" tabindex="-1">Christmas is back on schedule!</h2>
+              <p>Vault open. The presents are on their way to the sleigh.</p>
+              <div class="final-ticket"><span>Leaderboard code</span><strong id="final-code"></strong></div>
+              <p>Enter only these five digits in the Google Form shared with this mission. Use no spaces or hyphens.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <p class="sr-only" id="mission-status" role="status"></p>
+    <div id="celebration" aria-hidden="true"></div>
+    <footer><a href="../#grinch-protocol-22">← Advent calendar</a><small>kodiraj.mk</small></footer>
+  </main>
+</body>
+</html>
