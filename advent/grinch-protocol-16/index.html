@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grinch's Secret PIN · Advent Challenge #16 — kodiraj.mk</title>
+  <meta name="description" content="Deduce the six-digit PIN for Santa's Christmas vault from eight failed attempts.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-16/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="terminal.css">
+  <script src="../../assets/js/advent-release.js?v=pin16" defer></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="16" data-advent-kind="challenge" data-advent-english aria-labelledby="challenge-lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</p></header>
+    <div class="window-content">
+      <h1 id="challenge-lock-title">The Grinch's Secret PIN</h1>
+      <div data-advent-status></div>
+      <noscript><p>Enable JavaScript to check the release time.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-16">Back to the Advent calendar</a>
+    </div>
+  </main>
+
+  <main class="desktop access-desktop" data-advent-content hidden>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <time class="mono" datetime="2026-12-22T20:20:00+01:00">Dec 22, 2026 · 20:20 Skopje</time>
+      </div>
+      <div class="desktop-hero">
+        <div>
+          <p class="challenge-title mono"><span>Challenge #16</span> · The Grinch Protocol 2026</p>
+          <h1>The Grinch's Secret PIN</h1>
+        </div>
+      </div>
+    </header>
+
+    <section class="window" id="mission" tabindex="-1" aria-labelledby="mission-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="mission-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Mission</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <p>The Grinch locked the Christmas presents in Santa's vault and changed the PIN. The elves recovered a log of eight failed attempts before the sleigh's departure.</p>
+        <p>Use the log to deduce the vault's <strong>six-digit PIN</strong>. Each digit in the PIN is different.</p>
+      </div>
+    </section>
+
+    <section class="window" id="log" tabindex="-1" aria-labelledby="log-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="log-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Vault terminal</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content access-copy">
+        <dl class="vault-key">
+          <div><dt>Right place</dt><dd>Digits in the correct position.</dd></div>
+          <div><dt>Wrong place</dt><dd>Digits in the PIN but in a different position.</dd></div>
+          <div><dt>Incorrect</dt><dd>Digits absent from the PIN.</dd></div>
+        </dl>
+        <div class="vault-terminal">
+          <table class="vault-log">
+            <caption>vault/attempts.log <span>Read only</span></caption>
+            <thead>
+              <tr><th scope="col">Attempt</th><th scope="col">Right place</th><th scope="col">Wrong place</th><th scope="col">Incorrect</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">621974</th><td>0</td><td>4</td><td>2</td></tr>
+              <tr><th scope="row">621975</th><td>0</td><td>3</td><td>3</td></tr>
+              <tr><th scope="row">546307</th><td>0</td><td>4</td><td>2</td></tr>
+              <tr><th scope="row">549307</th><td>0</td><td>3</td><td>3</td></tr>
+              <tr><th scope="row">738540</th><td>1</td><td>3</td><td>2</td></tr>
+              <tr><th scope="row">745803</th><td>1</td><td>3</td><td>2</td></tr>
+              <tr><th scope="row">935762</th><td>0</td><td>3</td><td>3</td></tr>
+              <tr><th scope="row">014257</th><td>2</td><td>2</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="submit" tabindex="-1" aria-labelledby="submit-title">
+      <header class="title-bar">
+        <h2 class="app-label" id="submit-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Submit your answer</h2><span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+      </header>
+      <div class="window-content">
+        <div class="submission-guide">
+          <p>Use the Google Form shared with this mission. Enter only the six digits of the PIN in order, with no spaces or hyphens. Preserve any leading zero.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="taskbar">
+      <details class="start-menu"><summary class="taskbar-start app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Menu</summary>
+        <nav class="window start-links" aria-label="Mission shortcuts">
+          <a href="#mission">Mission</a>
+          <a href="#log">Vault terminal</a>
+          <a href="#submit">Submit your answer</a>
+          <a href="../#grinch-protocol-16">Advent calendar</a>
+        </nav>
+      </details>
+      <a class="taskbar-app app-label" href="#log"><span class="pixel-icon icon-file" aria-hidden="true"></span> Vault terminal</a>
+    </div>
+  </main>
+</body>
+</html>
