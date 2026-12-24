@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182319">
+  <title>ONE LAST BUTTON · The Final Escape · Advent Challenge #17 — kodiraj.mk</title>
+  <meta name="description" content="Decode an intercepted signal, restore the final circuit and outwit the Grinch's last button.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-17/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="finale.css">
+  <script src="../../assets/js/advent-release.js?v=release17" defer></script>
+  <script src="finale.js" type="module"></script>
+</head>
+<body>
+  <main class="window challenge-lock-screen" data-advent-day="17" data-advent-kind="challenge" data-advent-english aria-labelledby="lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</p></header>
+    <div class="window-content">
+      <h1 id="lock-title">ONE LAST BUTTON</h1>
+      <p>The Final Escape opens <time datetime="2026-12-24T20:20:00+01:00">December 24 at 20:20 Skopje time</time>.</p>
+      <div data-advent-status></div>
+      <noscript><p>Enable JavaScript to check the release time and play.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-17">Back to the Advent calendar</a>
+    </div>
+  </main>
+
+  <main class="desktop access-desktop final-desktop" data-advent-content hidden>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <a href="../#grinch-protocol-17">Advent calendar</a>
+      </div>
+    </header>
+
+    <div class="final-mission" id="mission">
+      <section class="final-hero" aria-labelledby="mission-title">
+        <div class="final-brief">
+          <p class="final-kicker">The Grinch Protocol 2026 · Challenge #17</p>
+          <h1 id="mission-title">ONE LAST <span>BUTTON</span></h1>
+          <p class="final-subtitle">The Final Escape</p>
+          <p class="final-intro">The sleigh is loaded. The Grinch has locked the dispatch console one last time. Recover the signal and restore the circuit before you try his final button.</p>
+          <a class="console-link" href="#dispatch-console">Open dispatch console <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="console-illustration" aria-hidden="true"><span class="button-housing"></span></div>
+      </section>
+
+      <section class="window final-workbench" id="dispatch-console" tabindex="-1" aria-labelledby="console-title">
+        <header class="title-bar">
+          <h2 class="app-label" id="console-title"><span class="pixel-icon icon-file" aria-hidden="true"></span> Dispatch console</h2>
+          <span class="window-controls" aria-hidden="true"><span>−</span><span>×</span></span>
+        </header>
+        <ol class="final-progress" aria-label="Challenge progress">
+          <li aria-current="step"><span aria-hidden="true">01</span> Signal</li>
+          <li><span aria-hidden="true">02</span> Circuit</li>
+          <li><span aria-hidden="true">03</span> Button</li>
+        </ol>
+
+        <section class="final-stage" id="signal" aria-labelledby="signal-title">
+          <h3 id="signal-title" tabindex="-1">The Signal</h3>
+          <p>Something is transmitting on Santa’s emergency frequency. Decode the five-letter call sign. Each group represents one letter.</p>
+          <div class="signal-terminal">
+            <span class="signal-lamp" id="signal-lamp" aria-hidden="true"></span>
+            <div>
+              <p class="final-kicker">Intercepted signal · Morse</p>
+              <code id="morse-text" aria-hidden="true">-. --- .-. - ....</code>
+              <span class="final-sr-only">Dash dot. Dash dash dash. Dot dash dot. Dash. Dot dot dot dot.</span>
+              <div class="signal-trace" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <button class="final-secondary" id="play-signal" type="button">Play signal</button>
+          </div>
+          <details class="morse-reference">
+            <summary>Morse alphabet</summary>
+            <dl id="morse-alphabet"></dl>
+          </details>
+          <form id="signal-form">
+            <div class="final-answer-row">
+              <label for="signal-answer">Decoded call sign</label>
+              <input id="signal-answer" type="text" required maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <button class="final-primary" type="submit">Verify signal</button>
+            </div>
+            <p class="final-feedback" id="signal-feedback" role="status"></p>
+          </form>
+        </section>
+
+        <section class="final-stage" id="circuit" aria-labelledby="circuit-title" hidden>
+          <h3 id="circuit-title" tabindex="-1">The Circuit</h3>
+          <p>Restore power to the dispatch console. All four rules must hold at the same time.</p>
+          <ol class="circuit-rules">
+            <li><strong>B</strong> must be ON.</li>
+            <li><strong>C</strong> must have the same state as <strong>A</strong>.</li>
+            <li><strong>D</strong> must have the opposite state of <strong>A</strong>.</li>
+            <li>Exactly two switches must be ON.</li>
+          </ol>
+          <form id="circuit-form">
+            <fieldset class="switchboard">
+              <legend class="final-sr-only">Circuit switches</legend>
+              <label class="relay"><input type="checkbox" name="A" role="switch" autocomplete="off"><strong>A</strong><span class="relay-lever" aria-hidden="true"></span><span class="relay-state" aria-hidden="true"><span>OFF</span><span>ON</span></span></label>
+              <label class="relay"><input type="checkbox" name="B" role="switch" autocomplete="off"><strong>B</strong><span class="relay-lever" aria-hidden="true"></span><span class="relay-state" aria-hidden="true"><span>OFF</span><span>ON</span></span></label>
+              <label class="relay"><input type="checkbox" name="C" role="switch" autocomplete="off"><strong>C</strong><span class="relay-lever" aria-hidden="true"></span><span class="relay-state" aria-hidden="true"><span>OFF</span><span>ON</span></span></label>
+              <label class="relay"><input type="checkbox" name="D" role="switch" autocomplete="off"><strong>D</strong><span class="relay-lever" aria-hidden="true"></span><span class="relay-state" aria-hidden="true"><span>OFF</span><span>ON</span></span></label>
+              <div class="relay-bus" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </fieldset>
+            <button class="final-primary" type="submit">Test circuit</button>
+            <p class="final-feedback" id="circuit-feedback" role="status"></p>
+          </form>
+        </section>
+
+        <section class="final-stage" id="button-stage" aria-labelledby="button-title" hidden>
+          <h3 id="button-title" tabindex="-1">The Impossible Button</h3>
+          <p>Power restored. One last button stands between the sleigh and Christmas.</p>
+          <div class="escape-panel">
+            <p class="escape-status final-kicker" id="button-state">Manual release · armed</p>
+            <div class="escape-grid" id="escape-grid">
+              <button class="escape-button" id="finish-button" type="button" data-slot="0">FINISH CHALLENGE</button>
+              <button class="escape-button" type="button" data-slot="1" hidden>FINISH CHALLENGE</button>
+              <button class="escape-button" type="button" data-slot="2" hidden>FINISH CHALLENGE</button>
+              <button class="escape-button" type="button" data-slot="3" hidden>FINISH CHALLENGE</button>
+            </div>
+            <div class="grinch-comms">
+              <div class="grinch-portrait" aria-hidden="true"><img src="../../assets/images/grinch.png" alt="" loading="lazy" decoding="async"></div>
+              <div role="status">
+                <p class="grinch-line"><strong>The Grinch</strong> <span id="grinch-line">Go on. It only ran away from the last three elves.</span></p>
+                <p class="escape-hint" id="escape-hint" hidden>Have you considered doing absolutely nothing?</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <section class="unlock-sequence" id="unlock-sequence" aria-labelledby="unlock-title" hidden>
+      <p class="final-kicker">North Pole Systems</p>
+      <h2 id="unlock-title" tabindex="-1" aria-describedby="unlock-description">Dispatch unlocked</h2>
+      <p class="final-sr-only" id="unlock-description">The Grinch tried to cancel Christmas. The dispatch console overruled him and cleared the sleigh for takeoff.</p>
+      <ul aria-hidden="true"><li>Signal verified</li><li>Circuit restored</li></ul>
+      <div class="dispatch-log" aria-hidden="true">
+        <p class="dispatch-cancellation"><span>The Grinch</span><s>CHRISTMAS CANCELLED</s></p>
+        <p class="dispatch-takeoff"><span>Dispatch console</span><strong>SLEIGH CLEARED FOR TAKEOFF</strong></p>
+      </div>
+      <div class="unlock-track" aria-hidden="true"></div>
+      <div class="unlock-dial" aria-hidden="true"><i></i></div>
+    </section>
+
+    <section class="winter-finale" id="winter-finale" aria-labelledby="finale-title" hidden>
+      <div class="winter-scene" aria-hidden="true">
+        <div class="winter-aurora"></div><div class="winter-moon"></div>
+        <div class="sleigh-flight"><i class="sleigh"></i><i class="reindeer"></i><i class="reindeer"></i></div>
+        <div class="winter-peaks"></div><div class="winter-hill"></div>
+        <div class="winter-pine pine-left"></div><div class="winter-pine pine-right"></div>
+        <div class="christmas-tree"><span class="tree-star">✦</span><div class="tree-needles"></div><div class="tree-trunk"></div></div>
+        <div class="winter-drift"></div><div class="winter-particles" id="winter-particles"></div>
+      </div>
+      <div class="final-message">
+        <p class="final-kicker">3 of 3 stages complete</p>
+        <h2 id="finale-title" tabindex="-1">Christmas is safe.</h2>
+        <blockquote>
+          <p>Fine. You win.</p>
+          <p>Twenty-four days of puzzles, codes and unbearable enthusiasm.</p>
+          <p>I suppose Christmas is safe.</p>
+          <p>Don't expect a rematch.</p>
+          <footer>— The Grinch</footer>
+        </blockquote>
+        <div class="final-ticket">
+          <label for="final-code">Final submission code</label>
+          <div><input id="final-code" type="text" readonly><button class="final-primary" id="copy-code" type="button">Copy code</button></div>
+          <p>Enter this code in the Google Form shared with the challenge.</p>
+          <p id="copy-status" class="final-feedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="taskbar">
+      <a class="taskbar-app app-label" href="../#grinch-protocol-17"><span class="pixel-icon icon-tree" aria-hidden="true"></span> Back to the Advent calendar</a>
+    </footer>
+  </main>
+</body>
+</html>
