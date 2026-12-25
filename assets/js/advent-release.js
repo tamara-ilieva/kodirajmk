@@ -20,7 +20,8 @@
     { day: 14, lessonAt: '2026-12-18T17:00:00+01:00', lessonPath: 'ux-ui-psychology/', challengeAt: '2026-12-18T20:20:00+01:00', challengePath: 'grinch-protocol-14/' },
     { day: 16, challengeAt: '2026-12-22T20:20:00+01:00', challengePath: 'grinch-protocol-16/' },
     { day: 22, challengeAt: '2026-12-22T00:00:00+01:00', challengePath: 'grinch-protocol-22/' },
-    { day: 17, challengeAt: '2026-12-24T20:20:00+01:00', challengePath: 'grinch-protocol-17/' }
+    { day: 17, challengeAt: '2026-12-24T20:20:00+01:00', challengePath: 'grinch-protocol-17/' },
+    { day: 25, challengeAt: '2026-12-25T00:00:00+01:00', challengePath: 'grinch-protocol-18/' }
   ];
 
   const words = {

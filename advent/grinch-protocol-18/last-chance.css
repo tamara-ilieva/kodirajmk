@@ -1,0 +1,230 @@
+.last-chance {
+  --signal-green: #c8f693;
+  --alert: #ff8185;
+  --console-line: #465744;
+  background: radial-gradient(ellipse at 50% 0, #202d21, #111811 73%);
+  font: 1rem/1.5 var(--sans);
+}
+
+.last-chance [hidden] { display: none !important; }
+.last-chance :is(a, button):focus-visible { outline-color: var(--gold); }
+.last-chance .chance-desktop { background: transparent; }
+.chance-desktop a { color: var(--paper); text-underline-offset: .2em; }
+
+.chance-desktop :is(.chance-briefing, .chance-terminal) {
+  border: 1px solid var(--console-line);
+  border-block-start: 3px solid var(--green);
+  background: #111b14;
+  color: var(--paper);
+}
+
+.chance-desktop .title-bar {
+  padding: .5rem clamp(.85rem, 3vw, 1.4rem);
+  border-block-end: 1px solid var(--console-line);
+  background: #212f23;
+  font-weight: 700;
+}
+
+.chance-day, .chance-kicker {
+  font: 700 .78rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.chance-day { color: var(--gold); white-space: nowrap; }
+.chance-kicker { color: var(--signal-green); }
+
+.chance-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  min-block-size: clamp(21rem, 43vw, 32rem);
+  background: linear-gradient(110deg, #283929, transparent 68%);
+}
+
+.chance-copy { padding: clamp(1.15rem, 5vw, 3.5rem); }
+.chance-copy h1 {
+  margin: .6rem 0 .75rem;
+  font-size: clamp(2.5rem, 7.3vw, 6.1rem);
+  line-height: .88;
+  letter-spacing: -.06em;
+}
+
+.chance-copy h1 span { display: block; color: var(--signal-green); }
+.chance-subtitle { color: var(--gold); font: 700 clamp(1rem, 2.4vw, 1.5rem)/1.25 var(--mono); }
+
+.chance-warning {
+  max-inline-size: 39ch;
+  margin-block-start: 1.1rem;
+  padding: .5rem .75rem;
+  border-inline-start: 3px solid var(--alert);
+  background: #a9293929;
+  color: #ffb9b8;
+}
+
+.chance-controls {
+  display: grid;
+  justify-items: stretch;
+  align-content: center;
+  gap: .9rem;
+  min-block-size: 100%;
+  padding: clamp(.95rem, 4vw, 2.5rem);
+  border-inline-start: 1px solid var(--console-line);
+  background: repeating-linear-gradient(0deg, transparent 0 4px, #0b140f80 5px 6px),
+              radial-gradient(ellipse at center, #293929, #142119);
+}
+
+.chance-clock {
+  padding: .85rem .5rem;
+  border: 2px inset #455644;
+  background: #101812;
+  text-align: center;
+  box-shadow: inset 0 0 2rem #070c08;
+}
+
+.chance-clock .chance-kicker { color: #f4b1aa; }
+.chance-time {
+  color: var(--alert);
+  text-shadow: 0 0 .38em #d6585478;
+  font: 700 clamp(2.65rem, 6vw, 5.1rem)/1.12 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.07em;
+}
+
+.chance-start {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  min-block-size: 48px;
+  padding: .65rem .85rem;
+  border: 2px outset #ee8171;
+  border-radius: .2rem;
+  background: linear-gradient(#a93943, #74232e);
+  color: #fff4dc;
+  box-shadow: 0 4px #471a22;
+  font: 700 .9rem/1.25 var(--mono);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.chance-start:hover { background: #a43a42; }
+.chance-start:active { transform: translateY(2px); box-shadow: 0 2px #471a22; }
+
+.chance-terminal-body {
+  padding: clamp(1rem, 5vw, 2.75rem);
+  background: repeating-linear-gradient(0deg, transparent 0 4px, #14221880 5px 6px), #101a14;
+  font-family: var(--mono);
+}
+
+.chance-log {
+  min-block-size: 15em;
+  padding: 0;
+  list-style: none;
+  color: var(--signal-green);
+  font-size: clamp(.85rem, 2.5vw, 1.1rem);
+}
+
+.chance-log li { margin-block-end: .42rem; animation: line-in .28s ease-out both; }
+.chance-log li::before { content: '> '; color: var(--gold); }
+.chance-log li:last-child::after {
+  content: '▌';
+  margin-inline-start: .35ch;
+  animation: chance-cursor 1.2s step-end infinite;
+}
+
+.chance-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4ch;
+  align-items: center;
+  gap: .65rem;
+  color: var(--signal-green);
+  font-size: .85rem;
+  text-align: end;
+}
+
+.chance-track { height: .8rem; border: 1px solid var(--console-line); background: #07110a; }
+.chance-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #91bd51 0 9px, #bbeb84 9px 11px);
+  transition: width .85s cubic-bezier(.12,.59,.16,1);
+}
+
+.chance-denied .chance-log li:last-child,
+.chance-denied .chance-meter { color: var(--alert); }
+.chance-denied .chance-track span { background: repeating-linear-gradient(90deg, #bd3d48 0 9px, #f27479 9px 11px); }
+.chance-denied .chance-terminal-body { animation: chance-glitch .42s steps(1, end) both; }
+
+.chance-reveal {
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: repeating-linear-gradient(0deg, transparent 0 4px, #10191180 5px 6px),
+              radial-gradient(ellipse at 50% 18%, #213822, #101611 72%);
+  color: var(--paper);
+  text-align: center;
+}
+
+.chance-reveal-content { max-inline-size: 44rem; }
+.chance-reveal h1 {
+  margin: 0 0 1.3rem;
+  color: var(--alert);
+  font: 700 clamp(2.25rem, 9vw, 7rem)/.98 var(--mono);
+  letter-spacing: -.07em;
+  animation: chance-glitch .6s steps(1, end) both;
+}
+
+.chance-reveal h1 small {
+  display: block;
+  margin-block-start: .55rem;
+  color: var(--signal-green);
+  font-size: .34em;
+  letter-spacing: .035em;
+}
+
+.chance-reveal p { margin-block: .45rem; }
+.chance-reveal .chance-gotcha { font-size: clamp(1.15rem, 3.2vw, 1.6rem); font-weight: 700; }
+.chance-signoff { color: var(--signal-green); font-weight: 700; }
+.chance-reveal .chance-farewell { margin-block: 1.4rem .6rem; color: var(--gold); font-size: .88rem; }
+.chance-farewell:empty { min-block-size: 1.32rem; }
+.chance-reveal a { display: inline-block; padding-block: .6rem; color: var(--paper); font-size: .88rem; text-underline-offset: .2em; }
+
+.chance-confetti { position: fixed; z-index: 4; inset: 0; overflow: hidden; pointer-events: none; }
+.chance-confetti i {
+  position: absolute;
+  inset: -1rem auto auto var(--x);
+  inline-size: .42rem;
+  block-size: .75rem;
+  background: #9df05d;
+  opacity: .92;
+  animation: chance-fall var(--duration) var(--delay) ease-in both;
+}
+
+.chance-confetti i:nth-child(3n) { background: #58ba47; }
+.chance-confetti i:nth-child(3n + 1) { background: #d0ff91; border-radius: 50%; }
+
+@keyframes chance-fall {
+  to { transform: translate(var(--drift), 105dvh) rotate(var(--angle)); opacity: 0; }
+}
+@keyframes line-in { from { opacity: .25; transform: translateX(-.3rem); } }
+@keyframes chance-cursor { 60% { opacity: .18; } }
+@keyframes chance-glitch {
+  12%, 58% { transform: translateX(-.18rem) skewX(-1deg); text-shadow: .15rem 0 #79bf6d; }
+  28% { transform: translateX(.14rem); text-shadow: -.15rem 0 #d75a64; }
+  78% { transform: none; text-shadow: none; }
+}
+
+@media (max-width: 42rem) {
+  .last-chance .holiday-lights { display: none; }
+  .chance-hero { grid-template-columns: minmax(0, 1fr); }
+  .chance-controls { border-inline-start: 0; border-block-start: 1px solid var(--console-line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .last-chance *, .last-chance *::after { animation: none !important; transition: none !important; }
+  .chance-confetti i { inset-block-start: var(--y); opacity: .6; }
+}

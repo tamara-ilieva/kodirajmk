@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182319">
+  <title>ONE LAST CHANCE · Advent Challenge #18 — kodiraj.mk</title>
+  <meta name="description" content="Challenge #18 of The Grinch Protocol. Everything could change.">
+  <link rel="canonical" href="https://kodiraj.mk/advent/grinch-protocol-18/">
+  <link rel="icon" href="../../assets/images/grinch-favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="../grinch-protocol-01/styles.css">
+  <link rel="stylesheet" href="../../assets/css/advent.css?v=release2">
+  <link rel="stylesheet" href="../grinch-protocol-05/styles.css">
+  <link rel="stylesheet" href="last-chance.css">
+  <script src="../../assets/js/advent-release.js?v=release25-ch18" defer></script>
+  <script src="last-chance.js" defer></script>
+</head>
+<body class="last-chance">
+  <main class="window challenge-lock-screen" data-advent-day="25" data-advent-kind="challenge" data-advent-english aria-labelledby="lock-title">
+    <header class="title-bar"><p class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</p></header>
+    <div class="window-content">
+      <h1 id="lock-title">ONE LAST CHANCE</h1>
+      <p>Challenge #18 opens <time datetime="2026-12-25T00:00:00+01:00">December 25 at midnight Skopje time</time>.</p>
+      <div data-advent-status></div>
+      <noscript><p>Enable JavaScript to check the release time and play.</p></noscript>
+      <a class="advent-calendar-link" href="../#grinch-protocol-18">Back to the Advent calendar</a>
+    </div>
+  </main>
+
+  <main class="desktop access-desktop chance-desktop" id="challenge" data-advent-content hidden>
+    <header class="desktop-header">
+      <div class="desktop-banner">
+        <span class="app-label"><span class="pixel-icon icon-tree" aria-hidden="true"></span> North Pole Systems</span>
+        <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <a href="../#grinch-protocol-18">Advent calendar</a>
+      </div>
+    </header>
+
+    <section class="window chance-briefing" id="briefing" aria-labelledby="mission-title">
+      <header class="title-bar">
+        <p class="app-label"><span class="pixel-icon icon-file" aria-hidden="true"></span> Final challenge briefing</p>
+        <span class="chance-day">CHALLENGE #18</span>
+      </header>
+      <div class="chance-hero">
+        <div class="chance-copy">
+          <p class="chance-kicker">The Grinch Protocol 2026</p>
+          <h1 id="mission-title">ONE LAST <span>CHANCE</span></h1>
+          <p class="chance-subtitle">Everything could change.</p>
+          <p class="chance-warning">This is your final opportunity to influence the leaderboard.</p>
+        </div>
+        <div class="chance-controls">
+          <div class="chance-clock">
+            <p class="chance-kicker" id="timer-label">Time remaining</p>
+            <p class="chance-time" id="countdown" role="timer" aria-labelledby="timer-label">05:00</p>
+          </div>
+          <button class="chance-start" id="start" type="button">START CHALLENGE <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="window chance-terminal" id="terminal" aria-labelledby="terminal-title" hidden>
+      <header class="title-bar"><h2 class="app-label" id="terminal-title" tabindex="-1"><span class="pixel-icon icon-file" aria-hidden="true"></span> Final challenge terminal</h2></header>
+      <div class="chance-terminal-body">
+        <ol class="chance-log" id="terminal-log" role="log" aria-label="Terminal output"></ol>
+        <div class="chance-meter">
+          <div class="chance-track" id="progress" role="progressbar" aria-label="Loading progress" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <span id="progress-text" aria-hidden="true">0%</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main class="chance-reveal" id="reveal" aria-labelledby="error-title" hidden>
+    <div class="chance-reveal-content">
+      <h1 id="error-title" tabindex="-1"><span>ERROR 403</span> <small>— NO MORE CHALLENGES</small></h1>
+      <p class="chance-gotcha">Did you really fall for that?</p>
+      <p>The competition is over. Your fate is sealed.</p>
+      <p>As for the winners... wouldn't you like to know?</p>
+      <p>See you tomorrow. 😈</p>
+      <p class="chance-signoff">— The Grinch 💚</p>
+      <p class="chance-farewell" id="farewell" role="status"></p>
+      <a href="../#grinch-protocol-18">Back to the Advent calendar</a>
+    </div>
+    <div class="chance-confetti" id="confetti" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
